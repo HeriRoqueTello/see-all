@@ -7,7 +7,7 @@ Idioma del proyecto: **español** (interfaz, documentación y commits).
 
 ## Estado actual (2026-12-09)
 
-Fases 0 a 3 implementadas: motor completo en Rust (escaneo, índice, organizador con deshacer) y todas las pantallas principales. Compila sin warnings, `pnpm typecheck` limpio y 7 tests en Rust pasan. Falta la prueba manual en la app. Ver `docs/ROADMAP.md`.
+Todas las fases del roadmap implementadas: escaneo con índice guardado en disco, Dashboard, Mapa del disco, Explorar, Pesados, Sin usar, Duplicados, Limpieza, Ordenar carpeta (con deshacer y orden automático de Descargas), búsqueda Ctrl+K, Ajustes con tema claro/oscuro e instalador. Compila sin warnings, `pnpm typecheck` limpio y 15 tests en Rust pasan. Falta la prueba manual completa en la app (el usuario aún no la abrió). Ver `docs/ROADMAP.md`.
 
 Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
 
@@ -38,7 +38,8 @@ Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, 
 |---|---|
 | Escritorio | Tauri 2 |
 | Motor | Rust: `rayon` (escaneo paralelo), `trash`, `sysinfo`, `chrono`, `parking_lot` |
-| Interfaz | React 19, TypeScript, Vite, Tailwind CSS v4 |
+| Motor (extra) | `blake3` (duplicados), `notify` (vigilar Descargas), `rmp-serde` (snapshot del índice) |
+| Interfaz | React 19, TypeScript, Vite, Tailwind CSS v4, `d3-hierarchy` (treemap) |
 | Animación | `motion` (Framer Motion) + componentes propios estilo React Bits |
 | Estado | `zustand` |
 | Listas | `@tanstack/react-virtual` |
@@ -76,13 +77,17 @@ see-all/
     app/                 shell, navegación, TitleBar, Sidebar
     design-system/       tokens, componentes base y efectos (sin dependencias del proyecto)
     shared/              api tipada, stores, hooks, utilidades, tabla de archivos
-    features/            una carpeta por pantalla (home, dashboard, explorer, heavy, unused, organizer)
+    features/            una carpeta por pantalla (home, dashboard, map, explorer, heavy, unused, duplicates, cleanup, organizer, settings, command-palette)
   src-tauri/             motor Rust y configuración de Tauri
     src/scanner/         recorrido paralelo y carpetas pesadas
     src/index/           consultas y resumen
     src/organizer/       planificar, ejecutar, historial y deshacer
+    src/duplicates/      búsqueda de duplicados con BLAKE3
+    src/cleanup/         reglas de limpieza
     src/system/          discos, carpetas personales, Papelera
     src/commands/        comandos de Tauri
+    src/workflows.rs     operaciones que combinan módulos y mantienen el índice al día
+    src/watcher.rs       orden automático de Descargas
 ```
 
 Detalle completo en `docs/ARCHITECTURE.md`.

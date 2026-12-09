@@ -2,7 +2,7 @@
 
 Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
-**Siguiente paso:** probar la app a mano (`pnpm tauri dev`) con un escaneo real y Ordenar en Descargas, ajustar lo visual que haga falta y empezar la fase 4.
+**Siguiente paso:** probar la app a mano (instalador o `pnpm tauri dev`) con un escaneo real, Ordenar en Descargas y el tema claro, y ajustar lo que haga falta.
 
 ## Fase 0: Entorno y proyecto
 - [x] Instalar Rust (rustup, stable 1.100.1)
@@ -46,6 +46,6 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
 ## Fase 6: Pulido y entrega
 - [x] Ajustes (tema claro/oscuro, exclusiones, orden automático, fecha por defecto)
-- [ ] Virtualizar la lista de Ordenar para carpetas enormes
-- [ ] Rendimiento con discos grandes
-- [ ] Instalador `.msi` / `.exe`
+- [x] Lista de Ordenar por tandas de 100 filas para carpetas enormes
+- [ ] Medir rendimiento con un disco grande real
+- [x] Instalador `.msi` (3.7 MB) y `.exe` (2.6 MB) con `pnpm tauri build`

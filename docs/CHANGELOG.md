@@ -8,6 +8,8 @@
 - Después de Ordenar o Deshacer, el índice sigue a los archivos movidos sin volver a escanear.
 - Enviar a la Papelera acepta carpetas y quita del índice todo lo que tenían dentro.
 - El escaneo registra carpetas vacías y la fecha de último uso más reciente de cada carpeta.
+- Instaladores de Windows `.msi` y `.exe`.
+- Vista previa de Ordenar por tandas de 100 filas por grupo.
 - Pantalla Ajustes: tema claro u oscuro, carpetas excluidas del escaneo, orden automático de Descargas y fecha por defecto.
 - Orden automático de Descargas: vigila la carpeta y mueve cada archivo nuevo cuando termina de bajarse.
 - Paleta de búsqueda `Ctrl+K` para saltar a pantallas y encontrar archivos.

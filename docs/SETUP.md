@@ -38,3 +38,15 @@ pnpm tauri dev
 ```
 
 La primera compilación de Rust tarda varios minutos; las siguientes son rápidas.
+
+## Generar el instalador
+
+```powershell
+pnpm tauri build
+```
+
+Deja dos instaladores en `src-tauri/target/release/bundle/`:
+- `msi/See All_<versión>_x64_en-US.msi`
+- `nsis/See All_<versión>_x64-setup.exe`
+
+La primera vez Tauri descarga WiX y NSIS automáticamente.
