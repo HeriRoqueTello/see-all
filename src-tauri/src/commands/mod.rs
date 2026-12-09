@@ -1,3 +1,4 @@
+pub mod cleanup;
 pub mod duplicates;
 pub mod files;
 pub mod organizer;

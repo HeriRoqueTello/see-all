@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  CleanupReport,
   DirStat,
   Drive,
   DuplicateProgress,
@@ -28,6 +29,8 @@ export const api = {
 
   startDuplicates: (minSize: number) => invoke<void>("start_duplicates", { minSize }),
   cancelDuplicates: () => invoke<void>("cancel_duplicates"),
+
+  analyzeCleanup: () => invoke<CleanupReport>("analyze_cleanup"),
 
   getSettings: () => invoke<Settings>("get_settings"),
   updateSettings: (settings: Settings) => invoke<Settings>("update_settings", { settings }),

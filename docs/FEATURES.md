@@ -44,6 +44,17 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - En cada grupo la copia más antigua va primero con la etiqueta "Más antiguo".
 - "Marcar copias" selecciona todas menos la más antigua de cada grupo, para mandarlas a la Papelera en un paso.
 
+## Limpieza
+
+- Analiza el último escaneo y agrupa lo que suele sobrar. Se recalcula cada vez que cambia el índice.
+- **Archivos temporales**: dentro de la carpeta temporal del sistema, extensiones `.tmp`, `.temp`, `.dmp`, `.chk`, o bloqueos de Office que empiezan con `~$`.
+- **Logs viejos**: `.log` sin usar hace más de 30 días.
+- **Dependencias y compilados**: `node_modules`, `__pycache__`, `.next`, `.nuxt`, `.gradle`, `.pytest_cache`, `.parcel-cache`, `.turbo`, `.angular` y `target` (solo si tiene `Cargo.toml` al lado), sin uso hace más de 30 días. Si una está dentro de otra solo se cuenta la de afuera.
+- **Instaladores viejos**: `.exe`, `.msi`, etc. en Descargas con más de 30 días.
+- **Archivos vacíos** (0 bytes, no ocultos) y **carpetas vacías**.
+- Cada grupo muestra cuánto pesa y se despliega para ver sus elementos (los 100 más pesados). Se puede marcar un grupo entero o "Marcar todo".
+- Todo va a la Papelera, carpetas incluidas.
+
 ## Ordenar carpeta
 
 - Carpeta por defecto: Descargas. Accesos rápidos a Descargas, Escritorio y Documentos, o cualquier otra.

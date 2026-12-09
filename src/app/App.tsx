@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ComponentType } from "react";
 import { Toaster, toast } from "@/design-system";
+import { CleanupPage } from "@/features/cleanup/CleanupPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { DuplicatesPage } from "@/features/duplicates/DuplicatesPage";
 import { ExplorerPage } from "@/features/explorer/ExplorerPage";
@@ -20,6 +21,7 @@ const PAGES: Record<RouteId, ComponentType> = {
   heavy: HeavyFilesPage,
   unused: UnusedFilesPage,
   duplicates: DuplicatesPage,
+  cleanup: CleanupPage,
   organizer: OrganizerPage,
 };
 

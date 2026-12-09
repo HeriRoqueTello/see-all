@@ -208,3 +208,25 @@ export interface DuplicateReport {
   duplicateFiles: number;
   durationMs: number;
 }
+
+export type CleanupKind = "temp" | "logs" | "devArtifacts" | "oldInstallers" | "emptyFiles" | "emptyFolders";
+
+export interface CleanupItem {
+  path: string;
+  name: string;
+  size: number;
+  isDir: boolean;
+  lastUsed: number;
+}
+
+export interface CleanupGroup {
+  kind: CleanupKind;
+  count: number;
+  bytes: number;
+  items: CleanupItem[];
+}
+
+export interface CleanupReport {
+  groups: CleanupGroup[];
+  totalBytes: number;
+}
