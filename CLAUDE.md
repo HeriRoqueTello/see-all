@@ -1,0 +1,69 @@
+# See All
+
+App de escritorio para leer, analizar, ordenar y limpiar los archivos de la computadora.
+Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design system propio y animaciones estilo React Bits.
+
+Idioma del proyecto: **español** (interfaz, documentación y commits).
+
+## Antes de empezar cualquier sesión
+
+1. Lee `docs/ROADMAP.md` para saber en qué fase va el proyecto y qué sigue.
+2. Lee `docs/CHANGELOG.md` para ver lo último que se hizo.
+3. Revisa `docs/DECISIONS.md` antes de cambiar algo de arquitectura o estilo.
+
+## Reglas de trabajo (obligatorias)
+
+- **Documentar todo en Markdown.** Cada cambio actualiza `docs/ROADMAP.md` (estado) y `docs/CHANGELOG.md`. Decisiones nuevas van a `docs/DECISIONS.md`. Funcionalidades nuevas se describen en `docs/FEATURES.md`.
+- **Un commit por cada paso**, formato Conventional Commits (`feat(scope): ...`, `fix: ...`, `docs: ...`, `chore: ...`, `refactor: ...`, `style: ...`).
+  - El cuerpo del commit lista los cambios con guiones `- `.
+  - **Nunca** agregar `Co-Authored-By` ni ninguna firma de Claude.
+- **Nada de guiones largos (—)** en código, comentarios, docs ni commits. Usar comas, dos puntos o paréntesis.
+- **Código y nombres de archivos en inglés** (variables, funciones, tipos, carpetas).
+- **Comentarios en español**, solo para explicar qué hace el código. Sin referencias a requerimientos, fases ni notas raras.
+- Textos de la interfaz y documentación en español.
+- **Buenas prácticas y clean code**: funciones y módulos pequeños con una sola responsabilidad, nombres claros, sin código muerto, tipos explícitos en los límites (comandos Rust y API de la interfaz).
+- Nunca borrar archivos del usuario de forma permanente: siempre a la Papelera.
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Escritorio | Tauri 2 |
+| Motor | Rust: `rayon` (escaneo paralelo), `trash`, `sysinfo`, `chrono`, `parking_lot` |
+| Interfaz | React 19, TypeScript, Vite, Tailwind CSS v4 |
+| Animación | `motion` (Framer Motion) + componentes propios estilo React Bits |
+| Estado | `zustand` |
+| Listas | `@tanstack/react-virtual` |
+| Íconos | `lucide-react` |
+| Fuentes | Geist Variable y Geist Mono Variable (`@fontsource-variable`) |
+
+## Comandos
+
+```powershell
+pnpm install          # dependencias de la interfaz
+pnpm tauri dev        # abre la app en modo desarrollo
+pnpm tauri build      # genera el instalador en src-tauri/target/release/bundle
+pnpm build            # compila solo la interfaz (chequeo de tipos)
+cd src-tauri; cargo check   # chequeo rápido del motor Rust
+```
+
+Requisitos de Windows: ver `docs/SETUP.md`.
+
+## Estructura
+
+```
+see-all/
+  CLAUDE.md              contexto para sesiones nuevas
+  docs/                  documentación del proyecto
+  src/                   interfaz React
+    styles/              tokens del design system y CSS global
+    lib/                 api (invoke a Rust), formatos, categorías
+    components/ui/       componentes base del design system
+    components/fx/       efectos y animaciones
+    components/          layout (TitleBar, Sidebar), tabla de archivos
+    pages/               pantallas
+  src-tauri/             motor Rust y configuración de Tauri
+    src/                 comandos, escaneo, consultas, organizador
+```
+
+Detalle completo en `docs/ARCHITECTURE.md`.

@@ -1,0 +1,27 @@
+# Decisiones
+
+Registro de decisiones técnicas y de diseño. Cada una con fecha, qué se decidió y por qué.
+
+## 2026-12-09 · Tauri 2 en vez de Electron
+El motor es Rust nativo y la interfaz es web. El ejecutable pesa unos 10 MB frente a los 150 MB de Electron, y el escaneo corre en Rust sin pasar por Node.
+
+## 2026-12-09 · Walker propio con `rayon` en vez de `jwalk`/`walkdir`
+En Windows, `std::fs::DirEntry::metadata()` reutiliza los datos que ya entrega `FindNextFile`, así que no hace una llamada extra al sistema por archivo. Con un walker propio sobre `rayon::scope` cada carpeta se lee en paralelo y se aprovecha esa ventaja.
+
+## 2026-12-09 · Índice en memoria primero, SQLite después
+Para la primera versión el índice vive en memoria (más simple y muy rápido para consultar). La persistencia en SQLite queda para la fase 5.
+
+## 2026-12-09 · "Último uso" = máximo entre modificación y último acceso
+Windows puede tener desactivada la actualización del último acceso. Tomar el máximo de las dos fechas evita marcar como "sin usar" algo que se editó hace poco.
+
+## 2026-12-09 · El organizador recalcula destinos al aplicar
+La vista previa y la ejecución usan la misma función de planificación. Al aplicar, el motor vuelve a calcular destinos con lo que el usuario marcó y las categorías que cambió, así no se usan rutas viejas si la carpeta cambió entre la vista previa y el clic.
+
+## 2026-12-09 · Historial de "Ordenar" guardado en JSON
+Cada operación se guarda en `journal.json`, en la carpeta de datos de la app, para poder deshacer incluso después de cerrarla.
+
+## 2026-12-09 · Barra de título propia
+Ventana sin decoraciones nativas y barra de título dibujada en React para que el diseño sea uniforme. Botones de minimizar, maximizar y cerrar con permisos explícitos en `capabilities/default.json`.
+
+## 2026-12-09 · Fuentes Geist
+Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.
