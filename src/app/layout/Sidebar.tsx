@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { HardDrive, RefreshCw } from "lucide-react";
-import { Badge, cn, springSnappy } from "@/design-system";
+import { cn, springSnappy } from "@/design-system";
 import { formatBytes, formatNumber, formatRelative } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
-import { NAV_ITEMS, UPCOMING_ITEMS, useNavigation } from "../navigation";
+import { NAV_ITEMS, useNavigation } from "../navigation";
 import { Logo } from "./Logo";
 
 export function Sidebar() {
@@ -57,17 +57,6 @@ export function Sidebar() {
           );
         })}
       </nav>
-
-      <p className="mt-6 px-6 text-[10px] font-semibold tracking-[0.14em] text-subtle uppercase">Próximamente</p>
-      <div className="mt-2 flex flex-col gap-0.5 px-3">
-        {UPCOMING_ITEMS.map(({ label, icon: Icon }) => (
-          <div key={label} className="flex h-9 items-center gap-3 rounded-md px-3 text-[13px] text-subtle">
-            <Icon size={16} />
-            <span className="flex-1">{label}</span>
-            <Badge>Pronto</Badge>
-          </div>
-        ))}
-      </div>
 
       {summary && (
         <div className="mt-auto p-3">

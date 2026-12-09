@@ -12,7 +12,16 @@ import {
 } from "lucide-react";
 import { create } from "zustand";
 
-export type RouteId = "home" | "dashboard" | "explorer" | "heavy" | "unused" | "duplicates" | "cleanup" | "organizer";
+export type RouteId =
+  | "home"
+  | "dashboard"
+  | "map"
+  | "explorer"
+  | "heavy"
+  | "unused"
+  | "duplicates"
+  | "cleanup"
+  | "organizer";
 
 export interface NavItem {
   id: RouteId;
@@ -22,25 +31,16 @@ export interface NavItem {
   requiresScan: boolean;
 }
 
-export interface UpcomingItem {
-  label: string;
-  icon: LucideIcon;
-}
-
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Escanear", icon: Radar, requiresScan: false },
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, requiresScan: true },
+  { id: "map", label: "Mapa del disco", icon: Map, requiresScan: true },
   { id: "explorer", label: "Explorar", icon: FolderSearch, requiresScan: true },
   { id: "heavy", label: "Pesados", icon: Weight, requiresScan: true },
   { id: "unused", label: "Sin usar", icon: Clock4, requiresScan: true },
   { id: "duplicates", label: "Duplicados", icon: Copy, requiresScan: true },
   { id: "cleanup", label: "Limpieza", icon: Sparkles, requiresScan: true },
   { id: "organizer", label: "Ordenar carpeta", icon: FolderInput, requiresScan: false },
-];
-
-/** Secciones planificadas que aún no están disponibles. */
-export const UPCOMING_ITEMS: UpcomingItem[] = [
-  { label: "Mapa del disco", icon: Map },
 ];
 
 interface NavigationState {

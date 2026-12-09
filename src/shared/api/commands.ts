@@ -17,6 +17,7 @@ import type {
   Settings,
   Summary,
   TrashResult,
+  TreeLevel,
   UndoResult,
 } from "./types";
 
@@ -37,6 +38,7 @@ export const api = {
 
   queryFiles: (query: FileQuery) => invoke<FilePage>("query_files", { query }),
   topDirs: (limit: number) => invoke<DirStat[]>("top_dirs", { limit }),
+  dirChildren: (path?: string) => invoke<TreeLevel>("dir_children", { path: path ?? null }),
   trashFiles: (paths: string[]) => invoke<TrashResult>("trash_files", { paths }),
   openPath: (path: string) => invoke<void>("open_path", { path }),
   revealPath: (path: string) => invoke<void>("reveal_path", { path }),

@@ -38,5 +38,8 @@ Los efectos (CountUp, ShinyText, Aurora, spotlight, cascada) se escribieron con 
 ## 2026-12-09 · Ordenar solo mira el primer nivel
 Ordenar mueve los archivos sueltos de la carpeta, no entra en subcarpetas. Así nunca desarma carpetas que el usuario ya organizó (por ejemplo un proyecto descomprimido).
 
+## 2026-12-09 · Solo treemap en el mapa del disco
+El treemap aprovecha todo el espacio y deja leer nombres y tamaños; el sunburst muestra lo mismo con menos área útil y textos difíciles de leer. Se implementó solo el treemap, con navegación por niveles. El layout lo calcula `d3-hierarchy` y los bloques se animan con `motion`.
+
 ## 2026-12-09 · Fuentes Geist
 Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.

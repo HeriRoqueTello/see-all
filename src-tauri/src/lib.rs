@@ -33,6 +33,7 @@ pub fn run() {
             commands::duplicates::cancel_duplicates,
             commands::files::query_files,
             commands::files::top_dirs,
+            commands::files::dir_children,
             commands::files::trash_files,
             commands::files::open_path,
             commands::files::reveal_path,

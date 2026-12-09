@@ -17,6 +17,13 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Barra apilada por tipo y leyenda. Clic en un tipo abre Explorar filtrado.
 - Top 8 archivos y top 8 carpetas más pesadas. Clic muestra el elemento en el Explorador.
 
+## Mapa del disco
+
+- Treemap: cada bloque ocupa un área proporcional a su tamaño. Carpetas en tonos de marca, archivos con el color de su categoría.
+- Clic en una carpeta entra a ella; clic en un archivo lo muestra en el Explorador. Las migas de pan y el botón Subir permiten volver.
+- Hasta 80 bloques por nivel; el resto se agrupa en "N elementos más".
+- Panel lateral con el total de la carpeta y sus 14 elementos más pesados.
+
 ## Explorar
 
 - Búsqueda por nombre. Si se escribe `.pdf` busca por extensión.

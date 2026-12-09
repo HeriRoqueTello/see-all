@@ -1,5 +1,5 @@
 use crate::error::{AppError, AppResult};
-use crate::index::{FilePage, FileQuery};
+use crate::index::{FilePage, FileQuery, TreeLevel};
 use crate::model::{now_unix_seconds, DirStat};
 use crate::state::AppState;
 use crate::system::TrashResult;
@@ -8,6 +8,8 @@ use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
 
 pub const NO_INDEX: &str = "Todavía no hay un escaneo";
+/// Bloques máximos por nivel del mapa del disco.
+const MAP_NODE_LIMIT: usize = 80;
 
 /// Consulta archivos del índice con filtros, orden y paginación.
 #[tauri::command]
@@ -22,6 +24,15 @@ pub fn top_dirs(state: State<'_, AppState>, limit: usize) -> AppResult<Vec<DirSt
     let guard = state.index.read();
     let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
     Ok(index.top_dirs(limit))
+}
+
+/// Contenido directo de una carpeta para el mapa del disco. Sin ruta usa la raíz del escaneo.
+#[tauri::command]
+pub fn dir_children(state: State<'_, AppState>, path: Option<String>) -> AppResult<TreeLevel> {
+    let guard = state.index.read();
+    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let path = path.unwrap_or_else(|| index.root.clone());
+    Ok(index.children(&path, MAP_NODE_LIMIT))
 }
 
 /// Envía archivos o carpetas a la Papelera y los quita del índice.

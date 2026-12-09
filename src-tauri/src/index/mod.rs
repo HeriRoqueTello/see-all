@@ -1,9 +1,11 @@
 mod query;
 pub mod snapshot;
 mod summary;
+mod tree;
 
 pub use query::{FilePage, FileQuery};
 pub use summary::Summary;
+pub use tree::TreeLevel;
 
 use crate::model::{DirStat, FileEntry};
 use crate::scanner::rebuild_directory_stats;
@@ -131,5 +133,19 @@ mod tests {
 
         assert_eq!(index.files.len(), 1);
         assert_eq!(index.files[0].path, "C:\\r\\c.txt");
+    }
+
+    #[test]
+    fn lists_direct_children_for_the_map() {
+        let mut index = index(vec![entry("C:\\r\\x\\a.txt"), entry("C:\\r\\x\\y\\b.txt"), entry("C:\\r\\c.txt")]);
+        rebuild_directory_stats(&mut index);
+
+        let level = index.children("C:\\r", 10);
+        assert_eq!(level.size, 30);
+        assert_eq!(level.nodes.len(), 2);
+        assert!(level.nodes[0].is_dir && level.nodes[0].size == 20);
+
+        let grouped = index.children("C:\\r", 1);
+        assert!(grouped.nodes[1].is_rest);
     }
 }

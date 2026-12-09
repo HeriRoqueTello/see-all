@@ -230,3 +230,19 @@ export interface CleanupReport {
   groups: CleanupGroup[];
   totalBytes: number;
 }
+
+export interface TreeNode {
+  path: string;
+  name: string;
+  size: number;
+  files: number;
+  isDir: boolean;
+  category: Category | null;
+  isRest: boolean;
+}
+
+export interface TreeLevel {
+  path: string;
+  size: number;
+  nodes: TreeNode[];
+}

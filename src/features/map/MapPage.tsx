@@ -1,0 +1,100 @@
+import { ArrowUp, FolderOpen } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Button, Card, PageHeader, toast } from "@/design-system";
+import { api, errorMessage } from "@/shared/api/commands";
+import type { TreeLevel, TreeNode } from "@/shared/api/types";
+import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { Page } from "@/shared/components/Page";
+import { RequireScan } from "@/shared/components/RequireScan";
+import { formatBytes, formatNumber } from "@/shared/lib/format";
+import { useScanStore } from "@/shared/store/scanStore";
+import { Breadcrumb } from "./components/Breadcrumb";
+import { Treemap } from "./components/Treemap";
+
+const SIDE_LIST_LIMIT = 14;
+
+export function MapPage() {
+  return (
+    <Page scroll={false}>
+      <PageHeader
+        eyebrow="Mapa del disco"
+        title="Dónde está tu espacio"
+        description="Cada bloque es tan grande como lo que pesa. Haz clic en una carpeta para entrar, o en un archivo para verlo en el Explorador."
+      />
+      <RequireScan>
+        <MapContent />
+      </RequireScan>
+    </Page>
+  );
+}
+
+function MapContent() {
+  const root = useScanStore((state) => state.summary!.root);
+  const revision = useScanStore((state) => state.revision);
+  const [trail, setTrail] = useState<string[]>([root]);
+  const [level, setLevel] = useState<TreeLevel | null>(null);
+  const current = trail[trail.length - 1];
+
+  // Si cambia el escaneo se vuelve a la raíz
+  useEffect(() => setTrail([root]), [root]);
+
+  useEffect(() => {
+    api
+      .dirChildren(current)
+      .then(setLevel)
+      .catch((error) => toast.error("No se pudo leer la carpeta", errorMessage(error)));
+  }, [current, revision]);
+
+  const open = useCallback((node: TreeNode) => {
+    if (node.isRest) return;
+    if (node.isDir) setTrail((previous) => [...previous, node.path]);
+    else void api.revealPath(node.path);
+  }, []);
+
+  const goUp = () => setTrail((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="flex items-center justify-between gap-4">
+        <Breadcrumb trail={trail} onSelect={(index) => setTrail((previous) => previous.slice(0, index + 1))} />
+        <div className="flex shrink-0 gap-2">
+          <Button size="sm" variant="ghost" icon={FolderOpen} onClick={() => void api.revealPath(current)}>
+            Abrir carpeta
+          </Button>
+          <Button size="sm" icon={ArrowUp} disabled={trail.length === 1} onClick={goUp}>
+            Subir
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex min-h-0 flex-1 gap-4">
+        <Card padded={false} className="min-h-0 flex-1 p-2 [&>div]:h-full">
+          <Treemap nodes={level?.nodes ?? []} onOpen={open} />
+        </Card>
+        <Card className="w-[300px] shrink-0 overflow-y-auto">
+          <p className="text-xs text-muted">Total en esta carpeta</p>
+          <p className="mt-1 font-mono text-2xl font-semibold tabular">{formatBytes(level?.size ?? 0)}</p>
+          <ul className="mt-4 flex flex-col gap-0.5">
+            {level?.nodes.slice(0, SIDE_LIST_LIMIT).map((node) => (
+              <li key={node.path}>
+                <button
+                  type="button"
+                  onClick={() => open(node)}
+                  disabled={node.isRest}
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover:bg-surface-2 disabled:cursor-default"
+                >
+                  <CategoryIcon category={node.category} size={24} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px]">{node.name}</p>
+                    {node.isDir && <p className="text-[11px] text-subtle">{formatNumber(node.files)} archivos</p>}
+                  </div>
+                  <span className="font-mono text-xs text-muted tabular">{formatBytes(node.size)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+    </div>
+  );
+}

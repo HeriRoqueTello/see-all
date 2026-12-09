@@ -34,7 +34,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [ ] Prueba manual completa en la app y ajustes visuales
 
 ## Fase 4: Visual y limpieza
-- [ ] Mapa del disco (treemap, sunburst)
+- [x] Mapa del disco (treemap navegable; sunburst descartado, ver DECISIONS)
 - [x] Duplicados (tamaño, hash parcial, blake3)
 - [x] Limpieza inteligente (temporales, logs, node_modules/target viejos, instaladores, vacíos)
 
