@@ -5,6 +5,12 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
+## Estado actual (2026-12-09)
+
+Fases 0 a 3 implementadas: motor completo en Rust (escaneo, índice, organizador con deshacer) y todas las pantallas principales. Compila sin warnings, `pnpm typecheck` limpio y 7 tests en Rust pasan. Falta la prueba manual en la app. Ver `docs/ROADMAP.md`.
+
+Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
+
 ## Antes de empezar cualquier sesión
 
 1. Lee `docs/ROADMAP.md` para saber en qué fase va el proyecto y qué sigue.
@@ -39,6 +45,13 @@ Idioma del proyecto: **español** (interfaz, documentación y commits).
 | Íconos | `lucide-react` |
 | Fuentes | Geist Variable y Geist Mono Variable (`@fontsource-variable`) |
 
+Versiones instaladas: React 19.3, Vite 8.4, TypeScript 7.0, Tailwind 4.3, motion 15, Tauri 2.13.
+
+## Notas del entorno
+
+- Si `cargo` no se reconoce en la terminal, agregar `%USERPROFILE%\.cargo\bin` al PATH (o abrir una terminal nueva).
+- No tomar capturas de pantalla completa: el usuario puede estar usando el equipo para otras cosas.
+
 ## Comandos
 
 ```powershell
@@ -46,7 +59,9 @@ pnpm install          # dependencias de la interfaz
 pnpm tauri dev        # abre la app en modo desarrollo
 pnpm tauri build      # genera el instalador en src-tauri/target/release/bundle
 pnpm build            # compila solo la interfaz (chequeo de tipos)
+pnpm typecheck        # chequeo de tipos de la interfaz
 cd src-tauri; cargo check   # chequeo rápido del motor Rust
+cd src-tauri; cargo test --lib   # tests del motor
 ```
 
 Requisitos de Windows: ver `docs/SETUP.md`.
@@ -58,14 +73,16 @@ see-all/
   CLAUDE.md              contexto para sesiones nuevas
   docs/                  documentación del proyecto
   src/                   interfaz React
-    styles/              tokens del design system y CSS global
-    lib/                 api (invoke a Rust), formatos, categorías
-    components/ui/       componentes base del design system
-    components/fx/       efectos y animaciones
-    components/          layout (TitleBar, Sidebar), tabla de archivos
-    pages/               pantallas
+    app/                 shell, navegación, TitleBar, Sidebar
+    design-system/       tokens, componentes base y efectos (sin dependencias del proyecto)
+    shared/              api tipada, stores, hooks, utilidades, tabla de archivos
+    features/            una carpeta por pantalla (home, dashboard, explorer, heavy, unused, organizer)
   src-tauri/             motor Rust y configuración de Tauri
-    src/                 comandos, escaneo, consultas, organizador
+    src/scanner/         recorrido paralelo y carpetas pesadas
+    src/index/           consultas y resumen
+    src/organizer/       planificar, ejecutar, historial y deshacer
+    src/system/          discos, carpetas personales, Papelera
+    src/commands/        comandos de Tauri
 ```
 
 Detalle completo en `docs/ARCHITECTURE.md`.

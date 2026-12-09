@@ -3,6 +3,20 @@
 ## 2026-12-09
 
 ### Agregado
-- Documentación base: `CLAUDE.md`, requerimientos, roadmap, decisiones, setup.
-- Configuración inicial de Tauri 2 (`src-tauri/Cargo.toml`, `tauri.conf.json`, permisos).
-- Rust stable instalado en el equipo.
+- Documentación: `CLAUDE.md`, requerimientos, roadmap, decisiones, setup, arquitectura, funcionalidades y design system.
+- Motor en Rust:
+  - Escaneo paralelo con progreso por eventos y cancelación.
+  - Índice en memoria con filtros, orden, paginación y resumen.
+  - Carpetas más pesadas (tamaño acumulado con subcarpetas).
+  - Organizador con vista previa, subcarpetas por fecha, nombres sin conflicto, historial en JSON y deshacer.
+  - Papelera, abrir, mostrar en el Explorador, discos y carpetas personales.
+  - 7 tests unitarios y de integración.
+- Interfaz:
+  - Design system con tokens, 13 componentes base y efectos animados.
+  - Barra de título propia, sidebar animada, transiciones entre pantallas.
+  - Tabla de archivos virtualizada reutilizable con selección múltiple.
+  - Pantallas: Inicio, Dashboard, Explorar, Pesados, Sin usar y Ordenar carpeta.
+- Logo e íconos de la app.
+
+### Entorno
+- Rust stable 1.100.1 y Visual Studio Build Tools 2022 con C++ instalados.

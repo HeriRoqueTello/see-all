@@ -1,0 +1,56 @@
+# Funcionalidades
+
+Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los requerimientos originales.
+
+## Escanear (Inicio)
+
+- Lista de discos con espacio usado y libre. La barra se pone ámbar/roja si el disco pasa el 85%.
+- Accesos rápidos a las carpetas personales que existan en el equipo.
+- "Elegir otra carpeta" abre el selector de Windows.
+- Durante el escaneo: radar animado, archivos, tamaño leído, carpetas, archivos por segundo, tiempo y ruta actual. Botón Cancelar.
+- Al terminar lleva al Dashboard. Si falla o se cancela muestra un aviso.
+- Se saltan `$Recycle.Bin`, `System Volume Information`, `$WinREAgent`, `Config.Msi` y cualquier enlace simbólico o unión (evita ciclos).
+
+## Dashboard
+
+- Espacio ocupado, cantidad de archivos (y cuántos pesan 0 bytes), espacio sin usar hace más de un año e instaladores. Los números suben animados.
+- Barra apilada por tipo y leyenda. Clic en un tipo abre Explorar filtrado.
+- Top 8 archivos y top 8 carpetas más pesadas. Clic muestra el elemento en el Explorador.
+
+## Explorar
+
+- Búsqueda por nombre. Si se escribe `.pdf` busca por extensión.
+- Filtro por una o varias categorías y opción de mostrar archivos ocultos o del sistema (ocultos por defecto).
+- Orden por nombre, tipo, fecha y tamaño haciendo clic en el encabezado.
+- Doble clic abre el archivo. Al pasar el mouse: abrir, mostrar en el Explorador, enviar a la Papelera.
+- Selección múltiple con barra flotante y envío en lote a la Papelera, con confirmación.
+
+## Pesados
+
+- Archivos de más de 100 MB, 500 MB, 1 GB o 5 GB.
+- Vista de carpetas: las 60 más pesadas con barra proporcional.
+
+## Sin usar
+
+- Archivos sin usar hace 6 meses, 1, 2 o 3 años, de más pesado a más liviano.
+- "Último uso" es el máximo entre modificación y último acceso.
+
+## Ordenar carpeta
+
+- Carpeta por defecto: Descargas. Accesos rápidos a Descargas, Escritorio y Documentos, o cualquier otra.
+- Solo mira el primer nivel de la carpeta (los archivos sueltos).
+- Carpetas destino: Imágenes, Videos, Audio, Documentos, Hojas y presentaciones, Comprimidos, Instaladores, Código, Fuentes, Otros.
+- Opciones:
+  - **Subcarpetas por fecha**: usa la fecha de modificación, por ejemplo `Imágenes/2026/12`.
+  - **Mover también las carpetas**: las subcarpetas existentes van a `Carpetas`. Las carpetas destino creadas por la app nunca se mueven.
+- Vista previa: tarjetas por destino con cantidad y tamaño, y lista por grupo donde se puede desmarcar un archivo o un grupo entero y cambiar la categoría de cada archivo.
+- Si el nombre ya existe en el destino se marca "Se renombrará" y queda como `nombre (1).ext`.
+- Se dejan como están: descargas incompletas (`.crdownload`, `.part`, `.partial`, `.download`, `.tmp`, `.opdownload`, `.!ut`), archivos ocultos o del sistema y `desktop.ini`/`thumbs.db`.
+- Al aplicar aparece un aviso con botón **Deshacer**. El historial (últimas 50 operaciones) se guarda en `%APPDATA%\com.seeall.app\organize-journal.json` y permite deshacer incluso después de cerrar la app.
+- Errores comunes traducidos: archivo abierto en otro programa, acceso denegado.
+
+## Limitaciones conocidas
+
+- El índice vive en memoria: al cerrar la app hay que volver a escanear.
+- Después de ordenar una carpeta que estaba dentro del último escaneo, las rutas del índice quedan viejas hasta volver a escanear.
+- La vista previa de Ordenar no está virtualizada; carpetas con muchos miles de archivos sueltos pueden ir más lentas.

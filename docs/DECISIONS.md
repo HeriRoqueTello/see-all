@@ -23,5 +23,17 @@ Cada operación se guarda en `journal.json`, en la carpeta de datos de la app, p
 ## 2026-12-09 · Barra de título propia
 Ventana sin decoraciones nativas y barra de título dibujada en React para que el diseño sea uniforme. Botones de minimizar, maximizar y cerrar con permisos explícitos en `capabilities/default.json`.
 
+## 2026-12-09 · Navegación por estado en vez de router
+Es una app de escritorio con pocas pantallas y sin URLs. Un store (`useNavigation`) con la ruta actual es más simple que un router y permite animar el cambio con `AnimatePresence`.
+
+## 2026-12-09 · Arquitectura por features
+`src/design-system` (sin dependencias del proyecto) → `src/shared` (api, stores, componentes comunes) → `src/features/<feature>`. Así lo reutilizable queda en un solo lugar y cada pantalla es independiente.
+
+## 2026-12-09 · Efectos propios en vez de copiar React Bits
+Los efectos (CountUp, ShinyText, Aurora, spotlight, cascada) se escribieron con `motion` siguiendo el estilo de React Bits, para que usen los tokens del design system y no agreguen dependencias.
+
+## 2026-12-09 · Ordenar solo mira el primer nivel
+Ordenar mueve los archivos sueltos de la carpeta, no entra en subcarpetas. Así nunca desarma carpetas que el usuario ya organizó (por ejemplo un proyecto descomprimido).
+
 ## 2026-12-09 · Fuentes Geist
 Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.

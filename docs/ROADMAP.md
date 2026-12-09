@@ -2,43 +2,50 @@
 
 Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
+**Siguiente paso:** probar la app a mano (`pnpm tauri dev`) con un escaneo real y Ordenar en Descargas, ajustar lo visual que haga falta y empezar la fase 4.
+
 ## Fase 0: Entorno y proyecto
 - [x] Instalar Rust (rustup, stable 1.100.1)
-- [~] Instalar Visual Studio Build Tools con C++ (necesario para compilar en Windows)
-- [~] Estructura Tauri 2 + React + Vite + Tailwind v4
+- [x] Instalar Visual Studio Build Tools 2022 con C++ y Windows 11 SDK
+- [x] Estructura Tauri 2 + React + Vite + Tailwind v4
 - [x] Documentación base y reglas de trabajo
+- [x] Íconos de la app generados desde `src-tauri/icons/logo.svg`
 
 ## Fase 1: Design system
-- [ ] Tokens (colores, fuentes, radios, sombras)
-- [ ] Componentes base: Button, Card, Badge, Input, Toggle, Segmented, Dialog, Toast, Progress
-- [ ] Efectos: CountUp, ShinyText, GradientText, Aurora, SpotlightCard
-- [ ] Layout: TitleBar propia, Sidebar, transiciones entre páginas
+- [x] Tokens (colores, fuentes, radios, sombras, animaciones)
+- [x] Componentes base: Button, Card, Badge, Input, Toggle, SegmentedControl, Checkbox, Dialog, Toaster, ProgressBar, EmptyState, PageHeader, StatCard
+- [x] Efectos: CountUp, ShinyText, Aurora, Stagger, spotlight en Card
+- [x] Layout: barra de título propia, Sidebar animada, transiciones entre páginas
 
 ## Fase 2: Motor de escaneo
-- [ ] Escaneo paralelo con progreso y cancelación
-- [ ] Índice en memoria, resumen y carpetas más pesadas
-- [ ] Consultas con filtros, orden y paginación
-- [ ] Discos y carpetas conocidas
+- [x] Escaneo paralelo con progreso y cancelación
+- [x] Índice en memoria, resumen y carpetas más pesadas
+- [x] Consultas con filtros, orden y paginación
+- [x] Discos y carpetas conocidas
+- [x] Tests: clasificación, escaneo, planificación, aplicar y deshacer
 
 ## Fase 3: Pantallas principales
-- [ ] Inicio (elegir qué escanear, vista de escaneo en vivo)
-- [ ] Dashboard
-- [ ] Explorar
-- [ ] Pesados
-- [ ] Sin usar
-- [ ] Ordenar carpeta con vista previa, opciones e historial con deshacer
+- [x] Inicio (elegir qué escanear, vista de escaneo en vivo)
+- [x] Dashboard
+- [x] Explorar
+- [x] Pesados
+- [x] Sin usar
+- [x] Ordenar carpeta con vista previa, opciones e historial con deshacer
+- [ ] Prueba manual completa en la app y ajustes visuales
 
 ## Fase 4: Visual y limpieza
 - [ ] Mapa del disco (treemap, sunburst)
-- [ ] Duplicados
-- [ ] Limpieza inteligente
+- [ ] Duplicados (tamaño, hash parcial, blake3)
+- [ ] Limpieza inteligente (temporales, cachés, node_modules/target viejos, carpetas vacías)
 
 ## Fase 5: Productividad
 - [ ] Búsqueda `Ctrl+K`
 - [ ] Índice persistente en SQLite
 - [ ] Vigilancia de cambios y orden automático de Descargas
+- [ ] Actualizar el índice después de Ordenar sin volver a escanear
 
 ## Fase 6: Pulido y entrega
 - [ ] Ajustes (exclusiones, tema, umbrales)
+- [ ] Virtualizar la lista de Ordenar para carpetas enormes
 - [ ] Rendimiento con discos grandes
 - [ ] Instalador `.msi` / `.exe`
