@@ -1,6 +1,7 @@
 use crate::index::{snapshot, Index};
 use crate::organizer::Journal;
 use crate::settings::Settings;
+use crate::watcher::DownloadsWatcher;
 use parking_lot::{Mutex, RwLock};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
@@ -38,6 +39,7 @@ pub struct AppState {
     pub cancel_scan: Arc<AtomicBool>,
     pub finding_duplicates: Arc<AtomicBool>,
     pub cancel_duplicates: Arc<AtomicBool>,
+    pub downloads_watcher: Mutex<Option<DownloadsWatcher>>,
 }
 
 impl AppState {
@@ -51,6 +53,7 @@ impl AppState {
             cancel_scan: Arc::new(AtomicBool::new(false)),
             finding_duplicates: Arc::new(AtomicBool::new(false)),
             cancel_duplicates: Arc::new(AtomicBool::new(false)),
+            downloads_watcher: Mutex::new(None),
             paths,
         }
     }

@@ -56,7 +56,7 @@
 }
 
 @utility glass {
-  background: rgb(14 14 21 / 0.72);
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
 }
 

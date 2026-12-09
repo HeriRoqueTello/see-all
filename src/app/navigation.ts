@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Map,
   Radar,
+  Settings,
   Sparkles,
   Weight,
   type LucideIcon,
@@ -21,7 +22,8 @@ export type RouteId =
   | "unused"
   | "duplicates"
   | "cleanup"
-  | "organizer";
+  | "organizer"
+  | "settings";
 
 export interface NavItem {
   id: RouteId;
@@ -42,6 +44,9 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "cleanup", label: "Limpieza", icon: Sparkles, requiresScan: true },
   { id: "organizer", label: "Ordenar carpeta", icon: FolderInput, requiresScan: false },
 ];
+
+/** Va aparte, al pie del menú. */
+export const SETTINGS_ITEM: NavItem = { id: "settings", label: "Ajustes", icon: Settings, requiresScan: false };
 
 interface NavigationState {
   route: RouteId;

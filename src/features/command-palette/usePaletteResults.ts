@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { NAV_ITEMS, useNavigation } from "@/app/navigation";
+import { NAV_ITEMS, SETTINGS_ITEM, useNavigation } from "@/app/navigation";
 import { api } from "@/shared/api/commands";
 import type { FileEntry } from "@/shared/api/types";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
@@ -37,7 +37,7 @@ export function usePaletteResults(query: string): PaletteResult[] {
 
   return useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const pages: PaletteResult[] = NAV_ITEMS.filter((item) => item.label.toLowerCase().includes(needle)).map(
+    const pages: PaletteResult[] = [...NAV_ITEMS, SETTINGS_ITEM].filter((item) => item.label.toLowerCase().includes(needle)).map(
       (item) => ({
         kind: "page",
         id: `page:${item.id}`,

@@ -9,6 +9,10 @@ Todo vive en `src/design-system`. Los tokens están en `styles/tokens.css` dentr
 - Números siempre en Geist Mono con cifras tabulares (`font-mono tabular`).
 - Movimiento con resortes suaves; nada dura más de lo necesario. Se respeta "reducir movimiento".
 
+## Temas
+
+El tema se elige en Ajustes y se aplica con `data-theme="light"` en `<html>`. El tema claro redefine los mismos tokens en `tokens.css` (`:root[data-theme="light"]`), así ningún componente necesita saber qué tema está activo. En claro, los colores de categoría y de estado usan tonos más oscuros para tener contraste sobre blanco.
+
 ## Tipografía
 
 | Uso | Fuente | Clase |

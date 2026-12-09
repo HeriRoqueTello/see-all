@@ -1,0 +1,49 @@
+import { create } from "zustand";
+import { toast } from "@/design-system";
+import { api, errorMessage } from "../api/commands";
+import type { Settings } from "../api/types";
+
+const DEFAULT_SETTINGS: Settings = {
+  theme: "dark",
+  excludedPaths: [],
+  autoOrganizeDownloads: false,
+  organizeByDate: false,
+};
+
+interface SettingsState {
+  settings: Settings;
+  loaded: boolean;
+  load: () => Promise<void>;
+  update: (changes: Partial<Settings>) => Promise<void>;
+}
+
+/** Preferencias del usuario. Se guardan en el motor y el tema se aplica al documento. */
+export const useSettingsStore = create<SettingsState>((set, get) => ({
+  settings: DEFAULT_SETTINGS,
+  loaded: false,
+
+  load: async () => {
+    const settings = await api.getSettings();
+    applyTheme(settings);
+    set({ settings, loaded: true });
+  },
+
+  update: async (changes) => {
+    const previous = get().settings;
+    const next = { ...previous, ...changes };
+    // Se aplica al instante y se revierte si el motor no pudo guardar
+    applyTheme(next);
+    set({ settings: next });
+    try {
+      set({ settings: await api.updateSettings(next) });
+    } catch (error) {
+      applyTheme(previous);
+      set({ settings: previous });
+      toast.error("No se pudo guardar el ajuste", errorMessage(error));
+    }
+  },
+}));
+
+function applyTheme(settings: Settings) {
+  document.documentElement.dataset.theme = settings.theme;
+}

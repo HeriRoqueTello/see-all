@@ -82,8 +82,16 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Al aplicar aparece un aviso con botón **Deshacer**. El historial (últimas 50 operaciones) se guarda en `%APPDATA%\com.seeall.app\organize-journal.json` y permite deshacer incluso después de cerrar la app.
 - Errores comunes traducidos: archivo abierto en otro programa, acceso denegado.
 
+## Ajustes
+
+- **Apariencia**: tema oscuro o claro. Se aplica al instante y se guarda.
+- **Escaneo**: carpetas excluidas, elegidas con el selector de Windows. El escaneo no entra en ellas.
+- **Ordenar**:
+  - **Ordenar Descargas automáticamente**: vigila Descargas; cuando aparece un archivo nuevo espera a que deje de cambiar de tamaño por 3 segundos y lo mueve a su carpeta. Ignora descargas incompletas y ocultos. Cada movimiento queda en el historial para deshacer y aparece un aviso.
+  - **Subcarpetas por fecha por defecto**: se usa en el orden automático y como opción inicial en Ordenar carpeta.
+- Se guarda en `%APPDATA%\com.seeall.app\settings.json`.
+
 ## Limitaciones conocidas
 
-- El índice vive en memoria: al cerrar la app hay que volver a escanear.
-- Después de ordenar una carpeta que estaba dentro del último escaneo, las rutas del índice quedan viejas hasta volver a escanear.
+- El índice guardado refleja el momento del último escaneo: cambios hechos fuera de la app (por ejemplo desde el Explorador) no se ven hasta volver a escanear. Lo que se hace desde la app (Papelera, Ordenar, Deshacer) sí se refleja.
 - La vista previa de Ordenar no está virtualizada; carpetas con muchos miles de archivos sueltos pueden ir más lentas.

@@ -10,8 +10,11 @@ import { HeavyFilesPage } from "@/features/heavy/HeavyFilesPage";
 import { HomePage } from "@/features/home/HomePage";
 import { MapPage } from "@/features/map/MapPage";
 import { OrganizerPage } from "@/features/organizer/OrganizerPage";
+import { SettingsPage } from "@/features/settings/SettingsPage";
 import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
+import { onAutoOrganized } from "@/shared/api/commands";
 import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
+import { useSettingsStore } from "@/shared/store/settingsStore";
 import { Sidebar } from "./layout/Sidebar";
 import { TitleBar } from "./layout/TitleBar";
 import { useNavigation, type RouteId } from "./navigation";
@@ -26,6 +29,7 @@ const PAGES: Record<RouteId, ComponentType> = {
   duplicates: DuplicatesPage,
   cleanup: CleanupPage,
   organizer: OrganizerPage,
+  settings: SettingsPage,
 };
 
 export function App() {
@@ -34,7 +38,10 @@ export function App() {
 
   useEffect(() => {
     void bindScanEvents();
+    void useSettingsStore.getState().load();
   }, []);
+
+  useAutoOrganizeFeedback();
 
   useScanFeedback();
   usePaletteShortcut();
@@ -79,4 +86,15 @@ function useScanFeedback() {
       }),
     [],
   );
+}
+
+/** Avisa cada vez que el orden automático mueve un archivo de Descargas. */
+function useAutoOrganizeFeedback() {
+  useEffect(() => {
+    const unlisten = onAutoOrganized(({ name, destination }) => {
+      toast.success(`Ordené ${name}`, `Ahora está en Descargas/${destination}`);
+      useScanStore.getState().markIndexChanged();
+    });
+    return () => void unlisten.then((dispose) => dispose());
+  }, []);
 }

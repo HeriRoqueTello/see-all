@@ -20,6 +20,9 @@ pub struct ExecutionResult {
     pub journal_id: String,
     pub moved: usize,
     pub failed: Vec<FailedMove>,
+    /// Pares (origen, destino final) de lo que se movió
+    #[serde(skip)]
+    pub moves: Vec<(String, String)>,
 }
 
 /// Mueve los archivos del plan y devuelve el registro para poder deshacer.
@@ -53,6 +56,7 @@ pub fn execute(plan: &OrganizePlan) -> (ExecutionResult, JournalEntry) {
     let result = ExecutionResult {
         journal_id: journal_entry.id.clone(),
         moved: journal_entry.moves.len(),
+        moves: journal_entry.move_pairs(),
         failed,
     };
     (result, journal_entry)

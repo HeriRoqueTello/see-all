@@ -5,15 +5,15 @@ import type { Category, HistoryItem, OrganizeOptions, OrganizePlan } from "@/sha
 import { useKnownFolders } from "@/shared/hooks/useKnownFolders";
 import { formatNumber } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
+import { useSettingsStore } from "@/shared/store/settingsStore";
 import { buildPreviewMoves, groupMoves, toSelection } from "../lib/preview";
-
-const DEFAULT_OPTIONS: OrganizeOptions = { byDate: false, includeFolders: false };
 
 /** Estado y acciones de la pantalla Ordenar carpeta. */
 export function useOrganizer() {
   const knownFolders = useKnownFolders();
+  const byDateDefault = useSettingsStore((state) => state.settings.organizeByDate);
   const [folder, setFolder] = useState<string | null>(null);
-  const [options, setOptions] = useState<OrganizeOptions>(DEFAULT_OPTIONS);
+  const [options, setOptions] = useState<OrganizeOptions>({ byDate: byDateDefault, includeFolders: false });
   const [plan, setPlan] = useState<OrganizePlan | null>(null);
   const [loading, setLoading] = useState(false);
   const [applying, setApplying] = useState(false);

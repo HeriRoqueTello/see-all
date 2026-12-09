@@ -9,6 +9,7 @@ mod scanner;
 mod settings;
 mod state;
 mod system;
+mod watcher;
 mod workflows;
 
 use state::AppState;
@@ -22,6 +23,7 @@ pub fn run() {
             let data_dir = app.path().app_data_dir()?;
             app.manage(AppState::new(&data_dir));
             commands::scan::restore_last_index(app.handle());
+            watcher::sync_downloads_watcher(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

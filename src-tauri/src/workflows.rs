@@ -13,10 +13,9 @@ pub fn organize(app: &AppHandle, request: &OrganizeRequest) -> AppResult<Executi
     let state = app.state::<AppState>();
     let plan = organizer::plan(request)?;
     let (result, entry) = organizer::execute(&plan);
-    let moves = entry.move_pairs();
 
     state.journal.lock().record(entry)?;
-    update_index_after_moves(app, &moves);
+    update_index_after_moves(app, &result.moves);
     Ok(result)
 }
 

@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  AutoOrganized,
   CleanupReport,
   DirStat,
   Drive,
@@ -73,6 +74,10 @@ export const duplicateEvents = {
   onError: (handler: (message: string) => void): Promise<UnlistenFn> =>
     listen<string>("duplicates://error", (event) => handler(event.payload)),
 };
+
+/** Aviso cuando el orden automático movió un archivo de Descargas. */
+export const onAutoOrganized = (handler: (moved: AutoOrganized) => void): Promise<UnlistenFn> =>
+  listen<AutoOrganized>("organizer://auto", (event) => handler(event.payload));
 
 /** Convierte cualquier error de invoke en un texto legible. */
 export function errorMessage(error: unknown): string {

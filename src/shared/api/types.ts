@@ -246,3 +246,8 @@ export interface TreeLevel {
   size: number;
   nodes: TreeNode[];
 }
+
+export interface AutoOrganized {
+  name: string;
+  destination: string;
+}

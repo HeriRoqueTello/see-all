@@ -41,11 +41,11 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 ## Fase 5: Productividad
 - [x] Búsqueda `Ctrl+K`
 - [x] Índice persistente (snapshot MessagePack en vez de SQLite, ver DECISIONS)
-- [ ] Vigilancia de cambios y orden automático de Descargas
+- [x] Orden automático de Descargas (vigilancia con notify)
 - [x] Actualizar el índice después de Ordenar sin volver a escanear
 
 ## Fase 6: Pulido y entrega
-- [ ] Ajustes (exclusiones, tema, umbrales)
+- [x] Ajustes (tema claro/oscuro, exclusiones, orden automático, fecha por defecto)
 - [ ] Virtualizar la lista de Ordenar para carpetas enormes
 - [ ] Rendimiento con discos grandes
 - [ ] Instalador `.msi` / `.exe`
