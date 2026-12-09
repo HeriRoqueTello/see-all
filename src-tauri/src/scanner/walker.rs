@@ -14,8 +14,10 @@ const SKIPPED_DIRS: [&str; 4] = [
     "Config.Msi",
 ];
 
-/// Contadores finales del recorrido.
-pub struct WalkStats {
+/// Resultado final del recorrido.
+pub struct WalkOutput {
+    pub files: Vec<FileEntry>,
+    pub empty_dirs: Vec<String>,
     pub dirs: u64,
     pub errors: u64,
 }
@@ -23,23 +25,28 @@ pub struct WalkStats {
 /// Estado compartido entre todos los hilos que recorren carpetas.
 pub struct WalkContext<'a> {
     files: Mutex<Vec<FileEntry>>,
+    empty_dirs: Mutex<Vec<String>>,
     file_count: AtomicU64,
     dir_count: AtomicU64,
     bytes: AtomicU64,
     errors: AtomicU64,
     current: Mutex<String>,
+    /// Rutas excluidas por el usuario, en minúsculas
+    excluded: Vec<String>,
     cancel: &'a AtomicBool,
 }
 
 impl<'a> WalkContext<'a> {
-    pub fn new(cancel: &'a AtomicBool) -> Self {
+    pub fn new(cancel: &'a AtomicBool, excluded: &[String]) -> Self {
         Self {
             files: Mutex::new(Vec::with_capacity(64 * 1024)),
+            empty_dirs: Mutex::new(Vec::new()),
             file_count: AtomicU64::new(0),
             dir_count: AtomicU64::new(0),
             bytes: AtomicU64::new(0),
             errors: AtomicU64::new(0),
             current: Mutex::new(String::new()),
+            excluded: excluded.iter().map(|path| normalize(path)).collect(),
             cancel,
         }
     }
@@ -54,19 +61,21 @@ impl<'a> WalkContext<'a> {
         }
     }
 
-    pub fn stats(&self) -> WalkStats {
-        WalkStats {
+    pub fn finish(self) -> WalkOutput {
+        WalkOutput {
             dirs: self.dir_count.load(Ordering::Relaxed),
             errors: self.errors.load(Ordering::Relaxed),
+            files: self.files.into_inner(),
+            empty_dirs: self.empty_dirs.into_inner(),
         }
-    }
-
-    pub fn into_files(self) -> Vec<FileEntry> {
-        self.files.into_inner()
     }
 
     fn is_cancelled(&self) -> bool {
         self.cancel.load(Ordering::Relaxed)
+    }
+
+    fn is_excluded(&self, path: &Path) -> bool {
+        !self.excluded.is_empty() && self.excluded.contains(&normalize(&path.to_string_lossy()))
     }
 
     fn record_files(&self, batch: Vec<FileEntry>) {
@@ -102,7 +111,9 @@ pub fn walk<'scope>(dir: PathBuf, context: &'scope WalkContext<'scope>, scope: &
     context.record_current(&dir);
 
     let mut batch = Vec::new();
+    let mut entry_count = 0usize;
     for entry in entries.flatten() {
+        entry_count += 1;
         let Ok(file_type) = entry.file_type() else { continue };
 
         // Los enlaces y uniones se saltan para no entrar en ciclos
@@ -111,8 +122,8 @@ pub fn walk<'scope>(dir: PathBuf, context: &'scope WalkContext<'scope>, scope: &
         }
 
         if file_type.is_dir() {
-            if !is_skipped_dir(&entry) {
-                let path = entry.path();
+            let path = entry.path();
+            if !is_skipped_dir(&entry) && !context.is_excluded(&path) {
                 scope.spawn(move |s| walk(path, context, s));
             }
         } else if file_type.is_file() {
@@ -126,9 +137,17 @@ pub fn walk<'scope>(dir: PathBuf, context: &'scope WalkContext<'scope>, scope: &
         }
     }
 
+    if entry_count == 0 {
+        context.empty_dirs.lock().push(dir.to_string_lossy().into_owned());
+    }
     if !batch.is_empty() {
         context.record_files(batch);
     }
+}
+
+/// Ruta en minúsculas y sin barra final, para comparar sin importar cómo se escribió.
+fn normalize(path: &str) -> String {
+    path.trim_end_matches(['\\', '/']).to_lowercase()
 }
 
 fn is_skipped_dir(entry: &DirEntry) -> bool {

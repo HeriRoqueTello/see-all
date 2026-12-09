@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09 (segunda parte)
+
+### Agregado
+- El último escaneo se guarda en disco (`index.msgpack`) y se carga solo al abrir la app.
+- Ajustes persistentes en `settings.json` con carpetas excluidas del escaneo.
+- Después de Ordenar o Deshacer, el índice sigue a los archivos movidos sin volver a escanear.
+- Enviar a la Papelera acepta carpetas y quita del índice todo lo que tenían dentro.
+- El escaneo registra carpetas vacías y la fecha de último uso más reciente de cada carpeta.
+
 ## 2026-12-09
 
 ### Agregado

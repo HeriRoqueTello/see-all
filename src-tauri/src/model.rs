@@ -77,7 +77,7 @@ impl Category {
 }
 
 /// Un archivo leído durante el escaneo. Las fechas van en segundos Unix.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FileEntry {
     pub path: String,
@@ -98,16 +98,33 @@ impl FileEntry {
     pub fn last_used(&self) -> i64 {
         self.modified.max(self.accessed)
     }
+
+    /// Cambia la ruta del archivo y recalcula los campos que dependen del nombre.
+    pub fn relocate(&mut self, new_path: String) {
+        self.name = std::path::Path::new(&new_path)
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        self.path = new_path;
+        self.refresh_derived();
+    }
+
+    /// Recalcula los campos que no se guardan en disco.
+    pub fn refresh_derived(&mut self) {
+        self.name_lower = self.name.to_lowercase();
+    }
 }
 
 /// Tamaño acumulado de una carpeta (incluye subcarpetas).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DirStat {
     pub path: String,
     pub name: String,
     pub size: u64,
     pub files: u64,
+    /// Último uso más reciente de cualquier archivo dentro de la carpeta
+    pub newest: i64,
 }
 
 /// Convierte una fecha del sistema a segundos Unix, o 0 si no se puede.

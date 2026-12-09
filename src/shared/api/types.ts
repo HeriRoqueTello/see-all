@@ -29,6 +29,8 @@ export interface DirStat {
   name: string;
   size: number;
   files: number;
+  /** Último uso más reciente de cualquier archivo dentro */
+  newest: number;
 }
 
 export interface Bucket {

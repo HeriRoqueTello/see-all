@@ -1,8 +1,8 @@
 use crate::error::{AppError, AppResult};
-use crate::index::Summary;
+use crate::index::{snapshot, Summary};
 use crate::model::now_unix_seconds;
 use crate::scanner;
-use crate::state::AppState;
+use crate::state::{save_index_in_background, AppState};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use tauri::{AppHandle, Emitter, Manager, State};
@@ -19,11 +19,12 @@ pub fn start_scan(app: AppHandle, state: State<'_, AppState>, root: String) -> A
     }
     state.cancel_scan.store(false, Ordering::SeqCst);
 
+    let excluded = state.settings.read().excluded_paths.clone();
     let scanning = state.scanning.clone();
     let cancel = state.cancel_scan.clone();
 
     std::thread::spawn(move || {
-        let result = scanner::scan(&PathBuf::from(&root), &cancel, |progress| {
+        let result = scanner::scan(&PathBuf::from(&root), &excluded, &cancel, |progress| {
             let _ = app.emit(EVENT_PROGRESS, progress);
         });
 
@@ -32,6 +33,7 @@ pub fn start_scan(app: AppHandle, state: State<'_, AppState>, root: String) -> A
                 let summary = index.summary(now_unix_seconds());
                 *app.state::<AppState>().index.write() = Some(index);
                 let _ = app.emit(EVENT_DONE, summary);
+                save_index_in_background(&app);
             }
             Err(error) => {
                 let _ = app.emit(EVENT_ERROR, error);
@@ -52,4 +54,22 @@ pub fn cancel_scan(state: State<'_, AppState>) {
 #[tauri::command]
 pub fn get_summary(state: State<'_, AppState>) -> Option<Summary> {
     state.index.read().as_ref().map(|index| index.summary(now_unix_seconds()))
+}
+
+/// Carga el último escaneo guardado al abrir la app y avisa a la interfaz.
+pub fn restore_last_index(app: &AppHandle) {
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let state = app.state::<AppState>();
+        let Some(index) = snapshot::load(&state.paths.snapshot) else { return };
+
+        let summary = index.summary(now_unix_seconds());
+        let mut slot = state.index.write();
+        // Si el usuario ya empezó un escaneo nuevo, ese tiene prioridad
+        if slot.is_none() && !state.scanning.load(Ordering::SeqCst) {
+            *slot = Some(index);
+            drop(slot);
+            let _ = app.emit(EVENT_DONE, summary);
+        }
+    });
 }

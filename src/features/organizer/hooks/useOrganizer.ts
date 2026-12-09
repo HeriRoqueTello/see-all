@@ -4,6 +4,7 @@ import { api, errorMessage } from "@/shared/api/commands";
 import type { Category, HistoryItem, OrganizeOptions, OrganizePlan } from "@/shared/api/types";
 import { useKnownFolders } from "@/shared/hooks/useKnownFolders";
 import { formatNumber } from "@/shared/lib/format";
+import { useScanStore } from "@/shared/store/scanStore";
 import { buildPreviewMoves, groupMoves, toSelection } from "../lib/preview";
 
 const DEFAULT_OPTIONS: OrganizeOptions = { byDate: false, includeFolders: false };
@@ -91,6 +92,7 @@ export function useOrganizer() {
       } catch (error) {
         toast.error("No se pudo deshacer", errorMessage(error));
       }
+      useScanStore.getState().markIndexChanged();
       loadHistory();
       await loadPreview();
     },
@@ -114,6 +116,7 @@ export function useOrganizer() {
     } finally {
       setApplying(false);
     }
+    useScanStore.getState().markIndexChanged();
     loadHistory();
     await loadPreview();
   }, [folder, options, moves, includedCount, undo, loadHistory, loadPreview]);

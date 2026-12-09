@@ -1,25 +1,67 @@
-use crate::index::Index;
+use crate::index::{snapshot, Index};
 use crate::organizer::Journal;
+use crate::settings::Settings;
 use parking_lot::{Mutex, RwLock};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 use std::sync::Arc;
+use tauri::{AppHandle, Manager};
+
+const JOURNAL_FILE: &str = "organize-journal.json";
+const SETTINGS_FILE: &str = "settings.json";
+const SNAPSHOT_FILE: &str = "index.msgpack";
+
+/// Archivos que la app guarda en su carpeta de datos.
+pub struct AppPaths {
+    pub journal: PathBuf,
+    pub settings: PathBuf,
+    pub snapshot: PathBuf,
+}
+
+impl AppPaths {
+    pub fn new(data_dir: &Path) -> Self {
+        Self {
+            journal: data_dir.join(JOURNAL_FILE),
+            settings: data_dir.join(SETTINGS_FILE),
+            snapshot: data_dir.join(SNAPSHOT_FILE),
+        }
+    }
+}
 
 /// Estado global de la app, compartido por todos los comandos.
 pub struct AppState {
+    pub paths: AppPaths,
     pub index: RwLock<Option<Index>>,
+    pub settings: RwLock<Settings>,
+    pub journal: Mutex<Journal>,
     pub scanning: Arc<AtomicBool>,
     pub cancel_scan: Arc<AtomicBool>,
-    pub journal: Mutex<Journal>,
 }
 
 impl AppState {
-    pub fn new(journal_file: PathBuf) -> Self {
+    pub fn new(data_dir: &Path) -> Self {
+        let paths = AppPaths::new(data_dir);
         Self {
             index: RwLock::new(None),
+            settings: RwLock::new(Settings::load(&paths.settings)),
+            journal: Mutex::new(Journal::load(paths.journal.clone())),
             scanning: Arc::new(AtomicBool::new(false)),
             cancel_scan: Arc::new(AtomicBool::new(false)),
-            journal: Mutex::new(Journal::load(journal_file)),
+            paths,
         }
     }
+}
+
+/// Guarda el índice actual en disco desde un hilo aparte, para no frenar la interfaz.
+pub fn save_index_in_background(app: &AppHandle) {
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let state = app.state::<AppState>();
+        let guard = state.index.read();
+        if let Some(index) = guard.as_ref() {
+            if let Err(error) = snapshot::save(index, &state.paths.snapshot) {
+                eprintln!("no se pudo guardar el índice: {error:?}");
+            }
+        }
+    });
 }

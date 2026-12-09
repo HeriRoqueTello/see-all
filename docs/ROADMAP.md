@@ -40,9 +40,9 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
 ## Fase 5: Productividad
 - [ ] Búsqueda `Ctrl+K`
-- [ ] Índice persistente en SQLite
+- [x] Índice persistente (snapshot MessagePack en vez de SQLite, ver DECISIONS)
 - [ ] Vigilancia de cambios y orden automático de Descargas
-- [ ] Actualizar el índice después de Ordenar sin volver a escanear
+- [x] Actualizar el índice después de Ordenar sin volver a escanear
 
 ## Fase 6: Pulido y entrega
 - [ ] Ajustes (exclusiones, tema, umbrales)

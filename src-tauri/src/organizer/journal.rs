@@ -26,6 +26,13 @@ pub struct JournalEntry {
     pub undone: bool,
 }
 
+impl JournalEntry {
+    /// Pares (origen, destino) de cada archivo movido.
+    pub fn move_pairs(&self) -> Vec<(String, String)> {
+        self.moves.iter().map(|record| (record.from.clone(), record.to.clone())).collect()
+    }
+}
+
 /// Versión resumida para mostrar en el historial.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -42,6 +49,9 @@ pub struct HistoryItem {
 pub struct UndoResult {
     pub restored: usize,
     pub failed: Vec<FailedMove>,
+    /// Movimientos hechos al deshacer (ruta actual, ruta original), para actualizar el índice
+    #[serde(skip)]
+    pub moves: Vec<(String, String)>,
 }
 
 /// Historial de operaciones guardado en un archivo JSON.
@@ -98,7 +108,7 @@ impl Journal {
             return Err(AppError::new("Esta operación ya se deshizo"));
         }
 
-        let mut restored = 0;
+        let mut moves = Vec::new();
         let mut failed = Vec::new();
         let mut recreated_dirs = Vec::new();
 
@@ -112,7 +122,7 @@ impl Journal {
                 continue;
             }
             match move_one(current, Path::new(&record.from), &mut recreated_dirs) {
-                Ok(_) => restored += 1,
+                Ok(original) => moves.push((record.to.clone(), original.to_string_lossy().into_owned())),
                 Err(error) => failed.push(FailedMove { path: record.to.clone(), error }),
             }
         }
@@ -122,7 +132,7 @@ impl Journal {
         entry.undone = true;
         self.save()?;
 
-        Ok(UndoResult { restored, failed })
+        Ok(UndoResult { restored: moves.len(), failed, moves })
     }
 
     fn save(&self) -> AppResult<()> {

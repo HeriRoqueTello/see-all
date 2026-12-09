@@ -42,7 +42,11 @@ export const useScanStore = create<ScanState>((set, get) => ({
 
   refreshSummary: async () => {
     const summary = await api.getSummary();
-    set((state) => ({ summary, revision: state.revision + 1 }));
+    set((state) => ({
+      summary,
+      revision: state.revision + 1,
+      status: state.status === "scanning" ? "scanning" : summary ? "done" : "idle",
+    }));
   },
 
   markIndexChanged: () => {
@@ -72,4 +76,7 @@ export async function bindScanEvents(): Promise<void> {
       error: message,
     })),
   );
+
+  // El último escaneo guardado puede haberse cargado antes de conectar los eventos
+  await useScanStore.getState().refreshSummary();
 }

@@ -1,7 +1,8 @@
 use crate::error::AppResult;
 use crate::organizer::{self, ExecutionResult, HistoryItem, OrganizePlan, OrganizeRequest, UndoResult};
 use crate::state::AppState;
-use tauri::State;
+use crate::workflows;
+use tauri::{AppHandle, State};
 
 /// Calcula la vista previa sin mover nada.
 #[tauri::command]
@@ -11,16 +12,13 @@ pub fn organize_preview(request: OrganizeRequest) -> AppResult<OrganizePlan> {
 
 /// Recalcula el plan con lo que eligió el usuario, lo ejecuta y lo guarda en el historial.
 #[tauri::command]
-pub fn organize_apply(state: State<'_, AppState>, request: OrganizeRequest) -> AppResult<ExecutionResult> {
-    let plan = organizer::plan(&request)?;
-    let (result, entry) = organizer::execute(&plan);
-    state.journal.lock().record(entry)?;
-    Ok(result)
+pub fn organize_apply(app: AppHandle, request: OrganizeRequest) -> AppResult<ExecutionResult> {
+    workflows::organize(&app, &request)
 }
 
 #[tauri::command]
-pub fn organize_undo(state: State<'_, AppState>, id: String) -> AppResult<UndoResult> {
-    state.journal.lock().undo(&id)
+pub fn organize_undo(app: AppHandle, id: String) -> AppResult<UndoResult> {
+    workflows::undo_organize(&app, &id)
 }
 
 #[tauri::command]

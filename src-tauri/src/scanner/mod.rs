@@ -24,9 +24,11 @@ pub struct ScanProgress {
 }
 
 /// Escanea `root` en paralelo y devuelve el índice completo.
+/// Las carpetas de `excluded` no se recorren.
 /// `on_progress` se llama periódicamente desde un hilo aparte.
 pub fn scan(
     root: &Path,
+    excluded: &[String],
     cancel: &AtomicBool,
     on_progress: impl Fn(ScanProgress) + Sync,
 ) -> AppResult<Index> {
@@ -35,7 +37,7 @@ pub fn scan(
     }
 
     let started = Instant::now();
-    let context = WalkContext::new(cancel);
+    let context = WalkContext::new(cancel, excluded);
     let finished = AtomicBool::new(false);
 
     std::thread::scope(|scope| {
@@ -55,19 +57,24 @@ pub fn scan(
     }
 
     on_progress(context.progress(started.elapsed()));
-    let stats = context.stats();
-    let files = context.into_files();
-    let dirs = aggregate::top_directories(root, &files);
+    let output = context.finish();
+    let dirs = aggregate::directory_stats(root, &output.files);
 
     Ok(Index {
         root: root.to_string_lossy().into_owned(),
-        files,
+        files: output.files,
         dirs,
-        dir_count: stats.dirs,
-        errors: stats.errors,
+        empty_dirs: output.empty_dirs,
+        dir_count: output.dirs,
+        errors: output.errors,
         scanned_at: now_unix_seconds(),
         duration_ms: started.elapsed().as_millis() as u64,
     })
+}
+
+/// Recalcula los tamaños de carpetas después de mover o borrar archivos.
+pub fn rebuild_directory_stats(index: &mut Index) {
+    index.dirs = aggregate::directory_stats(Path::new(&index.root), &index.files);
 }
 
 #[cfg(test)]
@@ -85,7 +92,7 @@ mod tests {
         fs::write(root.join("a").join("b").join("tres.mp4"), vec![0u8; 300]).unwrap();
 
         let cancel = AtomicBool::new(false);
-        let index = scan(&root, &cancel, |_| {}).unwrap();
+        let index = scan(&root, &[], &cancel, |_| {}).unwrap();
 
         assert_eq!(index.files.len(), 3);
         assert_eq!(index.files.iter().map(|f| f.size).sum::<u64>(), 600);
@@ -93,6 +100,10 @@ mod tests {
         let folder_a = index.dirs.iter().find(|d| d.name == "a").unwrap();
         assert_eq!(folder_a.size, 500);
         assert_eq!(folder_a.files, 2);
+
+        // Una carpeta excluida no se recorre
+        let index = scan(&root, &[root.join("a").to_string_lossy().into_owned()], &cancel, |_| {}).unwrap();
+        assert_eq!(index.files.len(), 1);
 
         fs::remove_dir_all(root).unwrap();
     }

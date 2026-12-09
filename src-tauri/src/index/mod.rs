@@ -1,17 +1,24 @@
 mod query;
+pub mod snapshot;
 mod summary;
 
-pub use query::{FileQuery, FilePage};
+pub use query::{FilePage, FileQuery};
 pub use summary::Summary;
 
 use crate::model::{DirStat, FileEntry};
-use std::collections::HashSet;
+use crate::scanner::rebuild_directory_stats;
+use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet};
+use std::path::{Path, MAIN_SEPARATOR};
 
 /// Resultado de un escaneo, guardado en memoria para consultarlo rápido.
+#[derive(Serialize, Deserialize)]
 pub struct Index {
     pub root: String,
     pub files: Vec<FileEntry>,
+    /// Todas las carpetas, de más pesada a más liviana
     pub dirs: Vec<DirStat>,
+    pub empty_dirs: Vec<String>,
     pub dir_count: u64,
     pub errors: u64,
     pub scanned_at: i64,
@@ -19,13 +26,110 @@ pub struct Index {
 }
 
 impl Index {
-    /// Quita del índice los archivos que ya no existen (por ejemplo, enviados a la Papelera).
-    pub fn remove_paths(&mut self, paths: &HashSet<String>) {
-        self.files.retain(|file| !paths.contains(&file.path));
-    }
-
     /// Carpetas más pesadas, hasta `limit`.
     pub fn top_dirs(&self, limit: usize) -> Vec<DirStat> {
         self.dirs.iter().take(limit).cloned().collect()
+    }
+
+    /// Quita del índice las rutas borradas. Si una ruta es una carpeta, quita todo lo que tenga dentro.
+    pub fn remove_paths(&mut self, paths: &HashSet<String>) {
+        if paths.is_empty() {
+            return;
+        }
+        let is_removed = |path: &str| Path::new(path).ancestors().any(|p| paths.contains(&*p.to_string_lossy()));
+
+        self.files.retain(|file| !is_removed(&file.path));
+        self.empty_dirs.retain(|dir| !is_removed(dir));
+        rebuild_directory_stats(self);
+    }
+
+    /// Actualiza las rutas de archivos movidos (origen, destino). Acepta archivos y carpetas.
+    pub fn apply_moves(&mut self, moves: &[(String, String)]) {
+        let exact: HashMap<&str, &str> = moves.iter().map(|(from, to)| (from.as_str(), to.as_str())).collect();
+        let folder_moves: Vec<(String, &str)> = moves
+            .iter()
+            .filter(|(_, to)| Path::new(to).is_dir())
+            .map(|(from, to)| (format!("{from}{MAIN_SEPARATOR}"), to.as_str()))
+            .collect();
+
+        let mut changed = false;
+        for file in &mut self.files {
+            if let Some(to) = exact.get(file.path.as_str()) {
+                file.relocate((*to).to_owned());
+                changed = true;
+                continue;
+            }
+            let moved_parent = folder_moves.iter().find(|(prefix, _)| file.path.starts_with(prefix));
+            if let Some((prefix, to)) = moved_parent {
+                let relative = &file.path[prefix.len()..];
+                file.relocate(format!("{to}{MAIN_SEPARATOR}{relative}"));
+                changed = true;
+            }
+        }
+
+        if changed {
+            rebuild_directory_stats(self);
+        }
+    }
+
+    /// Recalcula lo que no se guarda en disco después de cargar un snapshot.
+    fn refresh_derived(&mut self) {
+        for file in &mut self.files {
+            file.refresh_derived();
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{Category, FileEntry};
+
+    fn entry(path: &str) -> FileEntry {
+        let name = Path::new(path).file_name().unwrap().to_string_lossy().into_owned();
+        FileEntry {
+            path: path.into(),
+            name_lower: name.to_lowercase(),
+            name,
+            extension: String::new(),
+            size: 10,
+            modified: 0,
+            accessed: 0,
+            created: 0,
+            category: Category::Other,
+            hidden: false,
+        }
+    }
+
+    fn index(files: Vec<FileEntry>) -> Index {
+        Index {
+            root: "C:\\r".into(),
+            files,
+            dirs: Vec::new(),
+            empty_dirs: Vec::new(),
+            dir_count: 0,
+            errors: 0,
+            scanned_at: 0,
+            duration_ms: 0,
+        }
+    }
+
+    #[test]
+    fn follows_moved_files() {
+        let mut index = index(vec![entry("C:\\r\\a.txt"), entry("C:\\r\\b.txt")]);
+        index.apply_moves(&[("C:\\r\\a.txt".into(), "C:\\r\\Docs\\a (1).txt".into())]);
+
+        assert_eq!(index.files[0].path, "C:\\r\\Docs\\a (1).txt");
+        assert_eq!(index.files[0].name, "a (1).txt");
+        assert_eq!(index.files[1].path, "C:\\r\\b.txt");
+    }
+
+    #[test]
+    fn removes_whole_folders() {
+        let mut index = index(vec![entry("C:\\r\\x\\a.txt"), entry("C:\\r\\x\\y\\b.txt"), entry("C:\\r\\c.txt")]);
+        index.remove_paths(&HashSet::from(["C:\\r\\x".to_owned()]));
+
+        assert_eq!(index.files.len(), 1);
+        assert_eq!(index.files[0].path, "C:\\r\\c.txt");
     }
 }

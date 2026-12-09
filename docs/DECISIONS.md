@@ -8,8 +8,11 @@ El motor es Rust nativo y la interfaz es web. El ejecutable pesa unos 10 MB fren
 ## 2026-12-09 · Walker propio con `rayon` en vez de `jwalk`/`walkdir`
 En Windows, `std::fs::DirEntry::metadata()` reutiliza los datos que ya entrega `FindNextFile`, así que no hace una llamada extra al sistema por archivo. Con un walker propio sobre `rayon::scope` cada carpeta se lee en paralelo y se aprovecha esa ventaja.
 
-## 2026-12-09 · Índice en memoria primero, SQLite después
-Para la primera versión el índice vive en memoria (más simple y muy rápido para consultar). La persistencia en SQLite queda para la fase 5.
+## 2026-12-09 · Índice en memoria con snapshot en MessagePack (no SQLite)
+Las consultas se hacen en memoria con rayon, que es más rápido que SQL para este uso. Para no volver a escanear al abrir la app basta con guardar el índice completo: se usa `rmp-serde` (MessagePack), compacto y estable, escrito primero a un `.tmp` y luego renombrado. SQLite no aporta nada mientras las consultas sigan en memoria. `bincode` se descartó porque su versión 3 ya no se mantiene.
+
+## 2026-12-09 · Módulo workflows
+Las operaciones que tocan varios módulos (mover, actualizar índice, guardar snapshot) viven en `workflows.rs`. Los comandos y el orden automático las reutilizan, así no se duplica la coordinación.
 
 ## 2026-12-09 · "Último uso" = máximo entre modificación y último acceso
 Windows puede tener desactivada la actualización del último acceso. Tomar el máximo de las dos fechas evita marcar como "sin usar" algo que se editó hace poco.
