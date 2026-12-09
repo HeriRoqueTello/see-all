@@ -8,6 +8,7 @@
 - Después de Ordenar o Deshacer, el índice sigue a los archivos movidos sin volver a escanear.
 - Enviar a la Papelera acepta carpetas y quita del índice todo lo que tenían dentro.
 - El escaneo registra carpetas vacías y la fecha de último uso más reciente de cada carpeta.
+- Paleta de búsqueda `Ctrl+K` para saltar a pantallas y encontrar archivos.
 - Pantalla Mapa del disco: treemap animado y navegable por carpetas.
 - Pantalla Limpieza: temporales, logs viejos, dependencias abandonadas, instaladores viejos, archivos y carpetas vacías.
 - Pantalla Duplicados: búsqueda por contenido en tres etapas con BLAKE3, progreso, cancelación y marcado rápido de copias.

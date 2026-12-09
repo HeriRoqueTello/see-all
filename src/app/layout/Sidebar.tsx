@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
-import { HardDrive, RefreshCw } from "lucide-react";
+import { HardDrive, RefreshCw, Search } from "lucide-react";
+import { usePalette } from "@/features/command-palette/paletteStore";
 import { cn, springSnappy } from "@/design-system";
 import { formatBytes, formatNumber, formatRelative } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
@@ -12,6 +13,7 @@ export function Sidebar() {
   const summary = useScanStore((state) => state.summary);
   const status = useScanStore((state) => state.status);
   const startScan = useScanStore((state) => state.startScan);
+  const openPalette = usePalette((state) => state.setOpen);
 
   return (
     <aside className="flex w-[248px] shrink-0 flex-col border-r border-line bg-surface/60">
@@ -23,7 +25,19 @@ export function Sidebar() {
         </div>
       </div>
 
-      <nav className="mt-2 flex flex-col gap-0.5 px-3">
+      <div className="px-3">
+        <button
+          type="button"
+          onClick={() => openPalette(true)}
+          className="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface-2 px-3 text-[13px] text-subtle transition-colors hover:border-line-strong hover:text-muted"
+        >
+          <Search size={14} />
+          <span className="flex-1 text-left">Buscar…</span>
+          <kbd className="rounded-sm border border-line px-1.5 font-mono text-[10px]">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <nav className="mt-3 flex flex-col gap-0.5 px-3">
         {NAV_ITEMS.map((item) => {
           const active = route === item.id;
           const Icon = item.icon;

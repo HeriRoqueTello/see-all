@@ -39,7 +39,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Limpieza inteligente (temporales, logs, node_modules/target viejos, instaladores, vacíos)
 
 ## Fase 5: Productividad
-- [ ] Búsqueda `Ctrl+K`
+- [x] Búsqueda `Ctrl+K`
 - [x] Índice persistente (snapshot MessagePack en vez de SQLite, ver DECISIONS)
 - [ ] Vigilancia de cambios y orden automático de Descargas
 - [x] Actualizar el índice después de Ordenar sin volver a escanear

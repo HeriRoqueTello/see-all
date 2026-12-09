@@ -2,6 +2,12 @@
 
 Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los requerimientos originales.
 
+## Búsqueda rápida (Ctrl+K)
+
+- `Ctrl+K` desde cualquier pantalla, o el botón "Buscar…" del menú lateral.
+- Busca pantallas por nombre y, si hay un escaneo, los 8 archivos más pesados cuyo nombre coincide (desde 2 letras, incluye ocultos).
+- Flechas para moverse, Enter para ir a la pantalla o mostrar el archivo en el Explorador, Ctrl+Enter para abrir el archivo, Esc para cerrar.
+
 ## Escanear (Inicio)
 
 - Lista de discos con espacio usado y libre. La barra se pone ámbar/roja si el disco pasa el 85%.

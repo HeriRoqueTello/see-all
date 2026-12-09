@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ComponentType } from "react";
 import { Toaster, toast } from "@/design-system";
+import { CommandPalette, usePaletteShortcut } from "@/features/command-palette/CommandPalette";
 import { CleanupPage } from "@/features/cleanup/CleanupPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { DuplicatesPage } from "@/features/duplicates/DuplicatesPage";
@@ -36,6 +37,7 @@ export function App() {
   }, []);
 
   useScanFeedback();
+  usePaletteShortcut();
 
   return (
     <div className="flex h-full">
@@ -57,6 +59,7 @@ export function App() {
           </AnimatePresence>
         </main>
       </div>
+      <CommandPalette />
       <Toaster />
     </div>
   );
