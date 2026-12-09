@@ -6,7 +6,7 @@ const SECONDS_PER_YEAR: i64 = 365 * 86_400;
 const TOP_FILES_LIMIT: usize = 8;
 const TOP_DIRS_LIMIT: usize = 8;
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CategoryStat {
     pub category: Category,
@@ -15,7 +15,7 @@ pub struct CategoryStat {
 }
 
 /// Cantidad y tamaño de un grupo de archivos.
-#[derive(Default, Serialize)]
+#[derive(Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Bucket {
     pub count: u64,
@@ -30,7 +30,7 @@ impl Bucket {
 }
 
 /// Resumen del escaneo para el Dashboard.
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Summary {
     pub root: String,

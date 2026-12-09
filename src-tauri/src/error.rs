@@ -1,7 +1,7 @@
 use serde::{Serialize, Serializer};
 
 /// Error que se envía a la interfaz como texto legible.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct AppError(String);
 
 impl AppError {

@@ -38,7 +38,7 @@ impl Category {
             | "heic" | "heif" | "avif" | "raw" | "cr2" | "nef" | "arw" | "dng" | "psd" | "ai"
             | "xcf" | "jfif" => Category::Image,
             "mp4" | "mkv" | "mov" | "avi" | "wmv" | "flv" | "webm" | "m4v" | "mpg" | "mpeg"
-            | "3gp" | "ts" | "vob" => Category::Video,
+            | "3gp" | "vob" => Category::Video,
             "mp3" | "wav" | "flac" | "aac" | "ogg" | "m4a" | "wma" | "opus" | "aiff" | "mid"
             | "midi" => Category::Audio,
             "pdf" | "doc" | "docx" | "odt" | "rtf" | "txt" | "md" | "epub" | "mobi" | "pages"
