@@ -1,0 +1,179 @@
+// Tipos que reflejan exactamente las estructuras que devuelve el motor en Rust.
+
+export type Category =
+  | "image"
+  | "video"
+  | "audio"
+  | "document"
+  | "sheet"
+  | "archive"
+  | "installer"
+  | "code"
+  | "font"
+  | "other";
+
+export interface FileEntry {
+  path: string;
+  name: string;
+  extension: string;
+  size: number;
+  modified: number;
+  accessed: number;
+  created: number;
+  category: Category;
+  hidden: boolean;
+}
+
+export interface DirStat {
+  path: string;
+  name: string;
+  size: number;
+  files: number;
+}
+
+export interface Bucket {
+  count: number;
+  bytes: number;
+}
+
+export interface CategoryStat extends Bucket {
+  category: Category;
+}
+
+export interface Summary {
+  root: string;
+  totalFiles: number;
+  totalBytes: number;
+  dirCount: number;
+  errors: number;
+  scannedAt: number;
+  durationMs: number;
+  categories: CategoryStat[];
+  unusedOverYear: Bucket;
+  installers: Bucket;
+  emptyFiles: number;
+  largestFiles: FileEntry[];
+  largestDirs: DirStat[];
+}
+
+export interface ScanProgress {
+  files: number;
+  dirs: number;
+  bytes: number;
+  current: string;
+  elapsedMs: number;
+}
+
+export type SortKey = "size" | "name" | "extension" | "category" | "modified" | "accessed" | "lastUsed";
+
+export interface FileQuery {
+  search?: string;
+  categories?: Category[];
+  minSize?: number;
+  maxSize?: number;
+  unusedDays?: number;
+  includeHidden?: boolean;
+  sort?: SortKey;
+  descending?: boolean;
+  offset?: number;
+  limit?: number;
+}
+
+export interface FilePage {
+  total: number;
+  totalBytes: number;
+  items: FileEntry[];
+}
+
+export interface TrashResult {
+  trashed: string[];
+  failed: string[];
+}
+
+export interface Drive {
+  name: string;
+  mountPoint: string;
+  fileSystem: string;
+  totalBytes: number;
+  freeBytes: number;
+  removable: boolean;
+}
+
+export type KnownFolderId = "downloads" | "desktop" | "documents" | "pictures" | "videos" | "music";
+
+export interface KnownFolder {
+  id: KnownFolderId;
+  path: string;
+}
+
+export interface OrganizeOptions {
+  byDate: boolean;
+  includeFolders: boolean;
+}
+
+export interface OrganizeSelection {
+  from: string;
+  category: Category | null;
+}
+
+export interface OrganizeRequest {
+  folder: string;
+  options: OrganizeOptions;
+  selection?: OrganizeSelection[];
+}
+
+export interface PlannedMove {
+  from: string;
+  to: string;
+  name: string;
+  group: string;
+  relativeDestination: string;
+  category: Category | null;
+  size: number;
+  modified: number;
+  isDir: boolean;
+  renamed: boolean;
+}
+
+export interface SkippedItem {
+  name: string;
+  reason: string;
+}
+
+export interface GroupStat {
+  name: string;
+  category: Category | null;
+  count: number;
+  bytes: number;
+}
+
+export interface OrganizePlan {
+  folder: string;
+  moves: PlannedMove[];
+  skipped: SkippedItem[];
+  groups: GroupStat[];
+}
+
+export interface FailedMove {
+  path: string;
+  error: string;
+}
+
+export interface ExecutionResult {
+  journalId: string;
+  moved: number;
+  failed: FailedMove[];
+}
+
+export interface UndoResult {
+  restored: number;
+  failed: FailedMove[];
+}
+
+export interface HistoryItem {
+  id: string;
+  folder: string;
+  createdAt: number;
+  moved: number;
+  undone: boolean;
+}

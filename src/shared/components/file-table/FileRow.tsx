@@ -1,0 +1,95 @@
+import { ExternalLink, FolderOpen, Trash2, type LucideIcon } from "lucide-react";
+import { memo } from "react";
+import { Badge, Checkbox, cn } from "@/design-system";
+import { api } from "../../api/commands";
+import type { FileEntry } from "../../api/types";
+import { CATEGORY_META } from "../../lib/categories";
+import { formatBytes, formatDate, formatRelative, lastUsed, parentPath } from "../../lib/format";
+import { CategoryIcon } from "../CategoryIcon";
+import { GRID_TEMPLATE, type DateColumn } from "./columns";
+
+interface FileRowProps {
+  file: FileEntry;
+  selected: boolean;
+  dateColumn: DateColumn;
+  onToggle: (file: FileEntry) => void;
+  onTrash: (file: FileEntry) => void;
+}
+
+function FileRowComponent({ file, selected, dateColumn, onToggle, onTrash }: FileRowProps) {
+  const meta = CATEGORY_META[file.category];
+  const date = dateColumn === "lastUsed" ? lastUsed(file) : file.modified;
+
+  return (
+    <div
+      onClick={() => onToggle(file)}
+      onDoubleClick={() => void api.openPath(file.path)}
+      className={cn(
+        "group grid h-full cursor-default items-center rounded-md px-3 transition-colors duration-150",
+        selected ? "bg-accent/10" : "hover:bg-surface-2",
+      )}
+      style={{ gridTemplateColumns: GRID_TEMPLATE }}
+    >
+      <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={`Seleccionar ${file.name}`} />
+
+      <div className="flex min-w-0 items-center gap-3 pr-4">
+        <CategoryIcon category={file.category} size={32} />
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium" title={file.name}>
+            {file.name}
+          </p>
+          <p className="truncate text-[11px] text-subtle" title={file.path}>
+            {parentPath(file.path)}
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <Badge color={meta.color}>{meta.label}</Badge>
+      </div>
+
+      <div className="flex flex-col" title={formatDate(date)}>
+        <span className="text-[13px] text-muted">{formatRelative(date)}</span>
+        <span className="text-[11px] text-subtle">{formatDate(date)}</span>
+      </div>
+
+      <span className="text-right font-mono text-[13px] font-medium tabular">{formatBytes(file.size)}</span>
+
+      <div className="flex justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+        <RowAction icon={ExternalLink} label="Abrir" onClick={() => void api.openPath(file.path)} />
+        <RowAction icon={FolderOpen} label="Mostrar en el Explorador" onClick={() => void api.revealPath(file.path)} />
+        <RowAction icon={Trash2} label="Enviar a la Papelera" danger onClick={() => onTrash(file)} />
+      </div>
+    </div>
+  );
+}
+
+interface RowActionProps {
+  icon: LucideIcon;
+  label: string;
+  danger?: boolean;
+  onClick: () => void;
+}
+
+function RowAction({ icon: Icon, label, danger, onClick }: RowActionProps) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={(event) => {
+        event.stopPropagation();
+        onClick();
+      }}
+      className={cn(
+        "flex size-7 cursor-pointer items-center justify-center rounded-sm text-subtle transition-colors",
+        danger ? "hover:bg-danger/15 hover:text-danger" : "hover:bg-surface-3 hover:text-fg",
+      )}
+    >
+      <Icon size={14} />
+    </button>
+  );
+}
+
+/** Fila memorizada: solo se redibuja si cambia su archivo o su selección. */
+export const FileRow = memo(FileRowComponent);

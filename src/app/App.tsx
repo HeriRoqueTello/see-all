@@ -1,0 +1,73 @@
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, type ComponentType } from "react";
+import { Toaster, toast } from "@/design-system";
+import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { ExplorerPage } from "@/features/explorer/ExplorerPage";
+import { HeavyFilesPage } from "@/features/heavy/HeavyFilesPage";
+import { HomePage } from "@/features/home/HomePage";
+import { OrganizerPage } from "@/features/organizer/OrganizerPage";
+import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
+import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
+import { Sidebar } from "./layout/Sidebar";
+import { TitleBar } from "./layout/TitleBar";
+import { useNavigation, type RouteId } from "./navigation";
+
+const PAGES: Record<RouteId, ComponentType> = {
+  home: HomePage,
+  dashboard: DashboardPage,
+  explorer: ExplorerPage,
+  heavy: HeavyFilesPage,
+  unused: UnusedFilesPage,
+  organizer: OrganizerPage,
+};
+
+export function App() {
+  const route = useNavigation((state) => state.route);
+  const Page = PAGES[route];
+
+  useEffect(() => {
+    void bindScanEvents();
+  }, []);
+
+  useScanFeedback();
+
+  return (
+    <div className="flex h-full">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TitleBar />
+        <main className="relative min-h-0 flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={route}
+              className="h-full"
+              initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Page />
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
+      <Toaster />
+    </div>
+  );
+}
+
+/** Avisa cuando termina o falla un escaneo y lleva al Dashboard al terminar. */
+function useScanFeedback() {
+  useEffect(
+    () =>
+      useScanStore.subscribe((state, previous) => {
+        if (state.error && state.error !== previous.error) {
+          toast.error("El escaneo no terminó", state.error);
+        }
+        if (previous.status === "scanning" && state.status === "done" && !state.error) {
+          useNavigation.getState().navigate("dashboard");
+        }
+      }),
+    [],
+  );
+}
