@@ -69,3 +69,31 @@ pub fn scan(
         duration_ms: started.elapsed().as_millis() as u64,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+
+    #[test]
+    fn scans_nested_folders_and_sums_sizes() {
+        let root = std::env::temp_dir().join(format!("see-all-scan-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("a").join("b")).unwrap();
+        fs::write(root.join("uno.txt"), vec![0u8; 100]).unwrap();
+        fs::write(root.join("a").join("dos.png"), vec![0u8; 200]).unwrap();
+        fs::write(root.join("a").join("b").join("tres.mp4"), vec![0u8; 300]).unwrap();
+
+        let cancel = AtomicBool::new(false);
+        let index = scan(&root, &cancel, |_| {}).unwrap();
+
+        assert_eq!(index.files.len(), 3);
+        assert_eq!(index.files.iter().map(|f| f.size).sum::<u64>(), 600);
+        // La carpeta "a" incluye lo que hay en "a/b"
+        let folder_a = index.dirs.iter().find(|d| d.name == "a").unwrap();
+        assert_eq!(folder_a.size, 500);
+        assert_eq!(folder_a.files, 2);
+
+        fs::remove_dir_all(root).unwrap();
+    }
+}
