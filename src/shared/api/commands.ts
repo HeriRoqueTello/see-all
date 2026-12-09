@@ -3,6 +3,8 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
   DirStat,
   Drive,
+  DuplicateProgress,
+  DuplicateReport,
   ExecutionResult,
   FilePage,
   FileQuery,
@@ -11,6 +13,7 @@ import type {
   OrganizePlan,
   OrganizeRequest,
   ScanProgress,
+  Settings,
   Summary,
   TrashResult,
   UndoResult,
@@ -22,6 +25,12 @@ export const api = {
   startScan: (root: string) => invoke<void>("start_scan", { root }),
   cancelScan: () => invoke<void>("cancel_scan"),
   getSummary: () => invoke<Summary | null>("get_summary"),
+
+  startDuplicates: (minSize: number) => invoke<void>("start_duplicates", { minSize }),
+  cancelDuplicates: () => invoke<void>("cancel_duplicates"),
+
+  getSettings: () => invoke<Settings>("get_settings"),
+  updateSettings: (settings: Settings) => invoke<Settings>("update_settings", { settings }),
 
   queryFiles: (query: FileQuery) => invoke<FilePage>("query_files", { query }),
   topDirs: (limit: number) => invoke<DirStat[]>("top_dirs", { limit }),
@@ -47,6 +56,17 @@ export const scanEvents = {
     listen<Summary>("scan://done", (event) => handler(event.payload)),
   onError: (handler: (message: string) => void): Promise<UnlistenFn> =>
     listen<string>("scan://error", (event) => handler(event.payload)),
+};
+
+// Eventos de la búsqueda de duplicados.
+
+export const duplicateEvents = {
+  onProgress: (handler: (progress: DuplicateProgress) => void): Promise<UnlistenFn> =>
+    listen<DuplicateProgress>("duplicates://progress", (event) => handler(event.payload)),
+  onDone: (handler: (report: DuplicateReport) => void): Promise<UnlistenFn> =>
+    listen<DuplicateReport>("duplicates://done", (event) => handler(event.payload)),
+  onError: (handler: (message: string) => void): Promise<UnlistenFn> =>
+    listen<string>("duplicates://error", (event) => handler(event.payload)),
 };
 
 /** Convierte cualquier error de invoke en un texto legible. */

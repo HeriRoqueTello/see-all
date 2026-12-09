@@ -35,7 +35,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
 ## Fase 4: Visual y limpieza
 - [ ] Mapa del disco (treemap, sunburst)
-- [ ] Duplicados (tamaño, hash parcial, blake3)
+- [x] Duplicados (tamaño, hash parcial, blake3)
 - [ ] Limpieza inteligente (temporales, cachés, node_modules/target viejos, carpetas vacías)
 
 ## Fase 5: Productividad

@@ -35,6 +35,15 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Archivos sin usar hace 6 meses, 1, 2 o 3 años, de más pesado a más liviano.
 - "Último uso" es el máximo entre modificación y último acceso.
 
+## Duplicados
+
+- Compara el contenido real, no el nombre. Tamaño mínimo: todos, 1 MB, 10 MB o 100 MB (por defecto 1 MB). Ignora ocultos y archivos de 0 bytes.
+- Tres etapas para leer lo mínimo: mismo tamaño, mismo inicio y final (16 KB de cada lado), mismo contenido completo con BLAKE3. Los archivos de 32 KB o menos ya se leen completos en la segunda etapa.
+- Progreso por etapa (archivos o bytes) y botón Cancelar. La búsqueda sigue aunque cambies de pantalla.
+- Resultado: espacio repetido, copias de más y grupos ordenados por espacio desperdiciado (hasta 1.000 grupos, se muestran de a 40).
+- En cada grupo la copia más antigua va primero con la etiqueta "Más antiguo".
+- "Marcar copias" selecciona todas menos la más antigua de cada grupo, para mandarlas a la Papelera en un paso.
+
 ## Ordenar carpeta
 
 - Carpeta por defecto: Descargas. Accesos rápidos a Descargas, Escritorio y Documentos, o cualquier otra.

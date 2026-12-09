@@ -179,3 +179,32 @@ export interface HistoryItem {
   moved: number;
   undone: boolean;
 }
+
+export type Theme = "dark" | "light";
+
+export interface Settings {
+  theme: Theme;
+  excludedPaths: string[];
+  autoOrganizeDownloads: boolean;
+  organizeByDate: boolean;
+}
+
+export interface DuplicateProgress {
+  stage: "partial" | "full";
+  done: number;
+  total: number;
+}
+
+export interface DuplicateGroup {
+  id: string;
+  size: number;
+  wasted: number;
+  files: FileEntry[];
+}
+
+export interface DuplicateReport {
+  groups: DuplicateGroup[];
+  totalWasted: number;
+  duplicateFiles: number;
+  durationMs: number;
+}

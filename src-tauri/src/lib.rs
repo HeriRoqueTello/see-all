@@ -1,4 +1,5 @@
 mod commands;
+mod duplicates;
 mod error;
 mod index;
 mod model;
@@ -26,6 +27,8 @@ pub fn run() {
             commands::scan::start_scan,
             commands::scan::cancel_scan,
             commands::scan::get_summary,
+            commands::duplicates::start_duplicates,
+            commands::duplicates::cancel_duplicates,
             commands::files::query_files,
             commands::files::top_dirs,
             commands::files::trash_files,

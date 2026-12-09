@@ -2,14 +2,21 @@ import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button, Dialog, toast } from "@/design-system";
 import { api, errorMessage } from "../../api/commands";
-import type { FileEntry } from "../../api/types";
 import { formatBytes, formatNumber } from "../../lib/format";
 import { useScanStore } from "../../store/scanStore";
 
+/** Lo mínimo que necesita el diálogo: sirve para archivos y para carpetas. */
+export interface TrashTarget {
+  path: string;
+  name: string;
+  size: number;
+}
+
 interface TrashDialogProps {
-  files: FileEntry[];
+  files: TrashTarget[];
   onClose: () => void;
-  onDone: () => void;
+  /** Recibe las rutas que sí llegaron a la Papelera */
+  onDone: (trashed: string[]) => void;
 }
 
 const PREVIEW_LIMIT = 4;
@@ -26,15 +33,15 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
       const result = await api.trashFiles(files.map((file) => file.path));
       if (result.trashed.length > 0) {
         toast.success(
-          `${formatNumber(result.trashed.length)} archivos enviados a la Papelera`,
+          `${formatNumber(result.trashed.length)} elementos enviados a la Papelera`,
           "Puedes recuperarlos desde la Papelera de reciclaje.",
         );
       }
       if (result.failed.length > 0) {
-        toast.error(`${result.failed.length} archivos no se pudieron mover`, "Puede que estén abiertos o protegidos.");
+        toast.error(`${result.failed.length} no se pudieron mover`, "Puede que estén abiertos o protegidos.");
       }
       markIndexChanged();
-      onDone();
+      onDone(result.trashed);
     } catch (error) {
       toast.error("No se pudo completar", errorMessage(error));
     } finally {
@@ -47,7 +54,7 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
     <Dialog
       open={files.length > 0}
       onClose={onClose}
-      title={files.length === 1 ? "¿Enviar a la Papelera?" : `¿Enviar ${formatNumber(files.length)} archivos a la Papelera?`}
+      title={files.length === 1 ? "¿Enviar a la Papelera?" : `¿Enviar ${formatNumber(files.length)} elementos a la Papelera?`}
       description={
         <>
           Se liberarán <span className="font-mono font-semibold text-fg">{formatBytes(totalBytes)}</span>. Podrás

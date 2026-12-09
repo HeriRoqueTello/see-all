@@ -1,0 +1,86 @@
+import { ExternalLink, FolderOpen } from "lucide-react";
+import { memo } from "react";
+import { Badge, Card, Checkbox, cn } from "@/design-system";
+import { api } from "@/shared/api/commands";
+import type { DuplicateGroup, FileEntry } from "@/shared/api/types";
+import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { formatBytes, formatDate, parentPath } from "@/shared/lib/format";
+
+interface DuplicateGroupCardProps {
+  group: DuplicateGroup;
+  isSelected: (file: FileEntry) => boolean;
+  onToggle: (file: FileEntry) => void;
+}
+
+/** Un grupo de copias idénticas. La primera es la más antigua y se marca como original. */
+function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateGroupCardProps) {
+  const first = group.files[0];
+
+  return (
+    <Card padded={false}>
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+        <CategoryIcon category={first.category} size={30} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold">{first.name}</p>
+          <p className="text-[11px] text-subtle">
+            {group.files.length} copias de <span className="font-mono">{formatBytes(group.size)}</span>
+          </p>
+        </div>
+        <Badge tone="warning">{formatBytes(group.wasted)} repetidos</Badge>
+      </div>
+      <ul className="p-1.5">
+        {group.files.map((file, index) => {
+          const selected = isSelected(file);
+          return (
+            <li
+              key={file.path}
+              onClick={() => onToggle(file)}
+              className={cn(
+                "group flex items-center gap-3 rounded-md px-2.5 py-2 transition-colors",
+                selected ? "bg-danger/8" : "hover:bg-surface-2",
+              )}
+            >
+              <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={`Seleccionar ${file.path}`} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px]" title={file.path}>
+                  {parentPath(file.path)}
+                </p>
+                <p className="text-[11px] text-subtle">
+                  {file.name} · {formatDate(file.modified)}
+                </p>
+              </div>
+              {index === 0 && <Badge tone="success">Más antiguo</Badge>}
+              <div className="flex gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+                <IconButton label="Abrir" onClick={() => void api.openPath(file.path)}>
+                  <ExternalLink size={14} />
+                </IconButton>
+                <IconButton label="Mostrar en el Explorador" onClick={() => void api.revealPath(file.path)}>
+                  <FolderOpen size={14} />
+                </IconButton>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
+  );
+}
+
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={(event) => {
+        event.stopPropagation();
+        onClick();
+      }}
+      className="flex size-7 cursor-pointer items-center justify-center rounded-sm text-subtle hover:bg-surface-3 hover:text-fg"
+    >
+      {children}
+    </button>
+  );
+}
+
+export const DuplicateGroupCard = memo(DuplicateGroupCardComponent);

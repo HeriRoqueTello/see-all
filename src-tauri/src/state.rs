@@ -36,6 +36,8 @@ pub struct AppState {
     pub journal: Mutex<Journal>,
     pub scanning: Arc<AtomicBool>,
     pub cancel_scan: Arc<AtomicBool>,
+    pub finding_duplicates: Arc<AtomicBool>,
+    pub cancel_duplicates: Arc<AtomicBool>,
 }
 
 impl AppState {
@@ -47,6 +49,8 @@ impl AppState {
             journal: Mutex::new(Journal::load(paths.journal.clone())),
             scanning: Arc::new(AtomicBool::new(false)),
             cancel_scan: Arc::new(AtomicBool::new(false)),
+            finding_duplicates: Arc::new(AtomicBool::new(false)),
+            cancel_duplicates: Arc::new(AtomicBool::new(false)),
             paths,
         }
     }

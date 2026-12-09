@@ -8,6 +8,7 @@
 - Después de Ordenar o Deshacer, el índice sigue a los archivos movidos sin volver a escanear.
 - Enviar a la Papelera acepta carpetas y quita del índice todo lo que tenían dentro.
 - El escaneo registra carpetas vacías y la fecha de último uso más reciente de cada carpeta.
+- Pantalla Duplicados: búsqueda por contenido en tres etapas con BLAKE3, progreso, cancelación y marcado rápido de copias.
 
 ## 2026-12-09
 
