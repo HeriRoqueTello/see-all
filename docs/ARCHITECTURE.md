@@ -10,10 +10,11 @@
 └───────────────────────────────────┬────────────────────────────────────────┘
                                     │  IPC de Tauri (JSON)
 ┌───────────────────────────────────▼──────── Motor (Rust) ──────────────────┐
-│  commands/*  ──►  scanner  ──►  index (query, summary)                     │
-│              ──►  organizer (planner, executor, journal)                   │
+│  commands/*  ──►  scanner  ──►  index (query, summary, tree, snapshot)     │
+│              ──►  workflows ──► organizer (planner, executor, journal)     │
+│              ──►  duplicates · cleanup · settings · watcher                │
 │              ──►  system (drives, known_folders, file_actions)             │
-│  state.rs: AppState { index, journal, flags de escaneo }                   │
+│  state.rs: AppState { index, settings, journal, watcher, banderas }        │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -26,11 +27,16 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | raíz | `lib.rs` | Arma la app Tauri, registra plugins, estado y comandos |
 | | `model.rs` | `Category`, `FileEntry`, `DirStat`, utilidades de fechas, extensión y atributos ocultos |
 | | `error.rs` | `AppError`: error que se serializa como texto para la interfaz |
-| | `state.rs` | `AppState`: índice en memoria, historial y banderas del escaneo |
+| | `state.rs` | `AppState`: índice, ajustes, historial, vigilante y banderas. Rutas de archivos de datos y guardado del índice en segundo plano |
+| | `settings.rs` | `Settings` guardados en `settings.json` |
+| | `workflows.rs` | Operaciones que combinan módulos: ordenar, deshacer y Papelera actualizando y guardando el índice |
+| | `watcher.rs` | Vigila Descargas con `notify` y ordena cada archivo nuevo cuando deja de cambiar |
 | `scanner` | `mod.rs` | `scan()`: coordina el recorrido, el hilo de progreso y arma el `Index` |
 | | `walker.rs` | Recorrido paralelo con `rayon::scope`, una tarea por carpeta |
-| | `aggregate.rs` | Suma tamaños por carpeta (incluye subcarpetas) y devuelve las más pesadas |
-| `index` | `mod.rs` | `Index` y operaciones simples (quitar rutas, top carpetas) |
+| | `aggregate.rs` | Suma tamaños y último uso por carpeta (incluye subcarpetas) |
+| `index` | `mod.rs` | `Index`: top carpetas, quitar rutas (también carpetas completas), seguir archivos movidos |
+| | `snapshot.rs` | Guarda y carga el índice en MessagePack (`index.msgpack`) |
+| | `tree.rs` | Hijos directos de una carpeta para el mapa del disco |
 | | `query.rs` | Filtros, orden y paginación en paralelo |
 | | `summary.rs` | Resumen para el Dashboard |
 | `organizer` | `mod.rs` | Tipos del plan (`PlannedMove`, `GroupStat`, `OrganizePlan`) |
@@ -38,10 +44,14 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | | `executor.rs` | Mueve archivos, crea carpetas y arma el registro para deshacer |
 | | `journal.rs` | Historial persistente en JSON y deshacer |
 | | `paths.rs` | Nombres libres "foto (1).jpg", creación y limpieza de carpetas |
+| `duplicates` | `mod.rs` | Búsqueda en tres etapas: tamaño, hash parcial, hash completo |
+| | `hashing.rs` | Hash parcial (inicio y final) y completo con BLAKE3 |
+| `cleanup` | `mod.rs` | Arma los grupos de limpieza a partir del índice |
+| | `rules.rs` | Reglas: temporales, logs, dependencias de desarrollo, instaladores viejos |
 | `system` | `drives.rs` | Lista de discos con `sysinfo` |
 | | `known_folders.rs` | Descargas, Escritorio, Documentos, Imágenes, Videos, Música |
 | | `file_actions.rs` | Enviar a la Papelera con `trash` |
-| `commands` | `scan.rs`, `files.rs`, `organizer.rs`, `system.rs` | Comandos `#[tauri::command]`, delgados: validan y delegan |
+| `commands` | `scan.rs`, `files.rs`, `organizer.rs`, `duplicates.rs`, `cleanup.rs`, `settings.rs`, `system.rs` | Comandos `#[tauri::command]`, delgados: validan y delegan |
 
 ### Comandos expuestos
 
@@ -52,6 +62,12 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | `get_summary` | | `Summary \| null` |
 | `query_files` | `FileQuery` | `FilePage` |
 | `top_dirs` | `limit` | `DirStat[]` |
+| `dir_children` | `path?` | `TreeLevel` |
+| `start_duplicates` | `minSize` | nada, el avance llega por eventos |
+| `cancel_duplicates` | | |
+| `analyze_cleanup` | | `CleanupReport` |
+| `get_settings` | | `Settings` |
+| `update_settings` | `Settings` | `Settings` |
 | `trash_files` | `paths` | `TrashResult` |
 | `open_path`, `reveal_path` | `path` | |
 | `organize_preview` | `OrganizeRequest` | `OrganizePlan` |
@@ -68,20 +84,30 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | `scan://progress` | `ScanProgress` | Cada 120 ms durante el escaneo |
 | `scan://done` | `Summary` | Al terminar |
 | `scan://error` | `string` | Si falla o se cancela |
+| `duplicates://progress` | `DuplicateProgress` | Cada 150 ms durante la búsqueda |
+| `duplicates://done` | `DuplicateReport` | Al terminar |
+| `duplicates://error` | `string` | Si falla o se cancela |
+| `organizer://auto` | `AutoOrganized` | Cada archivo que el orden automático mueve |
+
+### Archivos de datos
+
+En `%APPDATA%\com.seeall.app\`: `index.msgpack` (último escaneo), `settings.json` (ajustes) y `organize-journal.json` (historial de Ordenar).
 
 ### Flujo del escaneo
 
 1. `start_scan` marca `scanning`, lanza un hilo y responde de inmediato.
 2. `scanner::scan` crea un `WalkContext` compartido y llama a `walker::walk` dentro de `rayon::scope`. Cada carpeta encontrada se lanza como tarea nueva.
 3. Un hilo aparte lee los contadores atómicos y emite `scan://progress`.
-4. Al terminar se calculan las carpetas más pesadas, se guarda el `Index` en `AppState` y se emite `scan://done` con el resumen.
+4. Al terminar se calculan los totales por carpeta, se guarda el `Index` en `AppState`, se emite `scan://done` con el resumen y se escribe el snapshot en segundo plano.
+5. Al abrir la app, `restore_last_index` carga el snapshot y emite `scan://done` para que la interfaz lo muestre.
 
 ### Flujo de Ordenar carpeta
 
 1. `organize_preview` llama a `planner::plan` sin `selection`: lee solo el primer nivel de la carpeta, clasifica y calcula destinos únicos.
 2. La interfaz deja desmarcar elementos y cambiar categorías.
-3. `organize_apply` vuelve a planificar con `selection` (lo marcado y su categoría), ejecuta con `executor::execute` y guarda el registro en `journal`.
-4. `organize_undo` recorre el registro al revés, devuelve cada archivo y borra las carpetas creadas que quedaron vacías.
+3. `organize_apply` llama a `workflows::organize`: vuelve a planificar con `selection` (lo marcado y su categoría), ejecuta, guarda el registro en `journal` y actualiza las rutas del índice.
+4. `organize_undo` (vía `workflows::undo_organize`) recorre el registro al revés, devuelve cada archivo, borra las carpetas creadas que quedaron vacías y actualiza el índice.
+5. El vigilante de Descargas usa el mismo `workflows::organize` con un solo archivo seleccionado.
 
 ## Interfaz (src)
 
@@ -108,6 +134,11 @@ src/
   features/
     home/                     elegir qué escanear y progreso en vivo
     dashboard/                resumen
+    map/                      treemap navegable
+    duplicates/               búsqueda de duplicados (+ duplicatesStore)
+    cleanup/                  limpieza inteligente
+    command-palette/          paleta Ctrl+K
+    settings/                 ajustes
     explorer/                 búsqueda y filtros (+ explorerStore)
     heavy/                    pesados
     unused/                   sin usar
@@ -119,6 +150,9 @@ src/
 - `useScanStore` (zustand): estado del escaneo, progreso, resumen y `revision`. `revision` sube cada vez que el índice cambia y hace que las tablas recarguen.
 - `useNavigation`: ruta actual. La navegación es por estado, sin router, porque es una app de escritorio con pocas pantallas.
 - `useExplorerFilters`: filtros de Explorar, para que el Dashboard pueda abrirlo ya filtrado.
+- `useSettingsStore`: ajustes del usuario; aplica el tema al documento.
+- `useDuplicatesStore`: estado de la búsqueda de duplicados, vive fuera de la pantalla para que siga al navegar.
+- `usePalette`: si la paleta Ctrl+K está abierta.
 - El resto del estado es local de cada feature (por ejemplo `useOrganizer`).
 
 ### Tabla de archivos
