@@ -1,0 +1,140 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { toast } from "@/design-system";
+import { api, errorMessage } from "@/shared/api/commands";
+import type { Category, HistoryItem, OrganizeOptions, OrganizePlan } from "@/shared/api/types";
+import { useKnownFolders } from "@/shared/hooks/useKnownFolders";
+import { formatNumber } from "@/shared/lib/format";
+import { buildPreviewMoves, groupMoves, toSelection } from "../lib/preview";
+
+const DEFAULT_OPTIONS: OrganizeOptions = { byDate: false, includeFolders: false };
+
+/** Estado y acciones de la pantalla Ordenar carpeta. */
+export function useOrganizer() {
+  const knownFolders = useKnownFolders();
+  const [folder, setFolder] = useState<string | null>(null);
+  const [options, setOptions] = useState<OrganizeOptions>(DEFAULT_OPTIONS);
+  const [plan, setPlan] = useState<OrganizePlan | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const [overrides, setOverrides] = useState<Map<string, Category>>(() => new Map());
+  const [excluded, setExcluded] = useState<Set<string>>(() => new Set());
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  // Descargas es la carpeta sugerida por defecto
+  useEffect(() => {
+    if (folder) return;
+    const downloads = knownFolders.find((known) => known.id === "downloads");
+    if (downloads) setFolder(downloads.path);
+  }, [knownFolders, folder]);
+
+  const loadHistory = useCallback(() => void api.organizeHistory().then(setHistory), []);
+  useEffect(loadHistory, [loadHistory]);
+
+  const loadPreview = useCallback(async () => {
+    if (!folder) return;
+    setLoading(true);
+    try {
+      setPlan(await api.organizePreview({ folder, options }));
+      setOverrides(new Map());
+      setExcluded(new Set());
+    } catch (error) {
+      setPlan(null);
+      toast.error("No se pudo leer la carpeta", errorMessage(error));
+    } finally {
+      setLoading(false);
+    }
+  }, [folder, options]);
+
+  useEffect(() => {
+    void loadPreview();
+  }, [loadPreview]);
+
+  const moves = useMemo(
+    () => buildPreviewMoves(plan?.moves ?? [], overrides, excluded),
+    [plan, overrides, excluded],
+  );
+  const groups = useMemo(() => groupMoves(moves), [moves]);
+  const includedCount = moves.filter((move) => move.included).length;
+
+  const toggleMove = useCallback((from: string) => {
+    setExcluded((previous) => {
+      const next = new Set(previous);
+      if (next.has(from)) next.delete(from);
+      else next.add(from);
+      return next;
+    });
+  }, []);
+
+  const setGroupIncluded = useCallback((froms: string[], included: boolean) => {
+    setExcluded((previous) => {
+      const next = new Set(previous);
+      for (const from of froms) {
+        if (included) next.delete(from);
+        else next.add(from);
+      }
+      return next;
+    });
+  }, []);
+
+  const changeCategory = useCallback((from: string, category: Category) => {
+    setOverrides((previous) => new Map(previous).set(from, category));
+  }, []);
+
+  const undo = useCallback(
+    async (id: string) => {
+      try {
+        const result = await api.organizeUndo(id);
+        toast.success(`${formatNumber(result.restored)} archivos volvieron a su lugar`);
+        if (result.failed.length > 0) {
+          toast.error(`${result.failed.length} no se pudieron devolver`, result.failed[0].error);
+        }
+      } catch (error) {
+        toast.error("No se pudo deshacer", errorMessage(error));
+      }
+      loadHistory();
+      await loadPreview();
+    },
+    [loadHistory, loadPreview],
+  );
+
+  const apply = useCallback(async () => {
+    if (!folder || includedCount === 0) return;
+    setApplying(true);
+    try {
+      const result = await api.organizeApply({ folder, options, selection: toSelection(moves) });
+      toast.success(`${formatNumber(result.moved)} archivos ordenados`, "Puedes deshacerlo cuando quieras.", {
+        label: "Deshacer",
+        onClick: () => void undo(result.journalId),
+      });
+      if (result.failed.length > 0) {
+        toast.error(`${result.failed.length} no se pudieron mover`, result.failed[0].error);
+      }
+    } catch (error) {
+      toast.error("No se pudo ordenar", errorMessage(error));
+    } finally {
+      setApplying(false);
+    }
+    loadHistory();
+    await loadPreview();
+  }, [folder, options, moves, includedCount, undo, loadHistory, loadPreview]);
+
+  return {
+    knownFolders,
+    folder,
+    setFolder,
+    options,
+    setOptions,
+    plan,
+    moves,
+    groups,
+    includedCount,
+    loading,
+    applying,
+    history,
+    toggleMove,
+    setGroupIncluded,
+    changeCategory,
+    apply,
+    undo,
+  };
+}
