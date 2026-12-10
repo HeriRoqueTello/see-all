@@ -57,6 +57,7 @@ pub fn run() {
             commands::scan::start_scan,
             commands::scan::cancel_scan,
             commands::scan::get_summary,
+            commands::scan::rescan_folder,
             commands::cleanup::analyze_cleanup,
             commands::cleanup::find_caches,
             commands::cleanup::recycle_bin_info,

@@ -4,7 +4,7 @@ use crate::model::now_unix_seconds;
 use crate::scanner;
 use crate::state::{save_index_in_background, AppState};
 use std::path::PathBuf;
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter, Manager, State};
 
 pub const EVENT_PROGRESS: &str = "scan://progress";
@@ -76,4 +76,32 @@ pub fn restore_last_index(app: &AppHandle) {
             let _ = app.emit(EVENT_DONE, summary);
         }
     });
+}
+
+/// Vuelve a escanear solo una carpeta dentro del último escaneo y actualiza el índice.
+/// Mucho más rápido que repetir el escaneo completo.
+#[tauri::command]
+pub async fn rescan_folder(app: AppHandle, path: String) -> AppResult<Summary> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<AppState>();
+        let root = state.index.read().as_ref().map(|index| index.root.clone());
+        let root = root.ok_or_else(|| AppError::new("Todavía no hay un escaneo"))?;
+        if !PathBuf::from(&path).starts_with(&root) {
+            return Err(AppError::new("La carpeta no está dentro del último escaneo"));
+        }
+
+        let excluded = state.settings.read().excluded_paths.clone();
+        let fresh = scanner::scan(&PathBuf::from(&path), &excluded, &AtomicBool::new(false), |_| {})?;
+
+        let summary = {
+            let mut guard = state.index.write();
+            let index = guard.as_mut().ok_or_else(|| AppError::new("Todavía no hay un escaneo"))?;
+            index.replace_folder(&path, fresh);
+            index.summary(now_unix_seconds())
+        };
+        save_index_in_background(&app);
+        Ok(summary)
+    })
+    .await
+    .map_err(|error| AppError::new(error.to_string()))?
 }

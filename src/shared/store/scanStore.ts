@@ -16,6 +16,8 @@ interface ScanState {
   startScan: (root: string) => Promise<void>;
   cancelScan: () => Promise<void>;
   refreshSummary: () => Promise<void>;
+  /** Vuelve a leer solo una carpeta del escaneo actual */
+  rescanFolder: (path: string) => Promise<void>;
   markIndexChanged: () => void;
 }
 
@@ -47,6 +49,11 @@ export const useScanStore = create<ScanState>((set, get) => ({
       revision: state.revision + 1,
       status: state.status === "scanning" ? "scanning" : summary ? "done" : "idle",
     }));
+  },
+
+  rescanFolder: async (path) => {
+    const summary = await api.rescanFolder(path);
+    set((state) => ({ summary, revision: state.revision + 1 }));
   },
 
   markIndexChanged: () => {

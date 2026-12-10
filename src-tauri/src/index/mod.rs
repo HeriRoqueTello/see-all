@@ -77,6 +77,20 @@ impl Index {
         }
     }
 
+    /// Reemplaza todo lo que hay dentro de `folder` con un escaneo nuevo de esa carpeta.
+    pub fn replace_folder(&mut self, folder: &str, fresh: Index) {
+        let base = Path::new(folder);
+        let inside = |path: &str| Path::new(path).starts_with(base);
+
+        self.files.retain(|file| !inside(&file.path));
+        self.empty_dirs.retain(|dir| !inside(dir));
+        self.files.extend(fresh.files);
+        self.empty_dirs.extend(fresh.empty_dirs);
+        self.errors += fresh.errors;
+        rebuild_directory_stats(self);
+        self.dir_count = self.dirs.len() as u64;
+    }
+
     /// Recalcula lo que no se guarda en disco después de cargar un snapshot.
     fn refresh_derived(&mut self) {
         for file in &mut self.files {
@@ -150,5 +164,16 @@ mod tests {
 
         let grouped = index.children("C:\\r", 1);
         assert!(grouped.nodes[1].is_rest);
+    }
+
+    #[test]
+    fn replaces_only_the_rescanned_folder() {
+        let mut current = index(vec![entry("C:\\r\\x\\viejo.txt"), entry("C:\\r\\otro.txt")]);
+        let fresh = Index { root: "C:\\r\\x".into(), ..index(vec![entry("C:\\r\\x\\nuevo.txt")]) };
+        current.replace_folder("C:\\r\\x", fresh);
+
+        let paths: Vec<&str> = current.files.iter().map(|f| f.path.as_str()).collect();
+        assert_eq!(paths.len(), 2);
+        assert!(paths.contains(&"C:\\r\\otro.txt") && paths.contains(&"C:\\r\\x\\nuevo.txt"));
     }
 }

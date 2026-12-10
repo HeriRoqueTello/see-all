@@ -39,6 +39,7 @@ export const api = {
   startScan: (root: string) => invoke<void>("start_scan", { root }),
   cancelScan: () => invoke<void>("cancel_scan"),
   getSummary: () => invoke<Summary | null>("get_summary"),
+  rescanFolder: (path: string) => invoke<Summary>("rescan_folder", { path }),
 
   startDuplicates: (minSize: number) => invoke<void>("start_duplicates", { minSize }),
   cancelDuplicates: () => invoke<void>("cancel_duplicates"),

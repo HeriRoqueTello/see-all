@@ -52,6 +52,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Clic en una carpeta entra a ella; clic en un archivo lo muestra en el Explorador. Las migas de pan y el botón Subir permiten volver.
 - Hasta 80 bloques por nivel; el resto se agrupa en "N elementos más".
 - Panel lateral con el total de la carpeta y sus 14 elementos más pesados.
+- **Actualizar esta carpeta**: vuelve a leer solo la carpeta que estás viendo y reemplaza esa parte del índice, sin repetir el escaneo completo.
 
 ## Explorar
 
@@ -153,5 +154,5 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 
 ## Limitaciones conocidas
 
-- El índice guardado refleja el momento del último escaneo: cambios hechos fuera de la app (por ejemplo desde el Explorador) no se ven hasta volver a escanear. Lo que se hace desde la app (Papelera, Ordenar, Deshacer) sí se refleja.
+- El índice guardado refleja el momento del último escaneo (se puede actualizar una sola carpeta desde el Mapa): cambios hechos fuera de la app (por ejemplo desde el Explorador) no se ven hasta volver a escanear. Lo que se hace desde la app (Papelera, Ordenar, Deshacer) sí se refleja.
 - La vista previa de Ordenar no está virtualizada; carpetas con muchos miles de archivos sueltos pueden ir más lentas.

@@ -1,4 +1,4 @@
-import { ArrowUp, FolderOpen } from "lucide-react";
+import { ArrowUp, FolderOpen, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, PageHeader, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
@@ -52,6 +52,19 @@ function MapContent() {
     else fileActions.preview(node);
   }, []);
 
+  const [refreshing, setRefreshing] = useState(false);
+  const rescanCurrent = async () => {
+    setRefreshing(true);
+    try {
+      await useScanStore.getState().rescanFolder(current);
+      toast.success("Carpeta actualizada", current);
+    } catch (error) {
+      toast.error("No se pudo actualizar", errorMessage(error));
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   const goUp = () => setTrail((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));
 
   return (
@@ -59,6 +72,9 @@ function MapContent() {
       <div className="flex items-center justify-between gap-4">
         <Breadcrumb trail={trail} onSelect={(index) => setTrail((previous) => previous.slice(0, index + 1))} />
         <div className="flex shrink-0 gap-2">
+          <Button size="sm" variant="ghost" icon={RefreshCw} loading={refreshing} onClick={() => void rescanCurrent()}>
+            Actualizar esta carpeta
+          </Button>
           <Button size="sm" variant="ghost" icon={FolderOpen} onClick={() => void api.revealPath(current)}>
             Abrir carpeta
           </Button>
