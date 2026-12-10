@@ -16,6 +16,7 @@ const DEFAULT_SETTINGS: Settings = {
   explorerContextMenu: false,
   diskAlerts: true,
   diskAlertPercent: 90,
+  includeOnlineFiles: false,
 };
 
 interface SettingsState {

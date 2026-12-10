@@ -100,6 +100,9 @@ pub struct FileEntry {
     pub created: i64,
     pub category: Category,
     pub hidden: bool,
+    /// Vive en el celular vinculado o en la nube: leerlo lo descarga primero
+    #[serde(default)]
+    pub online: bool,
     #[serde(skip)]
     pub name_lower: String,
 }
@@ -163,6 +166,28 @@ pub fn is_hidden(metadata: &std::fs::Metadata) -> bool {
 #[cfg(not(windows))]
 pub fn is_hidden(_metadata: &std::fs::Metadata) -> bool {
     false
+}
+
+/// Indica si el archivo es solo un marcador de algo que vive afuera (celular vinculado,
+/// OneDrive, Google Drive para escritorio...). Abrirlo o leerlo obliga a descargarlo.
+#[cfg(windows)]
+pub fn is_online_only(metadata: &std::fs::Metadata, path: &str) -> bool {
+    use std::os::windows::fs::MetadataExt;
+    const FILE_ATTRIBUTE_OFFLINE: u32 = 0x1000;
+    const FILE_ATTRIBUTE_RECALL_ON_OPEN: u32 = 0x40000;
+    const FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS: u32 = 0x400000;
+    let placeholder = FILE_ATTRIBUTE_OFFLINE | FILE_ATTRIBUTE_RECALL_ON_OPEN | FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS;
+    metadata.file_attributes() & placeholder != 0 || is_phone_link_path(path)
+}
+
+#[cfg(not(windows))]
+pub fn is_online_only(_metadata: &std::fs::Metadata, path: &str) -> bool {
+    is_phone_link_path(path)
+}
+
+/// Carpeta donde Windows muestra el almacenamiento del celular vinculado (`%USERPROFILE%\CrossDevice`).
+pub fn is_phone_link_path(path: &str) -> bool {
+    path.to_lowercase().contains("\\crossdevice\\")
 }
 
 /// Extensión en minúsculas y sin punto.

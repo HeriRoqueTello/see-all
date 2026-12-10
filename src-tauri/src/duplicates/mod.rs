@@ -197,6 +197,7 @@ mod tests {
             created,
             category: Category::Other,
             hidden: false,
+            online: false,
         }
     }
 

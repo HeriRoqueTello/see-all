@@ -6,8 +6,8 @@ use crate::system::{self, Drive, InstalledProgram, KnownFolder};
 use tauri::{AppHandle, State};
 
 #[tauri::command]
-pub fn list_drives() -> Vec<Drive> {
-    system::list_drives()
+pub async fn list_drives(app: AppHandle) -> AppResult<Vec<Drive>> {
+    super::in_background(app, |_| Ok(system::list_drives())).await
 }
 
 #[tauri::command]
@@ -29,10 +29,13 @@ pub async fn list_programs() -> Vec<InstalledProgram> {
 
 /// Abre el desinstalador de un programa. Solo recibe el identificador y busca el comando en el registro.
 #[tauri::command]
-pub fn uninstall_program(id: String) -> AppResult<()> {
-    let program = system::list_programs()
-        .into_iter()
-        .find(|program| program.id == id)
-        .ok_or_else(|| AppError::new(t(Msg::ProgramNotFound)))?;
-    system::uninstall(&program.uninstall_command)
+pub async fn uninstall_program(app: AppHandle, id: String) -> AppResult<()> {
+    super::in_background(app, move |_| {
+        let program = system::list_programs()
+            .into_iter()
+            .find(|program| program.id == id)
+            .ok_or_else(|| AppError::new(t(Msg::ProgramNotFound)))?;
+        system::uninstall(&program.uninstall_command)
+    })
+    .await
 }

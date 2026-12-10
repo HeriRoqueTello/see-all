@@ -17,6 +17,7 @@ import {
 import type { FileEntry } from "@/shared/api/types";
 import { SelectionBar } from "@/shared/components/file-table";
 import { fileActions, moveToFolder } from "@/shared/file-actions";
+import { OnlineFilesToggle } from "@/shared/components/OnlineFilesToggle";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
@@ -51,6 +52,7 @@ export function DuplicatesPage() {
         description={t("description")}
         actions={
           <>
+            <OnlineFilesToggle />
             <SegmentedControl options={minSizes} value={minSize} onChange={setMinSize} />
             <HeroButton
               icon={Search}

@@ -1,25 +1,28 @@
+use super::with_index;
 use crate::duplicates::find_duplicates;
-use crate::error::{AppError, AppResult};
-use crate::i18n::{t, Msg};
+use crate::error::AppResult;
 use crate::jobs::spawn_job;
 use crate::state::AppState;
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 
 /// Busca duplicados entre los archivos del índice de al menos `min_size` bytes.
+/// Los archivos del celular vinculado o de la nube solo entran si el usuario lo activó en los ajustes,
+/// porque compararlos obliga a descargarlos.
 /// El avance llega por los eventos `duplicates://progress`, `duplicates://done` y `duplicates://error`.
 #[tauri::command]
-pub fn start_duplicates(app: AppHandle, state: State<'_, AppState>, min_size: u64) -> AppResult<()> {
-    let candidates: Vec<_> = {
-        let guard = state.index.read();
-        let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
-        index
+pub async fn start_duplicates(app: AppHandle, min_size: u64) -> AppResult<()> {
+    let include_online = app.state::<AppState>().settings.read().include_online_files;
+    let candidates = with_index(app.clone(), move |index| {
+        Ok(index
             .files
             .iter()
-            .filter(|file| !file.hidden && file.size >= min_size.max(1))
+            .filter(|file| !file.hidden && (include_online || !file.online) && file.size >= min_size.max(1))
             .cloned()
-            .collect()
-    };
+            .collect::<Vec<_>>())
+    })
+    .await?;
 
+    let state = app.state::<AppState>();
     spawn_job(&app, &state.duplicates_job, "duplicates", move |cancel, progress| {
         find_duplicates(candidates, cancel, progress)
     })

@@ -188,6 +188,7 @@ mod tests {
             created: 0,
             category: Category::Image,
             hidden: false,
+            online: false,
         }
     }
 

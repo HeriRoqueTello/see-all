@@ -36,6 +36,8 @@ pub struct Settings {
     /// Avisar cuando un disco pasa `disk_alert_percent`
     pub disk_alerts: bool,
     pub disk_alert_percent: u8,
+    /// Incluir en Duplicados y Fotos parecidas lo que vive en el celular vinculado o en la nube
+    pub include_online_files: bool,
 }
 
 impl Default for Settings {
@@ -52,6 +54,7 @@ impl Default for Settings {
             explorer_context_menu: false,
             disk_alerts: true,
             disk_alert_percent: 90,
+            include_online_files: false,
         }
     }
 }

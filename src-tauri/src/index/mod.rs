@@ -4,6 +4,7 @@ mod summary;
 mod tree;
 
 pub use query::{FilePage, FileQuery};
+use query::QueryCache;
 pub use summary::Summary;
 pub use tree::TreeLevel;
 
@@ -25,6 +26,9 @@ pub struct Index {
     pub errors: u64,
     pub scanned_at: i64,
     pub duration_ms: u64,
+    /// Resultado de la última consulta, para que pedir otra página no vuelva a filtrar y ordenar todo
+    #[serde(skip)]
+    pub(crate) query_cache: parking_lot::Mutex<QueryCache>,
 }
 
 impl Index {
@@ -42,7 +46,7 @@ impl Index {
 
         self.files.retain(|file| !is_removed(&file.path));
         self.empty_dirs.retain(|dir| !is_removed(dir));
-        rebuild_directory_stats(self);
+        self.after_change();
     }
 
     /// Actualiza las rutas de archivos movidos (origen, destino). Acepta archivos y carpetas.
@@ -73,7 +77,7 @@ impl Index {
             // Lo que salió de la carpeta escaneada ya no pertenece a este índice
             let root = Path::new(&self.root);
             self.files.retain(|file| Path::new(&file.path).starts_with(root));
-            rebuild_directory_stats(self);
+            self.after_change();
         }
     }
 
@@ -87,8 +91,14 @@ impl Index {
         self.files.extend(fresh.files);
         self.empty_dirs.extend(fresh.empty_dirs);
         self.errors += fresh.errors;
-        rebuild_directory_stats(self);
+        self.after_change();
         self.dir_count = self.dirs.len() as u64;
+    }
+
+    /// Recalcula las carpetas y descarta la consulta guardada, que ya no vale.
+    fn after_change(&mut self) {
+        rebuild_directory_stats(self);
+        *self.query_cache.get_mut() = QueryCache::default();
     }
 
     /// Recalcula lo que no se guarda en disco después de cargar un snapshot.
@@ -117,6 +127,7 @@ mod tests {
             created: 0,
             category: Category::Other,
             hidden: false,
+            online: false,
         }
     }
 
@@ -130,6 +141,7 @@ mod tests {
             errors: 0,
             scanned_at: 0,
             duration_ms: 0,
+            query_cache: Default::default(),
         }
     }
 
@@ -175,5 +187,19 @@ mod tests {
         let paths: Vec<&str> = current.files.iter().map(|f| f.path.as_str()).collect();
         assert_eq!(paths.len(), 2);
         assert!(paths.contains(&"C:\\r\\otro.txt") && paths.contains(&"C:\\r\\x\\nuevo.txt"));
+    }
+
+    #[test]
+    fn query_pages_come_from_cache_until_the_index_changes() {
+        let mut index = index(vec![entry("C:\\r\\a.txt"), entry("C:\\r\\b.txt"), entry("C:\\r\\c.txt")]);
+        let mut query = FileQuery { limit: 2, ..Default::default() };
+
+        assert_eq!(index.query(&query, 0).items.len(), 2);
+        query.offset = 2;
+        let second_page = index.query(&query, 0);
+        assert_eq!((second_page.total, second_page.items.len()), (3, 1));
+
+        index.remove_paths(&HashSet::from(["C:\\r\\a.txt".to_owned()]));
+        assert_eq!(index.query(&query, 0).total, 2);
     }
 }

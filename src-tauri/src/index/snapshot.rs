@@ -66,6 +66,7 @@ mod tests {
                 created: 0,
                 category: Category::Image,
                 hidden: false,
+                online: false,
                 name_lower: String::new(),
             }],
             dirs: Vec::new(),
@@ -74,6 +75,7 @@ mod tests {
             errors: 0,
             scanned_at: 3,
             duration_ms: 4,
+            query_cache: Default::default(),
         };
 
         save(&index, &file).unwrap();
@@ -81,5 +83,38 @@ mod tests {
         assert_eq!(loaded.files[0].size, 42);
         assert_eq!(loaded.files[0].name_lower, "foto.jpg");
         std::fs::remove_file(file).unwrap();
+    }
+
+    /// Un archivo tal como lo guardaba la versión 0.3.0, sin el campo `online`.
+    #[derive(Serialize)]
+    struct LegacyEntry {
+        path: String,
+        name: String,
+        extension: String,
+        size: u64,
+        modified: i64,
+        accessed: i64,
+        created: i64,
+        category: Category,
+        hidden: bool,
+    }
+
+    #[test]
+    fn reads_entries_saved_without_online_flag() {
+        let legacy = LegacyEntry {
+            path: "C:\\a.txt".into(),
+            name: "a.txt".into(),
+            extension: "txt".into(),
+            size: 7,
+            modified: 1,
+            accessed: 1,
+            created: 1,
+            category: Category::Document,
+            hidden: false,
+        };
+        let bytes = rmp_serde::to_vec(&vec![legacy]).unwrap();
+        let entries: Vec<FileEntry> = rmp_serde::from_slice(&bytes).unwrap();
+        assert_eq!(entries[0].size, 7);
+        assert!(!entries[0].online);
     }
 }

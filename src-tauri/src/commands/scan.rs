@@ -57,8 +57,13 @@ pub fn cancel_scan(state: State<'_, AppState>) {
 
 /// Resumen del último escaneo, si existe.
 #[tauri::command]
-pub fn get_summary(state: State<'_, AppState>) -> Option<Summary> {
-    state.index.read().as_ref().map(|index| index.summary(now_unix_seconds()))
+pub async fn get_summary(app: AppHandle) -> AppResult<Option<Summary>> {
+    super::in_background(app, |app| {
+        let state = app.state::<AppState>();
+        let guard = state.index.read();
+        Ok(guard.as_ref().map(|index| index.summary(now_unix_seconds())))
+    })
+    .await
 }
 
 /// Carga el último escaneo guardado al abrir la app y avisa a la interfaz.
@@ -83,7 +88,7 @@ pub fn restore_last_index(app: &AppHandle) {
 /// Mucho más rápido que repetir el escaneo completo.
 #[tauri::command]
 pub async fn rescan_folder(app: AppHandle, path: String) -> AppResult<Summary> {
-    tauri::async_runtime::spawn_blocking(move || {
+    super::in_background(app, move |app| {
         let state = app.state::<AppState>();
         let root = state.index.read().as_ref().map(|index| index.root.clone());
         let root = root.ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
@@ -100,9 +105,8 @@ pub async fn rescan_folder(app: AppHandle, path: String) -> AppResult<Summary> {
             index.replace_folder(&path, fresh);
             index.summary(now_unix_seconds())
         };
-        save_index_in_background(&app);
+        save_index_in_background(app);
         Ok(summary)
     })
     .await
-    .map_err(|error| AppError::new(error.to_string()))?
 }

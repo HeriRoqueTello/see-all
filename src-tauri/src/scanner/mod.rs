@@ -70,6 +70,7 @@ pub fn scan(
         errors: output.errors,
         scanned_at: now_unix_seconds(),
         duration_ms: started.elapsed().as_millis() as u64,
+        query_cache: Default::default(),
     })
 }
 

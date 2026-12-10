@@ -178,5 +178,9 @@
   },
   "settingsStore": {
     "saveError": "Couldn't save the setting"
+  },
+  "onlineFiles": {
+    "label": "Include phone and cloud",
+    "hint": "They get downloaded to compare them, it can take a while"
   }
 }

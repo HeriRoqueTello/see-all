@@ -7,7 +7,7 @@ use std::cmp::Ordering;
 const SECONDS_PER_DAY: i64 = 86_400;
 const MAX_PAGE_SIZE: usize = 2_000;
 
-#[derive(Clone, Copy, Default, Deserialize)]
+#[derive(Clone, Copy, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SortKey {
     #[default]
@@ -21,7 +21,7 @@ pub enum SortKey {
 }
 
 /// Filtros, orden y página que pide la interfaz.
-#[derive(Default, Deserialize)]
+#[derive(Clone, Default, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct FileQuery {
     pub search: String,
@@ -45,29 +45,59 @@ pub struct FilePage {
     pub items: Vec<FileEntry>,
 }
 
+/// Posiciones ya filtradas y ordenadas de la última consulta. Ocupa 4 bytes por archivo.
+#[derive(Default)]
+pub struct QueryCache {
+    /// Consulta sin página y el día en que se calculó (los filtros de antigüedad dependen de la fecha)
+    key: Option<(FileQuery, i64)>,
+    positions: Vec<u32>,
+    total_bytes: u64,
+}
+
 impl Index {
     /// Una página de resultados con los totales de toda la consulta.
+    /// Filtra y ordena solo cuando cambia la consulta; las páginas siguientes salen del caché.
     pub fn query(&self, query: &FileQuery, now: i64) -> FilePage {
-        let matches = self.matching(query, now);
-        let total_bytes = matches.par_iter().map(|file| file.size).sum();
+        let key = (FileQuery { offset: 0, limit: 0, ..query.clone() }, now / SECONDS_PER_DAY);
+        let mut cache = self.query_cache.lock();
+        if cache.key.as_ref() != Some(&key) {
+            let positions = self.matching_positions(query, now);
+            let total_bytes = positions.par_iter().map(|&i| self.files[i as usize].size).sum();
+            *cache = QueryCache { key: Some(key), positions, total_bytes };
+        }
 
         let limit = query.limit.clamp(1, MAX_PAGE_SIZE);
-        let items = matches
+        let items = cache
+            .positions
             .iter()
             .skip(query.offset)
             .take(limit)
-            .map(|file| (*file).clone())
+            .map(|&i| self.files[i as usize].clone())
             .collect();
 
-        FilePage { total: matches.len(), total_bytes, items }
+        FilePage { total: cache.positions.len(), total_bytes: cache.total_bytes, items }
     }
 
     /// Todos los archivos que cumplen la consulta, ya ordenados, sin paginar.
     pub fn matching(&self, query: &FileQuery, now: i64) -> Vec<&FileEntry> {
+        self.matching_positions(query, now)
+            .into_iter()
+            .map(|i| &self.files[i as usize])
+            .collect()
+    }
+
+    /// Posiciones (en `files`) de lo que cumple la consulta, en el orden pedido.
+    fn matching_positions(&self, query: &FileQuery, now: i64) -> Vec<u32> {
         let filter = Filter::new(query, now);
-        let mut matches: Vec<&FileEntry> = self.files.par_iter().filter(|file| filter.accepts(file)).collect();
-        sort_entries(&mut matches, query.sort, query.descending);
-        matches
+        let mut positions: Vec<u32> = self
+            .files
+            .par_iter()
+            .enumerate()
+            .filter(|(_, file)| filter.accepts(file))
+            .map(|(i, _)| i as u32)
+            .collect();
+        sort_positions(&mut positions, &self.files, query.sort, query.descending);
+        positions
     }
 }
 
@@ -112,7 +142,7 @@ impl<'a> Filter<'a> {
     }
 }
 
-fn sort_entries(entries: &mut [&FileEntry], key: SortKey, descending: bool) {
+fn sort_positions(positions: &mut [u32], files: &[FileEntry], key: SortKey, descending: bool) {
     let compare = |a: &&FileEntry, b: &&FileEntry| -> Ordering {
         match key {
             SortKey::Size => a.size.cmp(&b.size),
@@ -125,9 +155,10 @@ fn sort_entries(entries: &mut [&FileEntry], key: SortKey, descending: bool) {
         }
     };
 
+    let file = |i: &u32| &files[*i as usize];
     if descending {
-        entries.par_sort_unstable_by(|a, b| compare(b, a));
+        positions.par_sort_unstable_by(|a, b| compare(&file(b), &file(a)));
     } else {
-        entries.par_sort_unstable_by(compare);
+        positions.par_sort_unstable_by(|a, b| compare(&file(a), &file(b)));
     }
 }

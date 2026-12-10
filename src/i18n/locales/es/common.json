@@ -178,5 +178,9 @@
   },
   "settingsStore": {
     "saveError": "No se pudo guardar el ajuste"
+  },
+  "onlineFiles": {
+    "label": "Incluir celular y nube",
+    "hint": "Se descargan para compararlos, puede tardar"
   }
 }

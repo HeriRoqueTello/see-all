@@ -122,6 +122,7 @@ mod tests {
             created: 0,
             category,
             hidden: false,
+            online: false,
         }
     }
 

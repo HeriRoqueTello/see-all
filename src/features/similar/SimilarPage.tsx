@@ -14,6 +14,7 @@ import {
 } from "@/design-system";
 import type { FileEntry } from "@/shared/api/types";
 import { SelectionBar } from "@/shared/components/file-table";
+import { OnlineFilesToggle } from "@/shared/components/OnlineFilesToggle";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { fileActions, moveToFolder } from "@/shared/file-actions";
@@ -36,9 +37,12 @@ export function SimilarPage() {
         title={t("title")}
         description={t("description")}
         actions={
-          <HeroButton icon={ScanSearch} loading={status === "running"} onClick={() => void start()}>
-            {t("search")}
-          </HeroButton>
+          <>
+            <OnlineFilesToggle />
+            <HeroButton icon={ScanSearch} loading={status === "running"} onClick={() => void start()}>
+              {t("search")}
+            </HeroButton>
+          </>
         }
       />
       <RequireScan>

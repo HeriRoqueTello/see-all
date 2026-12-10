@@ -22,6 +22,8 @@ export interface FileEntry {
   created: number;
   category: Category;
   hidden: boolean;
+  /** Vive en el celular vinculado o en la nube: abrirlo lo descarga */
+  online: boolean;
 }
 
 export interface DirStat {
@@ -206,6 +208,8 @@ export interface Settings {
   explorerContextMenu: boolean;
   diskAlerts: boolean;
   diskAlertPercent: number;
+  /** Incluir en Duplicados y Fotos parecidas lo del celular vinculado o la nube */
+  includeOnlineFiles: boolean;
 }
 
 /** Pedido recibido al abrir la app desde el clic derecho del Explorador. */

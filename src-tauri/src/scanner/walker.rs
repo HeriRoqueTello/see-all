@@ -1,5 +1,5 @@
 use super::ScanProgress;
-use crate::model::{extension_of, is_hidden, to_unix_seconds, Category, FileEntry};
+use crate::model::{extension_of, is_hidden, is_online_only, to_unix_seconds, Category, FileEntry};
 use parking_lot::Mutex;
 use std::fs::{self, DirEntry, Metadata};
 use std::path::{Path, PathBuf};
@@ -158,9 +158,11 @@ fn is_skipped_dir(entry: &DirEntry) -> bool {
 fn build_entry(entry: &DirEntry, metadata: &Metadata) -> FileEntry {
     let name = entry.file_name().to_string_lossy().into_owned();
     let extension = extension_of(&name);
+    let path = entry.path().to_string_lossy().into_owned();
 
     FileEntry {
-        path: entry.path().to_string_lossy().into_owned(),
+        online: is_online_only(metadata, &path),
+        path,
         name_lower: name.to_lowercase(),
         category: Category::from_extension(&extension),
         size: metadata.len(),
