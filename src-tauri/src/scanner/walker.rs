@@ -1,5 +1,5 @@
 use super::ScanProgress;
-use crate::model::{extension_of, is_hidden, is_online_only, to_unix_seconds, Category, FileEntry};
+use crate::model::{extension_of, is_hidden, is_online_only, size_on_disk, to_unix_seconds, Category, FileEntry};
 use parking_lot::Mutex;
 use std::fs::{self, DirEntry, Metadata};
 use std::path::{Path, PathBuf};
@@ -164,7 +164,7 @@ fn build_entry(entry: &DirEntry, metadata: &Metadata) -> FileEntry {
         online: is_online_only(metadata, &path),
         category: Category::from_extension(&extension),
         path,
-        size: metadata.len(),
+        size: size_on_disk(metadata, &entry.path()),
         modified: to_unix_seconds(metadata.modified()),
         accessed: to_unix_seconds(metadata.accessed()),
         created: to_unix_seconds(metadata.created()),

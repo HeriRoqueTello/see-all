@@ -56,6 +56,9 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · Tamaño en disco para comprimidos y dispersos
+`size` es el espacio que se libera al borrar. Para archivos con atributo disperso o comprimido se usa `GetCompressedFileSizeW` (una llamada extra solo para esos); el resto usa el tamaño del listado. Un disco de WSL de 50 GB nominales que ocupa 2 GB cuenta 2 GB.
+
 ## 2026-12-09 · FileEntry guarda solo la ruta
 Antes cada archivo tenía cuatro textos (ruta, nombre, nombre en minúsculas y extensión). Ahora `name()` y `extension()` cortan la ruta, la búsqueda usa `contains_ignore_case` (byte a byte para nombres ASCII, sin crear textos) y el orden usa `cmp_ignore_case`. El JSON para la interfaz y el formato del snapshot no cambian: `Serialize` agrega nombre y extensión, y al leer se descartan con `IgnoredAny`. Guardar cada carpeta una sola vez ahorraría más, pero toca todo el índice: queda como siguiente paso.
 

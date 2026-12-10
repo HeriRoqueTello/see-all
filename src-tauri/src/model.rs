@@ -264,6 +264,35 @@ pub fn is_online_only(_metadata: &std::fs::Metadata, path: &str) -> bool {
     is_phone_link_path(path)
 }
 
+/// Espacio que el archivo ocupa de verdad en el disco. Solo difiere del tamaño en archivos comprimidos
+/// por NTFS o dispersos (por ejemplo los discos virtuales de Docker y WSL, que dicen 50 GB y ocupan 2 GB).
+/// Para el resto no hace ninguna llamada extra al sistema.
+#[cfg(windows)]
+pub fn size_on_disk(metadata: &std::fs::Metadata, path: &std::path::Path) -> u64 {
+    use std::os::windows::ffi::OsStrExt;
+    use std::os::windows::fs::MetadataExt;
+    use windows_sys::Win32::Storage::FileSystem::{GetCompressedFileSizeW, INVALID_FILE_SIZE};
+    const FILE_ATTRIBUTE_SPARSE_FILE: u32 = 0x200;
+    const FILE_ATTRIBUTE_COMPRESSED: u32 = 0x800;
+
+    if metadata.file_attributes() & (FILE_ATTRIBUTE_SPARSE_FILE | FILE_ATTRIBUTE_COMPRESSED) == 0 {
+        return metadata.len();
+    }
+    let wide: Vec<u16> = path.as_os_str().encode_wide().chain(std::iter::once(0)).collect();
+    let mut high = 0u32;
+    // SAFETY: `wide` termina en cero y vive durante la llamada; `high` es un u32 válido para escribir
+    let low = unsafe { GetCompressedFileSizeW(wide.as_ptr(), &mut high) };
+    if low == INVALID_FILE_SIZE && std::io::Error::last_os_error().raw_os_error() != Some(0) {
+        return metadata.len();
+    }
+    (u64::from(high) << 32) | u64::from(low)
+}
+
+#[cfg(not(windows))]
+pub fn size_on_disk(metadata: &std::fs::Metadata, _path: &std::path::Path) -> u64 {
+    metadata.len()
+}
+
 /// Carpeta donde Windows muestra el almacenamiento del celular vinculado (`%USERPROFILE%\CrossDevice`).
 pub fn is_phone_link_path(path: &str) -> bool {
     path.to_lowercase().contains("\\crossdevice\\")
@@ -339,5 +368,21 @@ mod file_entry_tests {
         assert_eq!(json["name"], "Foto.JPG");
         assert_eq!(json["extension"], "jpg");
         assert_eq!(json["path"], "C:\\a\\Foto.JPG");
+    }
+}
+
+#[cfg(all(test, windows))]
+mod size_on_disk_tests {
+    use super::*;
+
+    /// Uso: crear un archivo disperso con `fsutil` y pasar su ruta en `SEE_ALL_SPARSE_FILE`.
+    #[test]
+    #[ignore]
+    fn sparse_file_reports_real_usage() {
+        let path = std::env::var("SEE_ALL_SPARSE_FILE").expect("falta SEE_ALL_SPARSE_FILE");
+        let path = std::path::Path::new(&path);
+        let metadata = std::fs::metadata(path).unwrap();
+        println!("lógico {} · en disco {}", metadata.len(), size_on_disk(&metadata, path));
+        assert!(size_on_disk(&metadata, path) < metadata.len());
     }
 }

@@ -86,7 +86,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Deshacer a prueba de cortes (registro de la operación en curso)
 - [x] SQLite para la caché de miniaturas
 - [x] Miniaturas en Fotos parecidas, Duplicados y tablas de archivos (caché SQLite con tope de 200 MB)
-- [ ] Tamaño real en disco (comprimidos y dispersos)
+- [x] Tamaño real en disco (comprimidos y dispersos)
 - [x] Fotos parecidas: miniatura EXIF y decodificación a escala medidas y descartadas (ver DECISIONS)
 - [ ] Fotos parecidas con BK-Tree (solo si hace falta con más de 60.000 fotos)
 - [x] Hardlinks fuera de Duplicados
