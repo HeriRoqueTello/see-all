@@ -173,6 +173,22 @@ src/
 - **Duplicados**: tamaño, después inicio y final, después contenido completo; así casi nunca se lee un archivo entero.
 - **Archivos en línea**: el escáner marca `online` con los atributos de marcador de Windows (`OFFLINE`, `RECALL_ON_OPEN`, `RECALL_ON_DATA_ACCESS`) y la carpeta `CrossDevice`. Leerlos los descarga, así que las búsquedas por contenido los saltean salvo que `include_online_files` esté activo.
 
+## Prioridad, memoria y ventana
+
+- `system::priority::configure_worker_pool` arma el pool global de rayon con `núcleos - 2` hilos (mínimo 2). Cada hilo, y los hilos de escaneo y de tareas largas, entran en `THREAD_MODE_BACKGROUND_BEGIN`, que baja a la vez la prioridad de CPU, disco y memoria.
+- `mimalloc` es el administrador de memoria global (`#[global_allocator]` en `lib.rs`).
+- La ventana principal tiene `create: false`. `desktop::show_main_window` la crea desde la configuración cuando hace falta. Cerrarla con "cerrar a la bandeja" la destruye; `RunEvent::ExitRequested` sin código evita que la app termine. "Salir" de la bandeja usa `app.exit(0)` y sí cierra.
+- Lo que estaba corriendo en la interfaz (por ejemplo una búsqueda de duplicados) se pierde si se cierra la ventana; el índice vive en el motor y se recupera al abrirla.
+
+## Seguridad al borrar
+
+`system::is_protected` bloquea en el motor (no solo en la interfaz) raíces de disco, `SystemRoot`, `Program Files`, `ProgramData`, carpetas especiales de la raíz y la carpeta del usuario en sí. Lo usan la Papelera, mover, renombrar y el planificador de Ordenar.
+
+## Errores y logs
+
+- `jobs::spawn_job` y el hilo de escaneo envuelven el trabajo en `catch_unwind`: un error inesperado emite `<tarea>://error` y libera la bandera de "corriendo".
+- `logging::init` escribe `logs/see-all.<fecha>.log` en la carpeta de datos, con rotación diaria y cinco archivos como máximo, y registra cada error inesperado. Usar `tracing::warn!` o `tracing::error!`, nunca `eprintln!`.
+
 ## Avisos de contexto
 
 `src/shared/lib/pathContext.ts` clasifica una ruta con una tabla de reglas en orden (la primera que coincide gana, así Steam dentro de Program Files cuenta como juego). Es una función pura y barata: se evalúa en cada fila sin guardar nada. Los componentes `PathContextIcon`, `PathContextBadge` y `PathContextNotice` (en `src/shared/components/PathContextBadge.tsx`) muestran el resultado. Para reconocer algo nuevo basta con agregar una regla y sus textos en `common.json`.

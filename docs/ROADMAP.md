@@ -73,4 +73,23 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Caché de la última consulta del Explorador
 - [x] Archivos del celular y la nube fuera de Duplicados y Fotos parecidas, con opción para incluirlos
 - [x] Avisos de juegos, desarrollo, sistema y programas en tablas, vista previa, listas, mapa y Papelera
-- [ ] Bajar la memoria del índice con millones de archivos (rutas compartidas por carpeta)
+- [x] Modo de fondo de Windows, núcleos reservados y mimalloc
+- [x] Papelera en lote y lectura secuencial en hashes
+- [x] Bloqueo de carpetas del sistema en el motor
+- [x] Errores inesperados atrapados y logs con rotación
+- [x] Ventana destruida en la bandeja, inicio con Windows liviano
+- [x] Aviso de apps abiertas antes de limpiar cachés
+
+## Fase 10: Memoria, datos y fotos (versión 0.5.0)
+- [ ] Índice compacto: cada carpeta guardada una sola vez
+- [ ] SQLite para Deshacer a prueba de cortes, historial y miniaturas
+- [ ] Miniaturas en Fotos parecidas, Duplicados, Explorador y vista previa
+- [ ] Hardlinks contados una sola vez
+- [ ] Tamaño real en disco (comprimidos y dispersos)
+- [ ] Fotos parecidas con miniatura EXIF y BK-Tree
+- [ ] Cargar cada pantalla solo cuando se abre
+
+## Fase 11: Escaneo turbo (versión 0.6.0)
+- [ ] Detectar disco mecánico o SSD y ajustar hilos
+- [ ] Escaneo turbo NTFS con ayudante de administrador y advertencia
+- [ ] Actualización rápida por cambios (USN Journal)

@@ -56,6 +56,18 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · Sin `panic = "abort"`
+Abortar ahorra unos KB pero impide atrapar errores inesperados. Se mantiene el desenrollado y se atrapan en las tareas largas, con log.
+
+## 2026-12-09 · Destruir la ventana en la bandeja
+Una ventana oculta de WebView2 retiene entre 150 y 400 MB. Se destruye y se recrea al abrir; el motor (índice, vigilante, avisos) no depende de ella.
+
+## 2026-12-09 · SQLite solo para lo que se escribe de a poco
+El índice principal sigue en memoria (filtrar y ordenar millones de archivos por cualquier columna es más rápido así). SQLite se usará para Deshacer, historial, miniaturas y cambios incrementales, donde evita reescribir archivos enteros.
+
+## 2026-12-09 · Descartado por costo
+Menú contextual nativo de Windows 11 (requiere paquete firmado) y firma de código paga. SmartScreen avisará la primera vez que se abra el instalador.
+
 ## 2026-12-09 · Comandos pesados siempre en segundo plano
 La app quedaba "sin responder" porque los comandos síncronos de Tauri corren en el hilo de la ventana. Regla: todo comando que pueda tardar es `async` y usa `in_background` o `with_index`.
 

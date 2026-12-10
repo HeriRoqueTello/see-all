@@ -1,8 +1,13 @@
 # Changelog
 
-## 0.4.0 (en preparación)
+## 0.4.0 (2026-12-09)
 
 ### Cambiado
+- Escaneo, hashes y búsquedas corren en modo de fondo de Windows (baja prioridad de CPU, disco y memoria) y dejan dos núcleos libres: Windows no se frena mientras See All trabaja.
+- Administrador de memoria `mimalloc`.
+- La Papelera recibe todo en una sola operación de Windows.
+- Al calcular BLAKE3 se lee de corrido sin llenar la caché del sistema.
+- Cerrar a la bandeja destruye la ventana (libera cientos de MB); al iniciar con Windows no se crea hasta que se abre. La primera revisión de disco espera un minuto.
 - La ventana ya no queda "sin responder": todos los comandos que leen el índice, mueven archivos, leen la Papelera o tocan el registro corren en un hilo aparte.
 - El Explorador guarda la última consulta ya filtrada y ordenada: al hacer scroll las páginas siguientes salen al instante en vez de volver a ordenar millones de archivos.
 - Duplicados y Fotos parecidas ya no leen los archivos del celular vinculado ni de la nube, salvo que se active "Incluir celular y nube" (se guarda en los ajustes).
@@ -11,6 +16,10 @@
 - Avisos de contexto en archivos y carpetas: juegos (Steam, Epic, Riot, GOG, Xbox, Ubisoft, EA, Battle.net, Rockstar, Minecraft), partidas guardadas, desarrollo, herramientas, sistema, programas, datos de apps y celular o nube. Explican qué pasa si se borra y cómo liberar espacio bien.
 - El diálogo de Papelera advierte cuando la selección incluye algo delicado.
 - La vista previa de archivos del celular o la nube espera a que el usuario pida cargarla.
+- El motor se niega a borrar, mover, renombrar u ordenar carpetas del sistema, de programas, raíces de disco y la carpeta del usuario.
+- Los errores inesperados en escaneos y búsquedas se avisan y liberan la tarea en vez de dejarla trabada.
+- Logs diarios con rotación (máximo cinco) en la carpeta de datos de la app.
+- Limpieza avisa cuando la app dueña de una caché está abierta.
 
 ## 0.3.0 (2026-12-09)
 

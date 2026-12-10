@@ -5,9 +5,9 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
-## Estado actual (2026-12-09, versión 0.3.0 publicada, 0.4.0 en preparación)
+## Estado actual (2026-12-09, versión 0.4.0 lista, falta publicar la etiqueta)
 
-Fases 0 a 9 implementadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). Idiomas español, inglés y portugués. Actualizador desde GitHub Releases funcionando con firma. Compila sin warnings, `pnpm typecheck` limpio y 30 tests en Rust pasan. Pendiente: Google Drive (espera credenciales OAuth del usuario) y bajar la memoria del índice.
+Fases 0 a 9 implementadas; fases 10 (memoria, datos y fotos) y 11 (escaneo turbo) planificadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). Idiomas español, inglés y portugués. Actualizador desde GitHub Releases funcionando con firma. Compila sin warnings, `pnpm typecheck` limpio y 31 tests en Rust pasan. Pendiente: Google Drive (espera credenciales OAuth del usuario) y bajar la memoria del índice.
 
 Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
 
