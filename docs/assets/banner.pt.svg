@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0a1a"/>
+      <stop offset="1" stop-color="#07070b"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.25" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.85" cy="0.9" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.6" cy="0.05" r="0.4">
+      <stop offset="0" stop-color="#db2777" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#db2777" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.55" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#dots)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#glowViolet)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#glowCyan)"/>
+  <rect width="1280" height="420" rx="28" fill="url(#glowPink)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- Logo -->
+  <g transform="translate(120 110) scale(0.195)">
+    <rect x="32" y="32" width="960" height="960" rx="220" fill="#140f26"/>
+    <rect x="32" y="32" width="960" height="960" rx="220" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="12"/>
+    <path d="M192 512c84-150 192-224 320-224s236 74 320 224c-84 150-192 224-320 224s-236-74-320-224z" fill="none" stroke="url(#brand)" stroke-width="60" stroke-linejoin="round"/>
+    <circle cx="512" cy="512" r="104" fill="url(#brand)"/>
+    <circle cx="548" cy="474" r="30" fill="#ffffff" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Textos -->
+  <text x="350" y="205" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="url(#title)">See All</text>
+  <text x="352" y="262" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="30" fill="#9a9aab">Seus arquivos, em ordem.</text>
+  <text x="352" y="312" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#6b6b7b">Varra · Analise · Organize · Limpe</text>
+
+  <!-- Chips -->
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">
+    <rect x="920" y="150" width="210" height="40" rx="20" fill="#8b5cf6" fill-opacity="0.15" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="1025" y="176" text-anchor="middle" fill="#c4b5fd">Rust + Tauri 2</text>
+    <rect x="920" y="204" width="210" height="40" rx="20" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="1025" y="230" text-anchor="middle" fill="#a5f3fc">React + React Bits</text>
+    <rect x="920" y="258" width="210" height="40" rx="20" fill="#db2777" fill-opacity="0.12" stroke="#f472b6" stroke-opacity="0.4"/>
+    <text x="1025" y="284" text-anchor="middle" fill="#fbcfe8">Windows 10 / 11</text>
+  </g>
+</svg>

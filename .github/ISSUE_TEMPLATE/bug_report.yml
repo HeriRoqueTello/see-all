@@ -1,0 +1,51 @@
+name: 🐛 Reportar un error / Bug report
+description: Algo no funciona como debería. / Something doesn't work as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó? / What happened?
+      description: Describe el problema y qué esperabas que pasara. / Describe the problem and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+      placeholder: |
+        1. Abrir Ordenar carpeta
+        2. Elegir Descargas
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de See All / See All version
+      description: Ajustes → Actualizaciones. / Settings → Updates.
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Idioma de la app / App language
+      options:
+        - Español
+        - English
+        - Português
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas o detalles / Screenshots or details
+      description: No incluyas rutas ni datos personales que no quieras publicar. / Don't include paths or personal data you don't want public.

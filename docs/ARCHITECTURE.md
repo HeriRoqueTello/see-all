@@ -189,3 +189,21 @@ Una segunda app Tauri, chica, que reemplaza la experiencia del instalador clási
 - **Progreso**: NSIS no informa avance en modo silencioso, así que el porcentaje avanza por etapas y se acerca al 90% con el tiempo hasta que NSIS termina.
 - **Interfaz** (`installer.html` + `src/installer/`): misma build de Vite que la app (segunda entrada), reutiliza el design system y React Bits: `Aurora` de fondo, `Carousel` con las funcionalidades, `BlurText`, `ShinyText`, `HeroButton` y `ClickSpark`.
 - **Compilar**: primero la app (`pnpm tauri build`), después `cd installer; ../node_modules/.bin/tauri build --no-bundle`. El resultado es un solo `see-all-setup.exe` en `installer/src-tauri/target/release/`.
+
+## Idiomas (español, inglés, portugués)
+
+**Interfaz**: `i18next` + `react-i18next`.
+- `src/i18n/index.ts` configura i18next, detecta el idioma del sistema y expone `setLanguage`, `currentLocale` e `i18n`.
+- Los textos viven en `src/i18n/locales/<idioma>/<namespace>.json`. Hay un namespace por feature (`home`, `dashboard`, `organizer`...) y `common` para lo compartido. Los archivos se cargan solos con `import.meta.glob`: agregar un JSON nuevo registra el namespace.
+- En componentes: `const { t } = useTranslation("organizer")`. Fuera de React (stores, helpers): `i18n.t("organizer:clave")`.
+- Plurales con los sufijos de i18next `_one` y `_other`; textos con partes resaltadas con `<Trans>` y `<strong>` en el JSON.
+- Etiquetas que viven en constantes (categorías, menú, carpetas personales, grupos de limpieza) usan *getters* que leen el idioma al momento de usarse.
+- Fechas, números y tiempos relativos usan `Intl` con el locale del idioma (`es-ES`, `en-US`, `pt-BR`).
+- Al cambiar de idioma la app se vuelve a montar (`key={i18n.language}` en `main.tsx`) para que todo se actualice.
+- El idioma se guarda en `settings.json` (`language`). La primera vez está vacío y la interfaz guarda el del sistema.
+
+**Motor**: `src-tauri/src/i18n.rs` tiene un catálogo cerrado (`Msg`) en los tres idiomas para errores, bandeja, notificaciones, clic derecho del Explorador y nombres de carpetas destino. El idioma se fija al cargar los ajustes y al cambiarlos (se rearma el menú de la bandeja y se reescribe el clic derecho). El organizador reserva las carpetas de tipo en los tres idiomas para no reordenarlas si cambia el idioma.
+
+**Instalador**: usa los mismos archivos de idioma (namespace `installer`). Su motor envía códigos de etapa y de error (`preparing`, `incomplete`...) que la interfaz traduce.
+
+Regla para textos nuevos: nunca escribir texto visible directamente en un componente; agregar la clave en los tres JSON del namespace.

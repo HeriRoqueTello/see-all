@@ -29,12 +29,13 @@ El tema se elige en Ajustes y se aplica con `data-theme="light"` en `<html>`. El
 
 | Token | Valor | Uso |
 |---|---|---|
-| `bg` | `#07070B` | Fondo de la app |
-| `surface` | `#0E0E15` | Tarjetas |
-| `surface-2` | `#15151E` | Hover, inputs |
-| `surface-3` | `#1C1C27` | Activo, pastillas |
-| `line` / `line-strong` | `#23232E` / `#32323F` | Bordes |
-| `fg` / `muted` / `subtle` | `#F4F4F7` / `#9A9AAB` / `#6B6B7B` | Texto |
+| `bg` | `#11111C` | Fondo de la app (oscuro) |
+| `surface` | `#1A1A29` | Tarjetas |
+| `surface-2` | `#22223A` | Hover, inputs |
+| `surface-3` | `#2B2B46` | Activo, pastillas |
+| `line` / `line-strong` | `#2F2F48` / `#40405E` | Bordes |
+| `fg` / `muted` / `subtle` | `#F4F4F7` / `#A8A8C0` / `#7A7A96` | Texto |
+| `--backdrop-base` | brillos violeta, cian y rosa | Fondo debajo de la Aurora en oscuro; `none` en claro |
 | `accent` / `accent-soft` / `accent-2` | `#8B5CF6` / `#A78BFA` / `#22D3EE` | Marca |
 | `success` / `warning` / `danger` | `#34D399` / `#FBBF24` / `#F87171` | Estados |
 

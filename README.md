@@ -29,6 +29,8 @@
   <a href="docs">Documentación</a>
 </h3>
 
+🌐 **Español** · [English](README.en.md) · [Português](README.pt.md)
+
 </div>
 
 ---
@@ -81,6 +83,7 @@
         <li>Búsqueda global con <kbd>Ctrl</kbd> + <kbd>K</kbd> y atajos de teclado</li>
         <li>Bandeja del sistema, inicio con Windows y clic derecho del Explorador</li>
         <li>Arrastrar y soltar, avisos de disco lleno, tema claro y oscuro</li>
+        <li>En <b>español</b>, <b>inglés</b> y <b>portugués</b></li>
         <li><b>Actualizaciones</b> automáticas desde GitHub</li>
       </ul>
     </td>
@@ -132,12 +135,19 @@ see-all/
 │   ├── design-system/   Tokens, componentes y React Bits
 │   ├── shared/          API tipada, stores, tabla de archivos, vista previa
 │   ├── features/        Una carpeta por pantalla
+│   ├── i18n/            es · en · pt
 │   └── installer/       Interfaz del instalador animado
 ├── installer/        App Tauri del instalador
 └── docs/             Requerimientos, funcionalidades, arquitectura, decisiones
 ```
 
 Más detalle en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) y [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+
+## 🤝 Contribuir y seguridad
+
+- ¿Encontraste un error o tienes una idea? Abre un [issue](https://github.com/HeriRoqueTello/see-all/issues/new/choose).
+- Para contribuir con código lee [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Para reportar una vulnerabilidad lee [`SECURITY.md`](SECURITY.md). No la publiques en un issue.
 
 ## 💜 Créditos
 

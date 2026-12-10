@@ -64,4 +64,6 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [ ] Google Drive: ver uso, archivos pesados y duplicados en Drive, subir respaldos (necesita credenciales OAuth del usuario)
 - [x] Actualizador desde GitHub Releases con botón "Buscar actualizaciones" (falta cargar los secretos en GitHub, ver RELEASING)
 - [x] Instalador propio animado con carrusel de funcionalidades
-- [ ] Traducción al inglés (pospuesta a pedido)
+- [x] Idiomas: español, inglés y portugués (interfaz, motor e instalador)
+- [x] README en inglés y portugués y archivos de comunidad de GitHub
+- [ ] Elegir licencia del proyecto (pendiente de decisión del usuario)

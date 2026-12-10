@@ -3,6 +3,14 @@
 ## 2026-12-09 (cuarta parte)
 
 ### Agregado
+- Idiomas: español, inglés y portugués en la interfaz, el motor y el instalador, con selector en Ajustes.
+- Ilustraciones animadas en el carrusel del instalador.
+- README en inglés y portugués con banner propio, y archivos de comunidad: SECURITY, CONTRIBUTING, CODE_OF_CONDUCT, plantillas de issues y PR, Dependabot.
+
+### Cambiado
+- Modo oscuro más claro, con superficies índigo pizarra y fondo con brillos.
+
+### Agregado (antes)
 - Actualizaciones desde GitHub Releases: botón en Ajustes, revisión al abrir y reinicio automático.
 - Flujo de GitHub Actions que compila, firma y publica cada versión al subir una etiqueta `vX.Y.Z`.
 - Guía `docs/RELEASING.md`.

@@ -157,6 +157,13 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Al abrir la app se revisa en silencio a los pocos segundos y, si hay versión nueva, aparece un aviso con botón "Ver".
 - Las versiones vienen de los Releases de GitHub y están firmadas: la app rechaza paquetes que no estén firmados con la clave del proyecto. Cómo publicar: `docs/RELEASING.md`.
 
+## Idiomas
+
+- Español, inglés y portugués (Brasil). Se elige en Ajustes > Apariencia; la primera vez se usa el idioma de Windows.
+- Se traduce toda la interfaz, los errores del motor, la bandeja, las notificaciones, el clic derecho del Explorador y el instalador.
+- Las carpetas que crea Ordenar usan el idioma activo (`Imágenes`, `Images`, `Imagens`). Las creadas en otro idioma se reconocen igual y no se vuelven a ordenar.
+- Fechas, números y tiempos relativos se muestran con el formato de cada idioma.
+
 ## Ajustes
 
 - **Apariencia**: tema oscuro o claro. Se aplica al instante y se guarda.

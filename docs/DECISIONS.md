@@ -56,5 +56,11 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · i18next para los idiomas
+Se usa `i18next` con `react-i18next` (estándar en React) en vez de un sistema propio. Un namespace por feature mantiene los JSON chicos y sin conflictos. En el motor alcanza con un catálogo cerrado en Rust, sin dependencias, porque son pocos textos.
+
+## 2026-12-09 · Modo oscuro más claro
+El fondo `#07070B` se veía negro plano. Se subió a una paleta índigo pizarra (`#11111C`, superficies `#1A1A29` en adelante) con un fondo base de brillos violeta, cian y rosa debajo de la Aurora. El modo claro no se tocó porque al usuario le gusta como está.
+
 ## 2026-12-09 · Fuentes Geist
 Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.
