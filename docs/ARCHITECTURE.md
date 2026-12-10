@@ -164,3 +164,19 @@ src/
 ### Tabla de archivos
 
 `shared/components/file-table` es el componente más reutilizado. Recibe filtros y opciones; maneja sola la consulta paginada (`useFileQuery`), el orden, la selección (`useSelection`), la barra de selección y el diálogo de Papelera. Usa `@tanstack/react-virtual`, así que solo dibuja las filas visibles.
+
+## Rendimiento medido
+
+Escaneo de la carpeta del usuario en el equipo de desarrollo (2026-12-09, build release):
+
+| Medida | Valor |
+|---|---|
+| Archivos | 4.402.710 |
+| Carpetas | 529.154 |
+| Tamaño | 418 GB |
+| Tiempo de escaneo | 106 s (unos 41.000 archivos por segundo) |
+| Tiempo del resumen del Dashboard | 0,15 s |
+
+Para repetirlo: `cd src-tauri; cargo test --release --lib -- --ignored --nocapture scan_user_profile`.
+
+Pendiente de optimizar: con millones de archivos cada `FileEntry` guarda ruta, nombre y extensión como `String` separados, así que el índice ocupa bastante memoria. Una mejora posible es guardar la ruta una sola vez y derivar nombre y extensión.

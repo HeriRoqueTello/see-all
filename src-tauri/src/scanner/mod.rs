@@ -108,3 +108,32 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 }
+
+#[cfg(test)]
+mod benchmarks {
+    use super::*;
+
+    /// Mide el escaneo de la carpeta del usuario. Correr con:
+    /// cargo test --release --lib -- --ignored --nocapture scan_user_profile
+    #[test]
+    #[ignore]
+    fn scan_user_profile() {
+        let Ok(profile) = std::env::var("USERPROFILE") else { return };
+        let started = Instant::now();
+        let index = scan(Path::new(&profile), &[], &AtomicBool::new(false), |_| {}).unwrap();
+        let scan_time = started.elapsed();
+
+        let started = Instant::now();
+        let summary = index.summary(now_unix_seconds());
+        let summary_time = started.elapsed();
+
+        println!(
+            "archivos: {} | carpetas: {} | GB: {:.1} | escaneo: {:?} | resumen: {:?}",
+            index.files.len(),
+            index.dir_count,
+            summary.total_bytes as f64 / 1024f64.powi(3),
+            scan_time,
+            summary_time
+        );
+    }
+}

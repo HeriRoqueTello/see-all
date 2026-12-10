@@ -47,5 +47,6 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 ## Fase 6: Pulido y entrega
 - [x] Ajustes (tema claro/oscuro, exclusiones, orden automático, fecha por defecto)
 - [x] Lista de Ordenar por tandas de 100 filas para carpetas enormes
-- [ ] Medir rendimiento con un disco grande real
+- [x] Medir rendimiento con un disco grande real (4,4 M archivos en 106 s, ver ARCHITECTURE)
+- [ ] Reducir memoria del índice con millones de archivos
 - [x] Instalador `.msi` (3.7 MB) y `.exe` (2.6 MB) con `pnpm tauri build`
