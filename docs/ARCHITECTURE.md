@@ -184,6 +184,12 @@ src/
 
 `system::is_protected` bloquea en el motor (no solo en la interfaz) raíces de disco, `SystemRoot`, `Program Files`, `ProgramData`, carpetas especiales de la raíz y la carpeta del usuario en sí. Lo usan la Papelera, mover, renombrar y el planificador de Ordenar.
 
+## Miniaturas
+
+- `thumbnails::serve` atiende el protocolo `thumb` (`convertFileSrc(ruta, "thumb")` en la interfaz) con un grupo propio de 2 hilos en modo de fondo. Responde bytes JPEG directo, sin JSON.
+- `ThumbnailCache` (SQLite en `thumbnails.db`, modo WAL) guarda cada miniatura con la clave `ruta|tamaño|modificado`, así un archivo cambiado genera una nueva. Al pasar 200 MB borra las menos usadas hasta el 80%.
+- En la interfaz, `FileThumbnail` muestra la miniatura o el `CategoryIcon` si no corresponde o falla.
+
 ## Errores y logs
 
 - `jobs::spawn_job` y el hilo de escaneo envuelven el trabajo en `catch_unwind`: un error inesperado emite `<tarea>://error` y libera la bandera de "corriendo".

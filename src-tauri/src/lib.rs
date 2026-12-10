@@ -15,6 +15,7 @@ mod scanner;
 mod settings;
 mod state;
 mod system;
+mod thumbnails;
 mod watcher;
 mod workflows;
 
@@ -48,6 +49,9 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .register_asynchronous_uri_scheme_protocol(thumbnails::PROTOCOL, |context, request, responder| {
+            thumbnails::serve(context.app_handle().clone(), request, responder);
+        })
         .setup(|app| {
             let data_dir = app.path().app_data_dir()?;
             logging::init(&data_dir);
@@ -92,6 +96,8 @@ pub fn run() {
             commands::system::take_launch_request,
             commands::system::list_programs,
             commands::system::uninstall_program,
+            commands::thumbnails::thumbnail_cache_size,
+            commands::thumbnails::clear_thumbnail_cache,
         ])
         .build(tauri::generate_context!())
         .expect("no se pudo iniciar la aplicación");

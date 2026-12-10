@@ -1,3 +1,4 @@
+use crate::thumbnails::ThumbnailCache;
 use crate::desktop::launch::LaunchRequest;
 use crate::history::ScanHistory;
 use crate::index::{snapshot, Index};
@@ -15,6 +16,7 @@ const JOURNAL_FILE: &str = "organize-journal.json";
 const SETTINGS_FILE: &str = "settings.json";
 const SNAPSHOT_FILE: &str = "index.msgpack";
 const HISTORY_FILE: &str = "scan-history.json";
+const THUMBNAILS_FILE: &str = "thumbnails.db";
 
 /// Archivos que la app guarda en su carpeta de datos.
 pub struct AppPaths {
@@ -22,6 +24,7 @@ pub struct AppPaths {
     pub settings: PathBuf,
     pub snapshot: PathBuf,
     pub history: PathBuf,
+    pub thumbnails: PathBuf,
 }
 
 impl AppPaths {
@@ -31,6 +34,7 @@ impl AppPaths {
             settings: data_dir.join(SETTINGS_FILE),
             snapshot: data_dir.join(SNAPSHOT_FILE),
             history: data_dir.join(HISTORY_FILE),
+            thumbnails: data_dir.join(THUMBNAILS_FILE),
         }
     }
 }
@@ -44,6 +48,8 @@ pub struct AppState {
     pub scanning: Arc<AtomicBool>,
     pub cancel_scan: Arc<AtomicBool>,
     pub history: Mutex<ScanHistory>,
+    /// Caché de miniaturas; None si no se pudo abrir (la app sigue funcionando sin miniaturas)
+    pub thumbnails: Option<ThumbnailCache>,
     pub duplicates_job: JobFlags,
     pub similar_job: JobFlags,
     pub downloads_watcher: Mutex<Option<DownloadsWatcher>>,
@@ -63,6 +69,9 @@ impl AppState {
             scanning: Arc::new(AtomicBool::new(false)),
             cancel_scan: Arc::new(AtomicBool::new(false)),
             history: Mutex::new(ScanHistory::load(paths.history.clone())),
+            thumbnails: ThumbnailCache::open(&paths.thumbnails)
+                .inspect_err(|error| tracing::warn!("no se pudo abrir la caché de miniaturas: {error}"))
+                .ok(),
             duplicates_job: JobFlags::default(),
             similar_job: JobFlags::default(),
             downloads_watcher: Mutex::new(None),

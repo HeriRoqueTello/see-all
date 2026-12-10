@@ -57,5 +57,14 @@
     "folderPlaceholder": "Faturas",
     "delete": "Apagar regra",
     "add": "Adicionar regra"
+  },
+  "storage": {
+    "title": "Dados do app",
+    "description": "O que o See All guarda no seu computador para ser mais rápido.",
+    "thumbnails": "Miniaturas de fotos",
+    "thumbnailsHint": "{{size}} usados de um máximo de 200 MB. As que você não vê há mais tempo são apagadas sozinhas.",
+    "clear": "Esvaziar",
+    "cleared": "Miniaturas apagadas",
+    "clearError": "Não foi possível apagar as miniaturas"
   }
 }

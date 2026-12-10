@@ -1,10 +1,10 @@
-import { convertFileSrc } from "@tauri-apps/api/core";
 import { Eye } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge, Card, Checkbox, cn } from "@/design-system";
 import type { FileEntry, SimilarGroup } from "@/shared/api/types";
 import { fileActions } from "@/shared/file-actions";
+import { thumbnailUrl } from "@/shared/components/FileThumbnail";
 import { formatBytes } from "@/shared/lib/format";
 
 interface SimilarGroupCardProps {
@@ -35,7 +35,7 @@ function SimilarGroupCardComponent({ group, isSelected, onToggle }: SimilarGroup
               )}
             >
               <img
-                src={convertFileSrc(image.file.path)}
+                src={thumbnailUrl(image.file.path)}
                 alt={image.file.name}
                 loading="lazy"
                 decoding="async"

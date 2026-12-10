@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Badge, Card, Checkbox, cn } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { DuplicateGroup, FileEntry } from "@/shared/api/types";
-import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { FileThumbnail } from "@/shared/components/FileThumbnail";
 import { fileActions } from "@/shared/file-actions";
 import { formatBytes, formatDate, parentPath } from "@/shared/lib/format";
 
@@ -22,7 +22,7 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
   return (
     <Card padded={false}>
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-        <CategoryIcon category={first.category} size={30} />
+        <FileThumbnail path={first.path} category={first.category} online={first.online} size={40} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{first.name}</p>
           <p className="text-[11px] text-subtle">

@@ -38,6 +38,8 @@ mimalloc = "0.1.52"
 tracing = "0.1.44"
 tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = ["fmt"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+percent-encoding = "2.3.2"
 
 [profile.dev.package."*"]
 opt-level = 3

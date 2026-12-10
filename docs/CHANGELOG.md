@@ -4,6 +4,8 @@
 
 ### Cambiado
 - Cada pantalla se carga recién cuando se abre: la app arranca con menos código.
+- Miniaturas de fotos en las tablas de archivos, Duplicados y Fotos parecidas. Fotos parecidas ya no carga cada foto en tamaño completo.
+- Ajustes > Datos de la app muestra cuánto ocupan las miniaturas y permite vaciarlas.
 - Duplicados ya no muestra hardlinks (el mismo archivo físico enlazado desde varias carpetas, como hace pnpm) como copias.
 
 ## 0.4.0 (2026-12-09)

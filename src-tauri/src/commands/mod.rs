@@ -7,6 +7,7 @@ pub mod organizer;
 pub mod scan;
 pub mod settings;
 pub mod system;
+pub mod thumbnails;
 
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};

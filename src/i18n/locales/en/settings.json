@@ -57,5 +57,14 @@
     "folderPlaceholder": "Invoices",
     "delete": "Delete rule",
     "add": "Add rule"
+  },
+  "storage": {
+    "title": "App data",
+    "description": "What See All keeps on your computer to be faster.",
+    "thumbnails": "Photo thumbnails",
+    "thumbnailsHint": "{{size}} used of a 200 MB maximum. The ones you haven't seen in longest are removed automatically.",
+    "clear": "Clear",
+    "cleared": "Thumbnails deleted",
+    "clearError": "Couldn't delete the thumbnails"
   }
 }

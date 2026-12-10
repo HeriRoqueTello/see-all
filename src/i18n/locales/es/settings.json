@@ -57,5 +57,14 @@
     "folderPlaceholder": "Facturas",
     "delete": "Borrar regla",
     "add": "Agregar regla"
+  },
+  "storage": {
+    "title": "Datos de la app",
+    "description": "Lo que See All guarda en tu equipo para ir más rápido.",
+    "thumbnails": "Miniaturas de fotos",
+    "thumbnailsHint": "{{size}} usados de un máximo de 200 MB. Se borran solas las que hace más tiempo no ves.",
+    "clear": "Vaciar",
+    "cleared": "Miniaturas borradas",
+    "clearError": "No se pudieron borrar las miniaturas"
   }
 }

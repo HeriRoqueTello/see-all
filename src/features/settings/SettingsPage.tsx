@@ -1,4 +1,4 @@
-import { CloudDownload, FolderInput, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
+import { CloudDownload, FolderInput, HardDrive, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
 import { UpdatesSection } from "@/features/updates/UpdatesSection";
 import { PageHeader, SegmentedControl, Toggle, type SegmentOption } from "@/design-system";
 import { useTranslation } from "react-i18next";
@@ -9,6 +9,7 @@ import { useSettingsStore } from "@/shared/store/settingsStore";
 import { ExcludedPaths } from "./components/ExcludedPaths";
 import { OrganizeRulesEditor } from "./components/OrganizeRulesEditor";
 import { SettingsSection } from "./components/SettingsSection";
+import { ThumbnailCache } from "./components/ThumbnailCache";
 
 const DISK_LIMITS: SegmentOption<number>[] = [
   { value: 80, label: "80%" },
@@ -121,6 +122,10 @@ export function SettingsPage() {
             />
           </div>
         )}
+      </SettingsSection>
+
+      <SettingsSection icon={HardDrive} title={t("storage.title")} description={t("storage.description")}>
+        <ThumbnailCache />
       </SettingsSection>
     </Page>
   );

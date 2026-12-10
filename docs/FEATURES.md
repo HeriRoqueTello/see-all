@@ -45,6 +45,13 @@ Al lado de cada archivo o carpeta aparece un ícono cuando es parte de algo que 
 - El diálogo de Papelera lista los contextos de riesgo medio o alto de la selección antes de confirmar.
 - La vista previa de un archivo del celular o la nube no se carga sola, porque eso lo descarga.
 
+## Miniaturas
+
+- Las fotos (JPG, PNG, WebP, BMP, GIF) muestran su miniatura en las tablas de archivos, Duplicados y Fotos parecidas. Si no se puede generar, se ve el ícono de su tipo.
+- Se generan a pedido, en dos hilos de fondo, giradas según su EXIF.
+- Se guardan en un solo archivo (`thumbnails.db`) con tope de 200 MB: las que hace más tiempo no se ven se borran solas. Ajustes > Datos de la app muestra el tamaño y permite vaciarla.
+- Nunca se generan para archivos del celular o la nube.
+
 ## Búsqueda rápida (Ctrl+K)
 
 - `Ctrl+K` desde cualquier pantalla, o el botón "Buscar…" del menú lateral.

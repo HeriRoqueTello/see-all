@@ -7,7 +7,7 @@ import type { FileEntry } from "../../api/types";
 import { fileActions } from "../../file-actions/fileActionsStore";
 import { CATEGORY_META } from "../../lib/categories";
 import { formatBytes, formatDate, formatRelative, lastUsed, parentPath } from "../../lib/format";
-import { CategoryIcon } from "../CategoryIcon";
+import { FileThumbnail } from "../FileThumbnail";
 import { PathContextIcon } from "../PathContextBadge";
 import { detectPathContext } from "../../lib/pathContext";
 import { GRID_TEMPLATE, type DateColumn } from "./columns";
@@ -47,7 +47,7 @@ function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle
       <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={t("fileTable.select", { name: file.name })} />
 
       <div className="flex min-w-0 items-center gap-3 pr-4">
-        <CategoryIcon category={file.category} size={34} />
+        <FileThumbnail path={file.path} category={file.category} online={file.online} size={34} />
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-1.5">
             <p className="truncate text-sm font-medium" title={file.name}>

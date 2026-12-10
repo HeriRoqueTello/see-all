@@ -57,6 +57,8 @@ export const api = {
   systemFiles: () => invoke<SystemFile[]>("system_files"),
   listPrograms: () => invoke<InstalledProgram[]>("list_programs"),
   uninstallProgram: (id: string) => invoke<void>("uninstall_program", { id }),
+  thumbnailCacheSize: () => invoke<number>("thumbnail_cache_size"),
+  clearThumbnailCache: () => invoke<void>("clear_thumbnail_cache"),
 
   getSettings: () => invoke<Settings>("get_settings"),
   updateSettings: (settings: Settings) => invoke<Settings>("update_settings", { settings }),
