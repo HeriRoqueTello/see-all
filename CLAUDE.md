@@ -5,9 +5,9 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
-## Estado actual (2026-12-09)
+## Estado actual (2026-12-09, versión 0.2.0)
 
-Todas las fases del roadmap implementadas: escaneo con índice guardado en disco, Dashboard, Mapa del disco, Explorar, Pesados, Sin usar, Duplicados, Limpieza, Ordenar carpeta (con deshacer y orden automático de Descargas), búsqueda Ctrl+K, Ajustes con tema claro/oscuro e instalador. Compila sin warnings, `pnpm typecheck` limpio y 15 tests en Rust pasan. Falta la prueba manual completa en la app (el usuario aún no la abrió). Ver `docs/ROADMAP.md`.
+Fases 0 a 7 implementadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). La interfaz usa componentes reales de React Bits. Compila sin warnings, `pnpm typecheck` limpio y 27 tests en Rust pasan. El usuario todavía no probó la app a mano. Pendiente (fase 8): Google Drive y actualizador desde GitHub, ambos esperando datos del usuario.
 
 Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
 

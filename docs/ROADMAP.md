@@ -2,7 +2,7 @@
 
 Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
-**Siguiente paso:** probar la app a mano (instalador o `pnpm tauri dev`) con un escaneo real, Ordenar en Descargas y el tema claro, y ajustar lo que haga falta.
+**Siguiente paso:** el usuario prueba la versión 0.2.0. Pendientes que necesitan decisiones del usuario: integración con Google Drive (credenciales OAuth propias) y actualizaciones automáticas desde GitHub (repositorio y claves de firma).
 
 ## Fase 0: Entorno y proyecto
 - [x] Instalar Rust (rustup, stable 1.100.1)
@@ -50,3 +50,17 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Medir rendimiento con un disco grande real (4,4 M archivos en 106 s, ver ARCHITECTURE)
 - [ ] Reducir memoria del índice con millones de archivos
 - [x] Instalador `.msi` (3.7 MB) y `.exe` (2.6 MB) con `pnpm tauri build`
+
+## Fase 7: Comodidad y pulido (versión 0.2.0)
+- [x] Interfaz con vidrio, formas suaves y componentes reales de React Bits
+- [x] Vista previa con Abrir, Renombrar, Mover a…, exportar CSV y atajos de teclado
+- [x] Bandeja, inicio con Windows, clic derecho del Explorador, notificaciones, arrastrar y soltar
+- [x] Limpieza a fondo: cachés, Papelera, archivos del sistema, sospechosos, programas instalados
+- [x] Historial de espacio, comparación entre escaneos, fotos parecidas, EXIF
+- [x] Ordenar con reglas propias y subcarpetas
+- [x] Reescaneo de una carpeta
+
+## Fase 8: Nube y actualizaciones
+- [ ] Google Drive: ver uso, archivos pesados y duplicados en Drive, subir respaldos (necesita credenciales OAuth del usuario)
+- [ ] Actualizador desde GitHub Releases con botón "Buscar actualizaciones" (necesita repositorio y claves de firma)
+- [ ] Traducción al inglés (pospuesta a pedido)
