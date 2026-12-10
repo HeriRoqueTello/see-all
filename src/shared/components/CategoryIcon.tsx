@@ -13,12 +13,13 @@ export function CategoryIcon({ category, size = 32 }: CategoryIconProps) {
 
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-md"
+      className="flex shrink-0 items-center justify-center rounded-[35%] border"
       style={{
         width: size,
         height: size,
         color,
-        backgroundColor: `color-mix(in srgb, ${color} 13%, transparent)`,
+        background: `linear-gradient(145deg, color-mix(in srgb, ${color} 24%, transparent), color-mix(in srgb, ${color} 8%, transparent))`,
+        borderColor: `color-mix(in srgb, ${color} 22%, transparent)`,
       }}
     >
       <Icon size={Math.round(size * 0.5)} strokeWidth={1.9} />

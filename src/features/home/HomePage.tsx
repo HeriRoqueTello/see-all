@@ -1,4 +1,4 @@
-import { Aurora, ShinyText } from "@/design-system";
+import { Orb, ShinyText } from "@/design-system";
 import { Page } from "@/shared/components/Page";
 import { useScanStore } from "@/shared/store/scanStore";
 import { ScanProgressView } from "./components/ScanProgressView";
@@ -10,7 +10,8 @@ export function HomePage() {
 
   return (
     <div className="relative h-full">
-      <Aurora intensity={status === "scanning" ? 1.3 : 1} />
+      <Orb className="absolute top-10 right-24 size-56 opacity-40" />
+      <Orb className="absolute top-64 right-72 size-24 opacity-50 [animation-delay:-3s]" from="#f472b6" to="#8b5cf6" />
       <div className="relative h-full">
         <Page>
           {status === "scanning" ? (

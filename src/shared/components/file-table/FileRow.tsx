@@ -25,8 +25,10 @@ function FileRowComponent({ file, selected, dateColumn, onToggle, onTrash }: Fil
       onClick={() => onToggle(file)}
       onDoubleClick={() => void api.openPath(file.path)}
       className={cn(
-        "group grid h-full cursor-default items-center rounded-md px-3 transition-colors duration-150",
-        selected ? "bg-accent/10" : "hover:bg-surface-2",
+        "group grid h-full cursor-default items-center rounded-2xl px-3 transition-[background,box-shadow] duration-200",
+        selected
+          ? "bg-[linear-gradient(90deg,rgb(139_92_246/0.16),rgb(139_92_246/0.04))] shadow-[inset_0_0_0_1px_rgb(139_92_246/0.25)]"
+          : "hover:bg-surface-2/70",
       )}
       style={{ gridTemplateColumns: GRID_TEMPLATE }}
     >
@@ -82,7 +84,7 @@ function RowAction({ icon: Icon, label, danger, onClick }: RowActionProps) {
         onClick();
       }}
       className={cn(
-        "flex size-7 cursor-pointer items-center justify-center rounded-sm text-subtle transition-colors",
+        "flex size-8 cursor-pointer items-center justify-center rounded-full text-subtle transition-colors",
         danger ? "hover:bg-danger/15 hover:text-danger" : "hover:bg-surface-3 hover:text-fg",
       )}
     >

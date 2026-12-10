@@ -73,7 +73,7 @@ export function FileTable({
   const allVisibleSelected = items.length > 0 && items.every(selection.isSelected);
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-line bg-surface">
+    <div className="glass-panel relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg">
       <div className="flex h-11 items-center justify-between border-b border-line px-4 text-xs text-muted">
         <span>
           <span className="font-semibold text-fg tabular">{formatNumber(total)}</span> archivos

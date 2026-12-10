@@ -15,6 +15,7 @@ import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
 import { onAutoOrganized } from "@/shared/api/commands";
 import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
 import { useSettingsStore } from "@/shared/store/settingsStore";
+import { Backdrop } from "./layout/Backdrop";
 import { Sidebar } from "./layout/Sidebar";
 import { TitleBar } from "./layout/TitleBar";
 import { useNavigation, type RouteId } from "./navigation";
@@ -42,14 +43,16 @@ export function App() {
   }, []);
 
   useAutoOrganizeFeedback();
-
   useScanFeedback();
   usePaletteShortcut();
 
   return (
-    <div className="flex h-full">
-      <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+    <div className="relative flex h-full">
+      <Backdrop />
+      <div className="relative z-10 p-3 pr-0">
+        <Sidebar />
+      </div>
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <TitleBar />
         <main className="relative min-h-0 flex-1">
           <AnimatePresence mode="wait">

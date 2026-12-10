@@ -18,8 +18,11 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
       transition={springSoft}
       className="flex flex-col items-center justify-center gap-3 px-6 py-16 text-center"
     >
-      <div className="flex size-14 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent-soft">
-        <Icon size={24} />
+      <div className="relative">
+        <div className="absolute inset-0 rounded-full bg-accent/40 blur-2xl" />
+        <div className="glass-panel relative flex size-16 items-center justify-center rounded-[35%] text-accent-soft">
+          <Icon size={26} />
+        </div>
       </div>
       <h3 className="text-base font-semibold">{title}</h3>
       {description && <p className="max-w-sm text-sm text-muted">{description}</p>}

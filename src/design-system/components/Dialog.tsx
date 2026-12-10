@@ -25,7 +25,7 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
           <motion.div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -35,7 +35,7 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
             role="dialog"
             aria-modal
             aria-label={title}
-            className="relative w-full max-w-md rounded-xl border border-line-strong bg-surface p-6 shadow-2xl"
+            className="glass-panel relative w-full max-w-md rounded-xl p-7"
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}

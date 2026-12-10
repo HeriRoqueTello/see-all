@@ -53,9 +53,11 @@ export function ScanTargets({ onScan }: ScanTargetsProps) {
               <StaggerItem key={folder.id}>
                 <Card spotlight interactive padded={false} onClick={() => onScan(folder.path)}>
                   <div className="flex items-center gap-3 p-4">
-                    <Icon size={18} className="text-accent-soft" />
+                    <span className="flex size-9 items-center justify-center rounded-[35%] bg-accent/12 text-accent-soft">
+                      <Icon size={17} />
+                    </span>
                     <span className="flex-1 text-sm font-medium">{label}</span>
-                    <ChevronRight size={16} className="text-subtle" />
+                    <ChevronRight size={16} className="text-subtle transition-transform duration-300 group-hover/card:translate-x-1" />
                   </div>
                 </Card>
               </StaggerItem>

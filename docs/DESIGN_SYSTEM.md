@@ -5,6 +5,8 @@ Todo vive en `src/design-system`. Los tokens están en `styles/tokens.css` dentr
 ## Principios
 
 - Oscuro por defecto, superficies en capas (`bg` < `surface` < `surface-2` < `surface-3`).
+- **Vidrio**: casi todo panel es `glass-panel` (fondo translúcido con degradado, desenfoque y reflejo arriba) sobre un fondo vivo (aurora, halo que sigue al mouse y grano).
+- **Formas suaves**: botones, inputs, chips y controles en píldora (`rounded-full`); tarjetas con radio grande; íconos en forma de "squircle" (`rounded-[35%]`).
 - Un solo color de marca: degradado violeta a cian, usado con moderación (botón principal, indicador activo, brillos).
 - Números siempre en Geist Mono con cifras tabulares (`font-mono tabular`).
 - Movimiento con resortes suaves; nada dura más de lo necesario. Se respeta "reducir movimiento".
@@ -56,20 +58,33 @@ El nombre, color e ícono de cada categoría salen de un único lugar: `src/shar
 
 ## Radios y sombras
 
-`radius-sm` 6px · `radius-md` 10px · `radius-lg` 16px · `radius-xl` 24px.
+`radius-sm` 8px · `radius-md` 12px · `radius-lg` 20px · `radius-xl` 28px.
+
+### Utilidades propias (`global.css`)
+
+| Utilidad | Efecto |
+|---|---|
+| `glass-panel` | Panel de vidrio con degradado, desenfoque, borde sutil y reflejo superior |
+| `glass` | Vidrio simple para barras flotantes |
+| `gradient-border` | Borde de 1px con degradado; se cambia con la variable `--border-gradient` |
+| `shine-on-hover` | Reflejo que cruza el elemento al pasar el mouse (botón principal) |
+| `noise` | Grano fino en SVG para que los degradados no se vean planos |
+| `text-gradient` | Texto con el degradado de marca |
+| `tabular` | Cifras de ancho fijo |
 `shadow-card` para tarjetas, `shadow-glow` para el botón principal y acentos.
 
 ## Componentes
 
 | Componente | Para qué |
 |---|---|
-| `Button` | Variantes `primary`, `secondary`, `ghost`, `danger`; tamaños `sm`, `md`, `lg`; ícono y `loading` |
-| `Card` | Superficie base; `spotlight` agrega brillo que sigue al mouse; `interactive` agrega hover |
+| `Button` | Píldora con variantes `primary` (degradado con reflejo), `secondary` (vidrio), `ghost`, `danger`; crece al pasar el mouse y se hunde al hacer clic |
+| `Card` | Vidrio por defecto (`variant="solid"` para opaco); `spotlight` agrega resplandor interior y borde que se ilumina cerca del mouse; `interactive` se eleva al pasar el mouse |
+| `Skeleton` / `SkeletonRows` | Bloques con brillo para estados de carga |
 | `Badge` | Etiqueta con `tone` o un `color` propio (categorías) |
 | `Input` | Campo con ícono a la izquierda |
 | `Toggle` | Interruptor con etiqueta y descripción |
 | `SegmentedControl` | Opciones exclusivas con pastilla animada |
-| `Checkbox` | Con estado intermedio |
+| `Checkbox` | Redondeado, con la marca dibujada por animación de trazo y estado intermedio |
 | `ProgressBar` | Barra animada con degradado de marca o color propio |
 | `Dialog` | Modal con fondo desenfocado, cierra con Escape |
 | `EmptyState` | Estado vacío con ícono, texto y acción |
@@ -84,5 +99,8 @@ El nombre, color e ícono de cada categoría salen de un único lugar: `src/shar
 | `CountUp` | Número que sube animado; acepta un `format` (bytes, miles) |
 | `ShinyText` | Reflejo de luz que recorre el texto |
 | `Aurora` | Fondo de luces difusas en movimiento y malla de puntos |
+| `Tilt` | Inclinación 3D siguiendo el mouse (tarjetas de disco y métricas) |
+| `Orb` | Esfera de luz decorativa que flota (encabezados, portada) |
+| `Backdrop` (app) | Fondo global: aurora, halo que sigue al mouse y grano |
 | `Stagger` / `StaggerItem` | Hijos que aparecen en cascada con desenfoque |
 | `springSoft`, `springSnappy`, `fadeUpItem`, `staggerContainer` | Presets de `motion` para usar igual en toda la app |

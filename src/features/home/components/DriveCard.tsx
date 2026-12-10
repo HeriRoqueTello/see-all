@@ -1,5 +1,5 @@
 import { HardDrive, Usb } from "lucide-react";
-import { Card, ProgressBar } from "@/design-system";
+import { Card, ProgressBar, Tilt } from "@/design-system";
 import type { Drive } from "@/shared/api/types";
 import { formatBytes } from "@/shared/lib/format";
 
@@ -17,33 +17,35 @@ export function DriveCard({ drive, onScan }: DriveCardProps) {
   const label = drive.name || "Disco local";
 
   return (
-    <Card spotlight interactive onClick={() => onScan(drive.mountPoint)}>
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-md bg-surface-3 text-accent-soft">
-          <Icon size={20} />
+    <Tilt>
+      <Card spotlight interactive onClick={() => onScan(drive.mountPoint)}>
+        <div className="flex items-center gap-3">
+          <div className="flex size-12 items-center justify-center rounded-[35%] border border-accent/25 bg-[linear-gradient(145deg,rgb(139_92_246/0.3),rgb(34_211_238/0.08))] text-accent-soft shadow-[0_8px_24px_-10px_rgb(139_92_246/0.7)]">
+            <Icon size={22} />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate font-semibold">
+              {label} <span className="text-muted">({drive.mountPoint.replace(/\\$/, "")})</span>
+            </p>
+            <p className="text-xs text-subtle">{drive.fileSystem}</p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <p className="truncate font-semibold">
-            {label} <span className="text-muted">({drive.mountPoint.replace(/\\$/, "")})</span>
-          </p>
-          <p className="text-xs text-subtle">{drive.fileSystem}</p>
-        </div>
-      </div>
 
-      <ProgressBar
-        value={usage}
-        className="mt-5 h-2"
-        color={usage > USAGE_WARNING ? "linear-gradient(90deg, var(--color-warning), var(--color-danger))" : undefined}
-      />
-      <div className="mt-2.5 flex justify-between text-xs">
-        <span className="text-muted">
-          <span className="font-mono font-medium text-fg tabular">{formatBytes(used)}</span> usados
-        </span>
-        <span className="text-subtle">
-          <span className="font-mono tabular">{formatBytes(drive.freeBytes)}</span> libres de{" "}
-          <span className="font-mono tabular">{formatBytes(drive.totalBytes)}</span>
-        </span>
-      </div>
-    </Card>
+        <ProgressBar
+          value={usage}
+          className="mt-5 h-2"
+          color={usage > USAGE_WARNING ? "linear-gradient(90deg, var(--color-warning), var(--color-danger))" : undefined}
+        />
+        <div className="mt-2.5 flex justify-between text-xs">
+          <span className="text-muted">
+            <span className="font-mono font-medium text-fg tabular">{formatBytes(used)}</span> usados
+          </span>
+          <span className="text-subtle">
+            <span className="font-mono tabular">{formatBytes(drive.freeBytes)}</span> libres de{" "}
+            <span className="font-mono tabular">{formatBytes(drive.totalBytes)}</span>
+          </span>
+        </div>
+      </Card>
+    </Tilt>
   );
 }

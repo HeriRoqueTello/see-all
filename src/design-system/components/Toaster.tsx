@@ -70,8 +70,16 @@ export function Toaster() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.96 }}
               transition={springSoft}
-              className="glass pointer-events-auto flex gap-3 rounded-lg border border-line-strong p-4 shadow-2xl"
+              className="glass-panel pointer-events-auto relative flex gap-3 overflow-hidden rounded-lg p-4"
             >
+              {/* Barra que se vacía hasta que el aviso se cierra solo */}
+              <motion.span
+                className="absolute bottom-0 left-0 h-[2px]"
+                style={{ backgroundColor: color }}
+                initial={{ width: "100%" }}
+                animate={{ width: "0%" }}
+                transition={{ duration: TOAST_DURATION_MS / 1000, ease: "linear" }}
+              />
               <Icon size={18} style={{ color }} className="mt-0.5 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">{item.title}</p>

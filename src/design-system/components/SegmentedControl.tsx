@@ -15,6 +15,7 @@ interface SegmentedControlProps<T extends string | number> {
   size?: "sm" | "md";
 }
 
+/** Opciones exclusivas en una píldora con un indicador que se desliza. */
 export function SegmentedControl<T extends string | number>({
   options,
   value,
@@ -25,7 +26,7 @@ export function SegmentedControl<T extends string | number>({
   const layoutId = useId();
 
   return (
-    <div className="inline-flex rounded-md border border-line bg-surface-2 p-1">
+    <div className="glass-panel inline-flex rounded-full p-1">
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -34,16 +35,16 @@ export function SegmentedControl<T extends string | number>({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative cursor-pointer rounded-sm font-medium transition-colors duration-200",
-              size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3.5 text-[13px]",
-              active ? "text-fg" : "text-muted hover:text-fg",
+              "relative cursor-pointer rounded-full font-medium transition-colors duration-200",
+              size === "sm" ? "h-7 px-3 text-xs" : "h-8 px-4 text-[13px]",
+              active ? "text-white" : "text-muted hover:text-fg",
             )}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 transition={springSnappy}
-                className="absolute inset-0 rounded-sm border border-line-strong bg-surface-3 shadow-card"
+                className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,var(--color-accent),#6d28d9)] shadow-[0_6px_20px_-6px_rgb(139_92_246/0.8)]"
               />
             )}
             <span className="relative">{option.label}</span>

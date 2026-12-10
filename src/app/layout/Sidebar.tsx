@@ -11,7 +11,7 @@ export function Sidebar() {
   const openPalette = usePalette((state) => state.setOpen);
 
   return (
-    <aside className="flex w-[248px] shrink-0 flex-col border-r border-line bg-surface/60">
+    <aside className="glass-panel flex h-full w-[244px] shrink-0 flex-col overflow-hidden rounded-xl">
       <div data-tauri-drag-region className="flex h-16 items-center gap-2.5 px-5">
         <Logo />
         <div className="pointer-events-none leading-tight">
@@ -24,7 +24,7 @@ export function Sidebar() {
         <button
           type="button"
           onClick={() => openPalette(true)}
-          className="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-line bg-surface-2 px-3 text-[13px] text-subtle transition-colors hover:border-line-strong hover:text-muted"
+          className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-full border border-line bg-surface-2/60 px-4 text-[13px] text-subtle transition-[border-color,color,box-shadow] duration-300 hover:border-accent/40 hover:text-muted hover:shadow-[0_0_0_4px_rgb(139_92_246/0.1)]"
         >
           <Search size={14} />
           <span className="flex-1 text-left">Buscar…</span>
@@ -57,7 +57,7 @@ function NavButton({ item }: { item: NavItem }) {
       type="button"
       onClick={() => navigate(item.id)}
       className={cn(
-        "relative flex h-9 w-full cursor-pointer items-center gap-3 rounded-md px-3 text-[13px] font-medium transition-colors",
+        "relative flex h-10 w-full cursor-pointer items-center gap-3 rounded-2xl px-3.5 text-[13px] font-medium transition-colors",
         active ? "text-fg" : "text-muted hover:text-fg",
       )}
     >
@@ -66,12 +66,12 @@ function NavButton({ item }: { item: NavItem }) {
           <motion.span
             layoutId="sidebar-active"
             transition={springSnappy}
-            className="absolute inset-0 rounded-md border border-line-strong bg-surface-3"
+            className="absolute inset-0 rounded-2xl border border-accent/25 bg-[linear-gradient(120deg,rgb(139_92_246/0.22),rgb(34_211_238/0.07))] shadow-[0_8px_24px_-12px_rgb(139_92_246/0.6)]"
           />
           <motion.span
             layoutId="sidebar-active-bar"
             transition={springSnappy}
-            className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-[linear-gradient(var(--color-accent),var(--color-accent-2))]"
+            className="absolute top-2.5 bottom-2.5 left-1 w-[3px] rounded-full bg-[linear-gradient(var(--color-accent-soft),var(--color-accent-2))] shadow-[0_0_10px_rgb(34_211_238/0.8)]"
           />
         </>
       )}
@@ -91,7 +91,7 @@ function IndexCard() {
   if (!summary) return null;
 
   return (
-    <div className="rounded-lg border border-line bg-surface-2 p-3.5">
+    <div className="gradient-border relative overflow-hidden rounded-2xl bg-[linear-gradient(140deg,rgb(139_92_246/0.16),rgb(34_211_238/0.06))] p-3.5 [--border-gradient:linear-gradient(140deg,rgb(167_139_250/0.55),rgb(34_211_238/0.15))]">
       <div className="flex items-center gap-2 text-xs text-muted">
         <HardDrive size={13} />
         <span className="truncate" title={summary.root}>
