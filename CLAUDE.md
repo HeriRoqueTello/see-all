@@ -5,9 +5,9 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
-## Estado actual (2026-12-09, versión 0.4.0 lista, falta publicar la etiqueta)
+## Estado actual (2026-12-10, versión 0.4.0 lista, falta publicar la etiqueta)
 
-Fases 0 a 9 implementadas; fases 10 (memoria, datos y fotos) y 11 (escaneo turbo) planificadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). Idiomas español, inglés y portugués. Actualizador desde GitHub Releases funcionando con firma. Compila sin warnings, `pnpm typecheck` limpio y 31 tests en Rust pasan. Pendiente: Google Drive (espera credenciales OAuth del usuario) y bajar la memoria del índice.
+Fases 0 a 9 completas. De la fase 10 (memoria, datos y fotos) está hecho todo salvo guardar cada carpeta una sola vez en el índice; de la fase 11 (escaneo turbo) está hecha la detección de discos mecánicos. Falta el escaneo turbo NTFS con ayudante de administrador y la actualización por USN Journal (necesitan que el usuario acepte UAC para probarlos). Compila sin warnings, `pnpm typecheck` limpio y 39 tests en Rust pasan (3 opcionales con `--ignored`). Google Drive sigue esperando credenciales OAuth del usuario.
 
 Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
 
