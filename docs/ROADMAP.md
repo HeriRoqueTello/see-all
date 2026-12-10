@@ -82,7 +82,8 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 
 ## Fase 10: Memoria, datos y fotos (versión 0.5.0)
 - [ ] Índice compacto: cada carpeta guardada una sola vez
-- [ ] SQLite para Deshacer a prueba de cortes, historial y miniaturas
+- [x] Deshacer a prueba de cortes (registro de la operación en curso)
+- [x] SQLite para la caché de miniaturas
 - [x] Miniaturas en Fotos parecidas, Duplicados y tablas de archivos (caché SQLite con tope de 200 MB)
 - [ ] Tamaño real en disco (comprimidos y dispersos)
 - [x] Fotos parecidas: miniatura EXIF y decodificación a escala medidas y descartadas (ver DECISIONS)

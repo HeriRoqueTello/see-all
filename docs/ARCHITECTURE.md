@@ -184,6 +184,10 @@ src/
 
 `system::is_protected` bloquea en el motor (no solo en la interfaz) raíces de disco, `SystemRoot`, `Program Files`, `ProgramData`, carpetas especiales de la raíz y la carpeta del usuario en sí. Lo usan la Papelera, mover, renombrar y el planificador de Ordenar.
 
+## Ordenar a prueba de cortes
+
+`workflows::organize` abre un `PendingOperation` antes de mover y `executor::execute` le avisa cada movimiento. Al guardar la entrada en el historial, el registro se borra. `Journal::load` llama a `pending::recover`: si quedó un registro, lo convierte en una entrada (sin las carpetas creadas, que quedan vacías al deshacer).
+
 ## Miniaturas
 
 - `thumbnails::serve` atiende el protocolo `thumb` (`convertFileSrc(ruta, "thumb")` en la interfaz) con un grupo propio de 2 hilos en modo de fondo. Responde bytes JPEG directo, sin JSON.

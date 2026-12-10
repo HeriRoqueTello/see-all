@@ -1,11 +1,13 @@
 mod executor;
 mod journal;
 mod paths;
+mod pending;
 mod planner;
 mod rules;
 
 pub use executor::{execute, ExecutionResult};
 pub use journal::{HistoryItem, Journal, UndoResult};
+pub use pending::PendingOperation;
 pub use paths::{remove_empty_dirs, unique_destination};
 pub use planner::{plan, OrganizeRequest, Selection};
 pub use rules::OrganizeRule;
@@ -125,7 +127,7 @@ mod tests {
         let dir = sample_folder("apply");
         let journal_file = dir.join("journal.json");
         let plan = plan(&request(&dir, true), &[]).unwrap();
-        let (result, entry) = execute(&plan);
+        let (result, entry) = execute(&plan, |_| {});
 
         assert_eq!(result.moved, 4);
         assert!(result.failed.is_empty());

@@ -3,7 +3,7 @@
 
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};
-use crate::organizer::{self, ExecutionResult, OrganizeRequest, UndoResult};
+use crate::organizer::{self, ExecutionResult, OrganizeRequest, PendingOperation, UndoResult};
 use crate::state::{save_index_in_background, AppState};
 use crate::system::{self as fs_ops, is_protected, move_to_trash, MoveResult, TrashResult};
 use std::path::{Path, PathBuf};
@@ -15,12 +15,23 @@ pub fn organize(app: &AppHandle, request: &OrganizeRequest) -> AppResult<Executi
     let state = app.state::<AppState>();
     let rules = state.settings.read().organize_rules.clone();
     let plan = organizer::plan(request, &rules)?;
-    let (result, entry) = organizer::execute(&plan);
+    let pending_file = state.journal.lock().pending_file();
+    let mut pending = PendingOperation::begin(&pending_file, &plan.folder, crate::model::now_unix_seconds())
+        .inspect_err(|error| tracing::warn!("no se pudo anotar la operación en curso: {error}"))
+        .ok();
+    let (result, entry) = organizer::execute(&plan, |record| {
+        if let Some(pending) = pending.as_mut() {
+            pending.record(record);
+        }
+    });
     if request.options.recursive {
         remove_emptied_folders(Path::new(&request.folder), &result.moves);
     }
 
     state.journal.lock().record(entry)?;
+    if let Some(pending) = pending {
+        pending.finish();
+    }
     update_index_after_moves(app, &result.moves);
     Ok(result)
 }

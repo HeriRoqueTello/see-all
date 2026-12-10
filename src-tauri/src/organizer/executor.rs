@@ -26,18 +26,20 @@ pub struct ExecutionResult {
     pub moves: Vec<(String, String)>,
 }
 
-/// Mueve los archivos del plan y devuelve el registro para poder deshacer.
-pub fn execute(plan: &OrganizePlan) -> (ExecutionResult, JournalEntry) {
+/// Mueve los archivos del plan y devuelve el registro para poder deshacer. `on_moved` recibe cada
+/// archivo apenas se mueve, para anotarlo en el registro de la operación en curso.
+pub fn execute(plan: &OrganizePlan, mut on_moved: impl FnMut(&MoveRecord)) -> (ExecutionResult, JournalEntry) {
     let mut created_dirs = Vec::new();
     let mut records = Vec::new();
     let mut failed = Vec::new();
 
     for planned in &plan.moves {
         match move_one(Path::new(&planned.from), Path::new(&planned.to), &mut created_dirs) {
-            Ok(final_path) => records.push(MoveRecord {
-                from: planned.from.clone(),
-                to: final_path.to_string_lossy().into_owned(),
-            }),
+            Ok(final_path) => {
+                let record = MoveRecord { from: planned.from.clone(), to: final_path.to_string_lossy().into_owned() };
+                on_moved(&record);
+                records.push(record);
+            }
             Err(error) => failed.push(FailedMove { path: planned.from.clone(), error }),
         }
     }

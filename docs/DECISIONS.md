@@ -56,6 +56,9 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · Deshacer a prueba de cortes sin migrar a SQLite
+El historial de Ordenar sigue en JSON. Durante cada operación se escribe `organize-in-progress.jsonl` (una línea por archivo movido, forzando la escritura al disco cada 25). Si la app arranca y el archivo existe, la operación se suma al historial. Es más simple que migrar el historial a SQLite y cubre el mismo caso.
+
 ## 2026-12-09 · Fotos parecidas: se sigue decodificando la foto completa
 Se midieron dos atajos con fotos reales. La miniatura EXIF daba huellas a distancia 7 de la foto completa (el límite para "parecidas" es 6), así que se perderían coincidencias. Decodificar el JPEG a 1/8 con `jpeg-decoder` resultó 3 a 5 veces más lento que la decodificación completa de `image` (zune-jpeg con SIMD). Se mantiene la decodificación completa.
 

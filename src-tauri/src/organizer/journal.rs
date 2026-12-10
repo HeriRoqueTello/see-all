@@ -7,6 +7,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 const MAX_ENTRIES: usize = 50;
+/// Registro de la operación en curso, junto al historial.
+const PENDING_FILE: &str = "organize-in-progress.jsonl";
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -68,7 +70,25 @@ impl Journal {
             .ok()
             .and_then(|content| serde_json::from_str(&content).ok())
             .unwrap_or_default();
-        Self { file, entries }
+        let mut journal = Self { file, entries };
+        journal.recover_interrupted();
+        journal
+    }
+
+    /// Archivo donde se anota la operación que se está ejecutando.
+    pub fn pending_file(&self) -> PathBuf {
+        self.file.with_file_name(PENDING_FILE)
+    }
+
+    /// Si la última operación se cortó a mitad, la suma al historial para poder deshacerla.
+    fn recover_interrupted(&mut self) {
+        let id = format!("{}-recuperada", crate::model::now_unix_seconds());
+        if let Some(entry) = super::pending::recover(&self.pending_file(), id) {
+            tracing::warn!("se recuperó una operación de Ordenar interrumpida con {} archivos", entry.moves.len());
+            if let Err(error) = self.record(entry) {
+                tracing::error!("no se pudo guardar la operación recuperada: {error:?}");
+            }
+        }
     }
 
     pub fn history(&self) -> Vec<HistoryItem> {
