@@ -1,0 +1,39 @@
+{
+  "minSizeAll": "All",
+  "eyebrow": "Duplicates",
+  "title": "Identical copies",
+  "description": "Compares the real content of files, not just the name. At least one copy is always kept.",
+  "search": "Find duplicates",
+  "startError": "Couldn't search for duplicates",
+  "intro": {
+    "title": "Find repeated files",
+    "description": "Choose a minimum size and press Find duplicates. Large files take longer because their content is read."
+  },
+  "none": {
+    "title": "No duplicates",
+    "description": "Every file is unique."
+  },
+  "progress": {
+    "full": "Comparing full content",
+    "partial": "Comparing start and end",
+    "bytes": "{{done}} of {{total}}",
+    "files": "{{done}} of {{total}} files"
+  },
+  "results": {
+    "wasted": "Repeated space",
+    "wastedHint": "What you free by keeping a single copy",
+    "extraCopies": "Extra copies",
+    "groups_one": "{{formatted}} group",
+    "groups_other": "{{formatted}} groups",
+    "searchedIn": "Searched in {{duration}}",
+    "selectCopies": "Select copies (keep the oldest)",
+    "showMore_one": "Show {{count}} more group",
+    "showMore_other": "Show {{count}} more groups"
+  },
+  "group": {
+    "copiesOf_one": "{{count}} copy of",
+    "copiesOf_other": "{{count}} copies of",
+    "repeated": "{{size}} repeated",
+    "oldest": "Oldest"
+  }
+}

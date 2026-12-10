@@ -1,0 +1,35 @@
+{
+  "eyebrow": "Fotos parecidas",
+  "title": "Fotos casi iguales",
+  "description": "Encuentra ráfagas, la misma foto en otro tamaño o con una edición leve. Compara cómo se ven, no los bytes.",
+  "search": "Buscar parecidas",
+  "startError": "No se pudo buscar fotos parecidas",
+  "intro": {
+    "title": "Busca fotos repetidas a simple vista",
+    "description": "Analizo cada imagen del escaneo (JPG, PNG, WebP, BMP, GIF de más de 20 KB). Con muchas fotos tarda unos minutos."
+  },
+  "none": {
+    "title": "No hay fotos parecidas",
+    "description": "Revisé {{formatted}} imágenes."
+  },
+  "progress": {
+    "title": "Mirando tus fotos",
+    "detail": "{{done}} de {{total}} imágenes"
+  },
+  "results": {
+    "reclaimable": "Espacio recuperable",
+    "reclaimableHint": "Dejando solo la mejor de cada grupo",
+    "groups": "Grupos",
+    "analyzed": "{{formatted}} imágenes revisadas en {{duration}}",
+    "quickSelect": "Selección rápida",
+    "selectLower": "Marcar las de menor calidad",
+    "showMore_one": "Mostrar {{count}} grupo más",
+    "showMore_other": "Mostrar {{count}} grupos más"
+  },
+  "group": {
+    "count_one": "{{count}} foto parecida",
+    "count_other": "{{count}} fotos parecidas",
+    "reclaimable": "{{size}} recuperables",
+    "best": "Mejor calidad"
+  }
+}

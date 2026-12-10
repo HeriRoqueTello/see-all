@@ -1,5 +1,6 @@
 import { AppWindow, Package, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Button,
   Card,
@@ -22,11 +23,7 @@ import { ProgramRow } from "./components/ProgramRow";
 
 type SortMode = "size" | "name" | "date";
 
-const SORTS: SegmentOption<SortMode>[] = [
-  { value: "size", label: "Tamaño" },
-  { value: "name", label: "Nombre" },
-  { value: "date", label: "Fecha" },
-];
+const SORT_MODES: SortMode[] = ["size", "name", "date"];
 
 const COMPARE: Record<SortMode, (a: InstalledProgram, b: InstalledProgram) => number> = {
   size: (a, b) => b.size - a.size,
@@ -35,6 +32,8 @@ const COMPARE: Record<SortMode, (a: InstalledProgram, b: InstalledProgram) => nu
 };
 
 export function ProgramsPage() {
+  const { t } = useTranslation("programs");
+  const sorts: SegmentOption<SortMode>[] = SORT_MODES.map((value) => ({ value, label: t(`sort.${value}`) }));
   const [programs, setPrograms] = useState<InstalledProgram[] | null>(null);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortMode>("size");
@@ -61,9 +60,9 @@ export function ProgramsPage() {
     if (!pending) return;
     try {
       await api.uninstallProgram(pending.id);
-      toast.info("Se abrió el desinstalador", "Sigue sus pasos y luego presiona Actualizar.");
+      toast.info(t("uninstall.opened"), t("uninstall.openedBody"));
     } catch (error) {
-      toast.error("No se pudo desinstalar", errorMessage(error));
+      toast.error(t("uninstall.error"), errorMessage(error));
     } finally {
       setPending(null);
     }
@@ -72,24 +71,24 @@ export function ProgramsPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Programas"
-        title="Programas instalados"
-        description="Ordenados por lo que ocupan. El tamaño lo informa cada instalador, así que algunos no lo tienen."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         actions={
           <Button icon={RefreshCw} onClick={load}>
-            Actualizar
+            {t("refresh")}
           </Button>
         }
       />
 
       <div className="grid grid-cols-2 gap-4">
         <StatCard
-          label="Programas"
+          label={t("stats.count")}
           icon={Package}
           value={<AnimatedNumber value={programs?.length ?? 0} />}
         />
         <StatCard
-          label="Espacio informado"
+          label={t("stats.size")}
           icon={AppWindow}
           color="var(--color-cat-installer)"
           value={<AnimatedBytes bytes={totalSize} />}
@@ -99,12 +98,12 @@ export function ProgramsPage() {
       <div className="flex items-center gap-4">
         <Input
           icon={Search}
-          placeholder="Buscar por nombre o fabricante…"
+          placeholder={t("searchPlaceholder")}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           className="flex-1"
         />
-        <SegmentedControl options={SORTS} value={sort} onChange={setSort} />
+        <SegmentedControl options={sorts} value={sort} onChange={setSort} />
       </div>
 
       <Card padded={false} className="p-2">
@@ -124,15 +123,15 @@ export function ProgramsPage() {
       <Dialog
         open={pending !== null}
         onClose={() => setPending(null)}
-        title={`¿Desinstalar ${pending?.name ?? ""}?`}
-        description="Se abrirá el desinstalador del programa. Windows puede pedir permisos de administrador."
+        title={t("uninstall.title", { name: pending?.name ?? "" })}
+        description={t("uninstall.description")}
         footer={
           <>
             <Button variant="ghost" onClick={() => setPending(null)}>
-              Cancelar
+              {t("common:common.cancel")}
             </Button>
             <Button variant="danger" icon={Trash2} onClick={() => void uninstall()}>
-              Abrir desinstalador
+              {t("uninstall.confirm")}
             </Button>
           </>
         }

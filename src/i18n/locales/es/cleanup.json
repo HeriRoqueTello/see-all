@@ -1,0 +1,88 @@
+{
+  "eyebrow": "Limpieza",
+  "title": "Puedes liberar",
+  "description": "Cosas que suelen sobrar: temporales, logs, dependencias de proyectos abandonados, instaladores viejos y elementos vacíos. Todo va a la Papelera.",
+  "selectAll": "Marcar todo",
+  "analyzeError": "No se pudo analizar",
+  "beyondScan": "Más allá del escaneo",
+  "clean": {
+    "title": "Todo limpio",
+    "description": "No encontré nada que sobre."
+  },
+  "items_one": "{{formatted}} elemento",
+  "items_other": "{{formatted}} elementos",
+  "files_one": "{{formatted}} archivo",
+  "files_other": "{{formatted}} archivos",
+  "groups": {
+    "temp": {
+      "title": "Archivos temporales",
+      "description": "Restos de instalaciones y programas en la carpeta temporal, y bloqueos de Office (~$)."
+    },
+    "logs": {
+      "title": "Logs viejos",
+      "description": "Registros .log que nadie toca hace más de un mes."
+    },
+    "devArtifacts": {
+      "title": "Dependencias y compilados",
+      "description": "node_modules, target de Rust, .next y similares sin uso hace un mes. Se regeneran al volver al proyecto."
+    },
+    "oldInstallers": {
+      "title": "Instaladores viejos",
+      "description": "Archivos .exe y .msi en Descargas con más de un mes. Normalmente ya los instalaste."
+    },
+    "emptyFiles": {
+      "title": "Archivos vacíos",
+      "description": "Archivos de 0 bytes que no tienen contenido."
+    },
+    "emptyFolders": {
+      "title": "Carpetas vacías",
+      "description": "Carpetas sin nada adentro."
+    },
+    "suspicious": {
+      "title": "Archivos sospechosos",
+      "description": "Ejecutables disfrazados (factura.pdf.exe) o salvapantallas .scr. Revísalos; no suman al espacio recuperable."
+    }
+  },
+  "group": {
+    "hideItems": "Ocultar elementos",
+    "showItems": "Ver elementos",
+    "showingTop": "Se muestran los {{visible}} más pesados de {{total}}."
+  },
+  "caches": {
+    "title": "Cachés de aplicaciones",
+    "description": "Navegadores, Discord, Spotify, VS Code, npm, pip, Cargo y sombreadores de la tarjeta gráfica. Se regeneran solas; cierra esas apps antes de limpiar.",
+    "search": "Buscar cachés",
+    "searchAgain": "Volver a buscar",
+    "none": "No encontré cachés de apps conocidas.",
+    "error": "No se pudieron buscar las cachés",
+    "cleanSize": "Limpiar {{size}}",
+    "cleanSelected": "Limpiar seleccionadas"
+  },
+  "recycleBin": {
+    "title": "Papelera de reciclaje",
+    "description": "Lo que mandas a la Papelera sigue ocupando espacio hasta que la vacías.",
+    "empty": "Vaciar",
+    "emptied": "Papelera vaciada",
+    "freed": "Se liberaron {{size}}.",
+    "error": "No se pudo vaciar",
+    "confirmTitle": "¿Vaciar la Papelera de reciclaje?",
+    "confirmDescription": "Se borrarán para siempre {{items}} elementos (<strong>{{size}}</strong>). Esto no se puede deshacer.",
+    "confirm": "Vaciar para siempre"
+  },
+  "systemFiles": {
+    "title": "Archivos del sistema",
+    "description": "No se pueden borrar desde aquí, pero sí reducir siguiendo estos pasos.",
+    "hibernation": {
+      "title": "Hibernación (hiberfil.sys)",
+      "help": "Guarda la memoria cuando el equipo hiberna. Si nunca usas hibernar, puedes desactivarla desde una terminal como administrador:"
+    },
+    "pagefile": {
+      "title": "Memoria virtual (pagefile.sys)",
+      "help": "Windows lo usa cuando se llena la RAM. Se puede achicar en Sistema > Configuración avanzada > Rendimiento > Memoria virtual. No conviene eliminarlo."
+    },
+    "swapfile": {
+      "title": "Intercambio de apps (swapfile.sys)",
+      "help": "Lo usan las apps de la Microsoft Store. Es pequeño y Windows lo administra solo."
+    }
+  }
+}

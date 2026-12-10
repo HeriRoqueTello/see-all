@@ -1,0 +1,29 @@
+{
+  "eyebrow": "Programas",
+  "title": "Programas instalados",
+  "description": "Ordenados pelo espaço que ocupam. O tamanho é informado por cada instalador, então alguns não têm.",
+  "refresh": "Atualizar",
+  "searchPlaceholder": "Buscar por nome ou fabricante…",
+  "sort": {
+    "size": "Tamanho",
+    "name": "Nome",
+    "date": "Data"
+  },
+  "stats": {
+    "count": "Programas",
+    "size": "Espaço informado"
+  },
+  "row": {
+    "noSize": "Sem dado",
+    "folder": "Pasta",
+    "uninstall": "Desinstalar"
+  },
+  "uninstall": {
+    "title": "Desinstalar {{name}}?",
+    "description": "O desinstalador do programa será aberto. O Windows pode pedir permissão de administrador.",
+    "confirm": "Abrir desinstalador",
+    "opened": "O desinstalador foi aberto",
+    "openedBody": "Siga os passos e depois pressione Atualizar.",
+    "error": "Não foi possível desinstalar"
+  }
+}

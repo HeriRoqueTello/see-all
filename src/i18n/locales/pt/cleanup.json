@@ -1,0 +1,88 @@
+{
+  "eyebrow": "Limpeza",
+  "title": "Você pode liberar",
+  "description": "Coisas que costumam sobrar: temporários, logs, dependências de projetos abandonados, instaladores antigos e itens vazios. Tudo vai para a Lixeira.",
+  "selectAll": "Marcar tudo",
+  "analyzeError": "Não foi possível analisar",
+  "beyondScan": "Além da varredura",
+  "clean": {
+    "title": "Tudo limpo",
+    "description": "Não encontrei nada sobrando."
+  },
+  "items_one": "{{formatted}} item",
+  "items_other": "{{formatted}} itens",
+  "files_one": "{{formatted}} arquivo",
+  "files_other": "{{formatted}} arquivos",
+  "groups": {
+    "temp": {
+      "title": "Arquivos temporários",
+      "description": "Restos de instalações e programas na pasta temporária, e bloqueios do Office (~$)."
+    },
+    "logs": {
+      "title": "Logs antigos",
+      "description": "Registros .log que ninguém toca há mais de um mês."
+    },
+    "devArtifacts": {
+      "title": "Dependências e compilados",
+      "description": "node_modules, target do Rust, .next e similares sem uso há um mês. São recriados ao voltar ao projeto."
+    },
+    "oldInstallers": {
+      "title": "Instaladores antigos",
+      "description": "Arquivos .exe e .msi em Downloads com mais de um mês. Normalmente você já os instalou."
+    },
+    "emptyFiles": {
+      "title": "Arquivos vazios",
+      "description": "Arquivos de 0 bytes sem conteúdo."
+    },
+    "emptyFolders": {
+      "title": "Pastas vazias",
+      "description": "Pastas sem nada dentro."
+    },
+    "suspicious": {
+      "title": "Arquivos suspeitos",
+      "description": "Executáveis disfarçados (fatura.pdf.exe) ou protetores de tela .scr. Revise-os; não contam no espaço recuperável."
+    }
+  },
+  "group": {
+    "hideItems": "Ocultar itens",
+    "showItems": "Ver itens",
+    "showingTop": "Mostrando os {{visible}} maiores de {{total}}."
+  },
+  "caches": {
+    "title": "Caches de aplicativos",
+    "description": "Navegadores, Discord, Spotify, VS Code, npm, pip, Cargo e shaders da placa de vídeo. Eles se recriam sozinhos; feche esses aplicativos antes de limpar.",
+    "search": "Buscar caches",
+    "searchAgain": "Buscar de novo",
+    "none": "Não encontrei caches de aplicativos conhecidos.",
+    "error": "Não foi possível buscar os caches",
+    "cleanSize": "Limpar {{size}}",
+    "cleanSelected": "Limpar selecionados"
+  },
+  "recycleBin": {
+    "title": "Lixeira",
+    "description": "O que você manda para a Lixeira continua ocupando espaço até você esvaziá-la.",
+    "empty": "Esvaziar",
+    "emptied": "Lixeira esvaziada",
+    "freed": "{{size}} liberados.",
+    "error": "Não foi possível esvaziar",
+    "confirmTitle": "Esvaziar a Lixeira?",
+    "confirmDescription": "{{items}} itens (<strong>{{size}}</strong>) serão apagados para sempre. Isso não pode ser desfeito.",
+    "confirm": "Esvaziar para sempre"
+  },
+  "systemFiles": {
+    "title": "Arquivos do sistema",
+    "description": "Não podem ser apagados daqui, mas podem ser reduzidos seguindo estes passos.",
+    "hibernation": {
+      "title": "Hibernação (hiberfil.sys)",
+      "help": "Guarda a memória quando o computador hiberna. Se você nunca usa hibernação, pode desativá-la em um terminal como administrador:"
+    },
+    "pagefile": {
+      "title": "Memória virtual (pagefile.sys)",
+      "help": "O Windows usa quando a RAM enche. Dá para reduzir em Sistema > Configurações avançadas > Desempenho > Memória virtual. Não é recomendável removê-lo."
+    },
+    "swapfile": {
+      "title": "Troca de apps (swapfile.sys)",
+      "help": "Usado pelos apps da Microsoft Store. É pequeno e o Windows o gerencia sozinho."
+    }
+  }
+}

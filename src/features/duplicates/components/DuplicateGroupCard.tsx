@@ -1,5 +1,6 @@
 import { ExternalLink, Eye, FolderOpen } from "lucide-react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge, Card, Checkbox, cn } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { DuplicateGroup, FileEntry } from "@/shared/api/types";
@@ -15,6 +16,7 @@ interface DuplicateGroupCardProps {
 
 /** Un grupo de copias idénticas. La primera es la más antigua y se marca como original. */
 function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateGroupCardProps) {
+  const { t } = useTranslation("duplicates");
   const first = group.files[0];
 
   return (
@@ -24,10 +26,10 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{first.name}</p>
           <p className="text-[11px] text-subtle">
-            {group.files.length} copias de <span className="font-mono">{formatBytes(group.size)}</span>
+            {t("group.copiesOf", { count: group.files.length })} <span className="font-mono">{formatBytes(group.size)}</span>
           </p>
         </div>
-        <Badge tone="warning">{formatBytes(group.wasted)} repetidos</Badge>
+        <Badge tone="warning">{t("group.repeated", { size: formatBytes(group.wasted) })}</Badge>
       </div>
       <ul className="p-1.5">
         {group.files.map((file, index) => {
@@ -41,7 +43,7 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
                 selected ? "bg-danger/8" : "hover:bg-surface-2",
               )}
             >
-              <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={`Seleccionar ${file.path}`} />
+              <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={t("common:fileTable.select", { name: file.path })} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px]" title={file.path}>
                   {parentPath(file.path)}
@@ -50,15 +52,15 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
                   {file.name} · {formatDate(file.modified)}
                 </p>
               </div>
-              {index === 0 && <Badge tone="success">Más antiguo</Badge>}
+              {index === 0 && <Badge tone="success">{t("group.oldest")}</Badge>}
               <div className="flex gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
-                <IconButton label="Vista previa" onClick={() => fileActions.preview(file)}>
+                <IconButton label={t("common:dropZone.preview")} onClick={() => fileActions.preview(file)}>
                   <Eye size={14} />
                 </IconButton>
-                <IconButton label="Abrir" onClick={() => void api.openPath(file.path)}>
+                <IconButton label={t("common:preview.open")} onClick={() => void api.openPath(file.path)}>
                   <ExternalLink size={14} />
                 </IconButton>
-                <IconButton label="Mostrar en el Explorador" onClick={() => void api.revealPath(file.path)}>
+                <IconButton label={t("common:common.reveal")} onClick={() => void api.revealPath(file.path)}>
                   <FolderOpen size={14} />
                 </IconButton>
               </div>

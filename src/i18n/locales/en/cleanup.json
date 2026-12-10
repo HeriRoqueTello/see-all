@@ -1,0 +1,88 @@
+{
+  "eyebrow": "Cleanup",
+  "title": "You can free up",
+  "description": "Things that usually pile up: temp files, logs, dependencies of abandoned projects, old installers and empty items. Everything goes to the Recycle Bin.",
+  "selectAll": "Select all",
+  "analyzeError": "Couldn't analyze",
+  "beyondScan": "Beyond the scan",
+  "clean": {
+    "title": "All clean",
+    "description": "I didn't find anything to clean up."
+  },
+  "items_one": "{{formatted}} item",
+  "items_other": "{{formatted}} items",
+  "files_one": "{{formatted}} file",
+  "files_other": "{{formatted}} files",
+  "groups": {
+    "temp": {
+      "title": "Temporary files",
+      "description": "Leftovers from installs and programs in the temp folder, and Office lock files (~$)."
+    },
+    "logs": {
+      "title": "Old logs",
+      "description": ".log files nobody has touched in over a month."
+    },
+    "devArtifacts": {
+      "title": "Dependencies and builds",
+      "description": "node_modules, Rust target, .next and similar unused for a month. They're rebuilt when you return to the project."
+    },
+    "oldInstallers": {
+      "title": "Old installers",
+      "description": ".exe and .msi files in Downloads older than a month. You've usually installed them already."
+    },
+    "emptyFiles": {
+      "title": "Empty files",
+      "description": "0 byte files with no content."
+    },
+    "emptyFolders": {
+      "title": "Empty folders",
+      "description": "Folders with nothing inside."
+    },
+    "suspicious": {
+      "title": "Suspicious files",
+      "description": "Disguised executables (invoice.pdf.exe) or .scr screensavers. Review them; they don't count toward reclaimable space."
+    }
+  },
+  "group": {
+    "hideItems": "Hide items",
+    "showItems": "Show items",
+    "showingTop": "Showing the {{visible}} largest of {{total}}."
+  },
+  "caches": {
+    "title": "App caches",
+    "description": "Browsers, Discord, Spotify, VS Code, npm, pip, Cargo and graphics card shader caches. They rebuild themselves; close those apps before cleaning.",
+    "search": "Find caches",
+    "searchAgain": "Search again",
+    "none": "I didn't find caches from known apps.",
+    "error": "Couldn't search for caches",
+    "cleanSize": "Clean {{size}}",
+    "cleanSelected": "Clean selected"
+  },
+  "recycleBin": {
+    "title": "Recycle Bin",
+    "description": "What you send to the Recycle Bin keeps using space until you empty it.",
+    "empty": "Empty",
+    "emptied": "Recycle Bin emptied",
+    "freed": "{{size}} freed.",
+    "error": "Couldn't empty it",
+    "confirmTitle": "Empty the Recycle Bin?",
+    "confirmDescription": "{{items}} items (<strong>{{size}}</strong>) will be deleted forever. This can't be undone.",
+    "confirm": "Empty forever"
+  },
+  "systemFiles": {
+    "title": "System files",
+    "description": "They can't be deleted from here, but you can shrink them with these steps.",
+    "hibernation": {
+      "title": "Hibernation (hiberfil.sys)",
+      "help": "Stores memory when the computer hibernates. If you never use hibernation, you can turn it off from a terminal as administrator:"
+    },
+    "pagefile": {
+      "title": "Virtual memory (pagefile.sys)",
+      "help": "Windows uses it when RAM fills up. You can shrink it in System > Advanced settings > Performance > Virtual memory. It's not a good idea to remove it."
+    },
+    "swapfile": {
+      "title": "App swap (swapfile.sys)",
+      "help": "Used by Microsoft Store apps. It's small and Windows manages it on its own."
+    }
+  }
+}

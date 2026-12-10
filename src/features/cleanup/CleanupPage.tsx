@@ -1,5 +1,6 @@
 import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { AnimatedBytes, Button, EmptyState, GradientText, PageHeader, Stagger, StaggerItem, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { CleanupItem, CleanupReport } from "@/shared/api/types";
@@ -27,6 +28,7 @@ export function CleanupPage() {
 }
 
 function CleanupContent() {
+  const { t } = useTranslation("cleanup");
   const revision = useScanStore((state) => state.revision);
   const [report, setReport] = useState<CleanupReport | null>(null);
   const selection = useSelection(getPath);
@@ -37,7 +39,7 @@ function CleanupContent() {
     api
       .analyzeCleanup()
       .then(setReport)
-      .catch((error) => toast.error("No se pudo analizar", errorMessage(error)));
+      .catch((error) => toast.error(t("analyzeError"), errorMessage(error)));
   }, [revision]);
 
   const selectEverything = () => selection.setMany(report?.groups.flatMap((group) => group.items) ?? [], true);
@@ -45,19 +47,19 @@ function CleanupContent() {
   return (
     <>
       <PageHeader
-        eyebrow="Limpieza"
+        eyebrow={t("eyebrow")}
         title={
           <>
-            Puedes liberar{" "}
+            {t("title")}{" "}
             <GradientText colors={["#a78bfa", "#22d3ee", "#f472b6", "#a78bfa"]} animationSpeed={6} className="font-mono">
               <AnimatedBytes bytes={report?.totalBytes ?? 0} />
             </GradientText>
           </>
         }
-        description="Cosas que suelen sobrar: temporales, logs, dependencias de proyectos abandonados, instaladores viejos y elementos vacíos. Todo va a la Papelera."
+        description={t("description")}
         actions={
           <Button variant="secondary" icon={Sparkles} disabled={!report} onClick={selectEverything}>
-            Marcar todo
+            {t("selectAll")}
           </Button>
         }
       />
@@ -69,7 +71,7 @@ function CleanupContent() {
       )}
 
       {report && report.groups.length === 0 && (
-        <EmptyState icon={CheckCircle2} title="Todo limpio" description="No encontré nada que sobre." />
+        <EmptyState icon={CheckCircle2} title={t("clean.title")} description={t("clean.description")} />
       )}
 
       {report && report.groups.length > 0 && (
@@ -87,7 +89,7 @@ function CleanupContent() {
         </Stagger>
       )}
 
-      <h2 className="mt-2 text-xs font-semibold tracking-[0.14em] text-subtle uppercase">Más allá del escaneo</h2>
+      <h2 className="mt-2 text-xs font-semibold tracking-[0.14em] text-subtle uppercase">{t("beyondScan")}</h2>
       <AppCachesCard />
       <RecycleBinCard />
       <SystemFilesCard />

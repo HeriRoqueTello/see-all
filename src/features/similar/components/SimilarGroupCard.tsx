@@ -1,6 +1,7 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { Eye } from "lucide-react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge, Card, Checkbox, cn } from "@/design-system";
 import type { FileEntry, SimilarGroup } from "@/shared/api/types";
 import { fileActions } from "@/shared/file-actions";
@@ -14,11 +15,12 @@ interface SimilarGroupCardProps {
 
 /** Un grupo de fotos que se ven casi iguales. La de mayor resolución va primero. */
 function SimilarGroupCardComponent({ group, isSelected, onToggle }: SimilarGroupCardProps) {
+  const { t } = useTranslation("similar");
   return (
     <Card padded={false} className="p-4">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm font-semibold">{group.images.length} fotos parecidas</p>
-        <Badge tone="warning">{formatBytes(group.reclaimable)} recuperables</Badge>
+        <p className="text-sm font-semibold">{t("group.count", { count: group.images.length })}</p>
+        <Badge tone="warning">{t("group.reclaimable", { size: formatBytes(group.reclaimable) })}</Badge>
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
         {group.images.map((image, index) => {
@@ -40,11 +42,11 @@ function SimilarGroupCardComponent({ group, isSelected, onToggle }: SimilarGroup
                 className="aspect-square w-full object-cover"
               />
               <div className="absolute top-2 left-2">
-                <Checkbox checked={selected} onChange={() => onToggle(image.file)} ariaLabel={`Seleccionar ${image.file.name}`} />
+                <Checkbox checked={selected} onChange={() => onToggle(image.file)} ariaLabel={t("common:fileTable.select", { name: image.file.name })} />
               </div>
               <button
                 type="button"
-                aria-label="Vista previa"
+                aria-label={t("common:dropZone.preview")}
                 onClick={(event) => {
                   event.stopPropagation();
                   fileActions.preview(image.file);
@@ -61,7 +63,7 @@ function SimilarGroupCardComponent({ group, isSelected, onToggle }: SimilarGroup
               </div>
               {index === 0 && (
                 <div className="absolute top-2 left-9">
-                  <Badge tone="success">Mejor calidad</Badge>
+                  <Badge tone="success">{t("group.best")}</Badge>
                 </div>
               )}
             </div>

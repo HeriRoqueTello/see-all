@@ -1,5 +1,6 @@
 import { CheckCircle2, Images, ScanSearch, Square } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   AnimatedBytes,
   AnimatedNumber,
@@ -25,17 +26,18 @@ const PAGE_SIZE = 20;
 const getPath = (file: FileEntry) => file.path;
 
 export function SimilarPage() {
+  const { t } = useTranslation("similar");
   const { status, start } = useSimilarStore();
 
   return (
     <Page>
       <PageHeader
-        eyebrow="Fotos parecidas"
-        title="Fotos casi iguales"
-        description="Encuentra ráfagas, la misma foto en otro tamaño o con una edición leve. Compara cómo se ven, no los bytes."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         actions={
           <HeroButton icon={ScanSearch} loading={status === "running"} onClick={() => void start()}>
-            Buscar parecidas
+            {t("search")}
           </HeroButton>
         }
       />
@@ -47,6 +49,7 @@ export function SimilarPage() {
 }
 
 function SimilarContent() {
+  const { t } = useTranslation("similar");
   const { status, report } = useSimilarStore();
 
   if (status === "running") return <SearchProgress />;
@@ -54,18 +57,23 @@ function SimilarContent() {
     return (
       <EmptyState
         icon={Images}
-        title="Busca fotos repetidas a simple vista"
-        description="Analizo cada imagen del escaneo (JPG, PNG, WebP, BMP, GIF de más de 20 KB). Con muchas fotos tarda unos minutos."
+        title={t("intro.title")}
+        description={t("intro.description")}
       />
     );
   }
   if (report.groups.length === 0) {
-    return <EmptyState icon={CheckCircle2} title="No hay fotos parecidas" description={`Revisé ${formatNumber(report.analyzed)} imágenes.`} />;
+    return <EmptyState
+        icon={CheckCircle2}
+        title={t("none.title")}
+        description={t("none.description", { formatted: formatNumber(report.analyzed) })}
+      />;
   }
   return <SimilarResults />;
 }
 
 function SearchProgress() {
+  const { t } = useTranslation("similar");
   const { progress, cancel } = useSimilarStore();
   const done = progress?.done ?? 0;
   const total = progress?.total ?? 0;
@@ -74,13 +82,13 @@ function SearchProgress() {
     <Card className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="font-semibold">Mirando tus fotos</p>
+          <p className="font-semibold">{t("progress.title")}</p>
           <p className="mt-1 font-mono text-xs text-muted">
-            {formatNumber(done)} de {formatNumber(total)} imágenes
+            {t("progress.detail", { done: formatNumber(done), total: formatNumber(total) })}
           </p>
         </div>
         <Button size="sm" icon={Square} onClick={() => void cancel()}>
-          Cancelar
+          {t("common:common.cancel")}
         </Button>
       </div>
       <ProgressBar value={total > 0 ? done / total : 0} className="h-2" />
@@ -89,6 +97,7 @@ function SearchProgress() {
 }
 
 function SimilarResults() {
+  const { t } = useTranslation("similar");
   const report = useSimilarStore((state) => state.report)!;
   const selection = useSelection(getPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -112,22 +121,22 @@ function SimilarResults() {
     <>
       <div className="grid grid-cols-3 gap-4">
         <StatCard
-          label="Espacio recuperable"
+          label={t("results.reclaimable")}
           icon={Images}
           color="var(--color-warning)"
           value={<AnimatedBytes bytes={report.reclaimable} />}
-          hint="Dejando solo la mejor de cada grupo"
+          hint={t("results.reclaimableHint")}
         />
         <StatCard
-          label="Grupos"
+          label={t("results.groups")}
           icon={Images}
           value={<AnimatedNumber value={report.groups.length} />}
-          hint={`${formatNumber(report.analyzed)} imágenes revisadas en ${formatDuration(report.durationMs)}`}
+          hint={t("results.analyzed", { formatted: formatNumber(report.analyzed), duration: formatDuration(report.durationMs) })}
         />
         <Card className="flex flex-col justify-between">
-          <p className="text-[13px] text-muted">Selección rápida</p>
+          <p className="text-[13px] text-muted">{t("results.quickSelect")}</p>
           <Button variant="secondary" onClick={selectLowerQuality}>
-            Marcar las de menor calidad
+            {t("results.selectLower")}
           </Button>
         </Card>
       </div>
@@ -139,7 +148,7 @@ function SimilarResults() {
       </div>
       {visible < report.groups.length && (
         <Button variant="ghost" className="self-center" onClick={() => setVisible((value) => value + PAGE_SIZE)}>
-          Mostrar {Math.min(PAGE_SIZE, report.groups.length - visible)} grupos más
+          {t("results.showMore", { count: Math.min(PAGE_SIZE, report.groups.length - visible) })}
         </Button>
       )}
 

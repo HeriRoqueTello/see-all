@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n";
 import { api, duplicateEvents } from "@/shared/api/commands";
 import type { DuplicateGroup, DuplicateProgress, DuplicateReport } from "@/shared/api/types";
 import { createJobStore } from "@/shared/store/createJobStore";
@@ -7,7 +8,9 @@ export const useDuplicatesStore = createJobStore<DuplicateProgress, DuplicateRep
   events: duplicateEvents,
   start: (minSize) => api.startDuplicates(minSize),
   cancel: api.cancelDuplicates,
-  startErrorTitle: "No se pudo buscar duplicados",
+  get startErrorTitle() {
+    return i18n.t("duplicates:startError");
+  },
 });
 
 /** Quita del reporte los archivos que ya no están (Papelera o movidos) y recalcula totales. */

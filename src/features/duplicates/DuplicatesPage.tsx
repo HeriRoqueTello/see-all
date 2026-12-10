@@ -1,5 +1,6 @@
 import { CheckCircle2, CopyCheck, Search, Square } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   AnimatedBytes,
   AnimatedNumber,
@@ -27,7 +28,7 @@ const MB = 1024 ** 2;
 const PAGE_SIZE = 40;
 
 const MIN_SIZES: SegmentOption<number>[] = [
-  { value: 1, label: "Todos" },
+  { value: 1, label: "" },
   { value: MB, label: "+1 MB" },
   { value: 10 * MB, label: "+10 MB" },
   { value: 100 * MB, label: "+100 MB" },
@@ -36,24 +37,27 @@ const MIN_SIZES: SegmentOption<number>[] = [
 const getPath = (file: FileEntry) => file.path;
 
 export function DuplicatesPage() {
+  const { t } = useTranslation("duplicates");
+  // La primera opción no es un tamaño sino "todos", así que se traduce
+  const minSizes = MIN_SIZES.map((option) => (option.value === 1 ? { ...option, label: t("minSizeAll") } : option));
   const [minSize, setMinSize] = useState(MB);
   const { status, start } = useDuplicatesStore();
 
   return (
     <Page>
       <PageHeader
-        eyebrow="Duplicados"
-        title="Copias idénticas"
-        description="Compara el contenido real de los archivos, no solo el nombre. Siempre se deja al menos una copia."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         actions={
           <>
-            <SegmentedControl options={MIN_SIZES} value={minSize} onChange={setMinSize} />
+            <SegmentedControl options={minSizes} value={minSize} onChange={setMinSize} />
             <HeroButton
               icon={Search}
               loading={status === "running"}
               onClick={() => void start(minSize)}
             >
-              Buscar duplicados
+              {t("search")}
             </HeroButton>
           </>
         }
@@ -66,6 +70,7 @@ export function DuplicatesPage() {
 }
 
 function DuplicatesContent() {
+  const { t } = useTranslation("duplicates");
   const { status, report } = useDuplicatesStore();
 
   if (status === "running") return <SearchProgress />;
@@ -73,26 +78,27 @@ function DuplicatesContent() {
     return (
       <EmptyState
         icon={CopyCheck}
-        title="Busca archivos repetidos"
-        description="Elige un tamaño mínimo y presiona Buscar duplicados. Los archivos grandes tardan más porque se lee su contenido."
+        title={t("intro.title")}
+        description={t("intro.description")}
       />
     );
   }
   if (report.groups.length === 0) {
-    return <EmptyState icon={CheckCircle2} title="No hay duplicados" description="Cada archivo es único." />;
+    return <EmptyState icon={CheckCircle2} title={t("none.title")} description={t("none.description")} />;
   }
   return <DuplicateResults />;
 }
 
 function SearchProgress() {
+  const { t } = useTranslation("duplicates");
   const { progress, cancel } = useDuplicatesStore();
-  const stage = progress?.stage === "full" ? "Comparando contenido completo" : "Comparando inicio y final";
+  const stage = progress?.stage === "full" ? t("progress.full") : t("progress.partial");
   const done = progress?.done ?? 0;
   const total = progress?.total ?? 0;
   const detail =
     progress?.stage === "full"
-      ? `${formatBytes(done)} de ${formatBytes(total)}`
-      : `${formatNumber(done)} de ${formatNumber(total)} archivos`;
+      ? t("progress.bytes", { done: formatBytes(done), total: formatBytes(total) })
+      : t("progress.files", { done: formatNumber(done), total: formatNumber(total) });
 
   return (
     <Card className="flex flex-col gap-4">
@@ -102,7 +108,7 @@ function SearchProgress() {
           <p className="mt-1 font-mono text-xs text-muted">{detail}</p>
         </div>
         <Button size="sm" icon={Square} onClick={() => void cancel()}>
-          Cancelar
+          {t("common:common.cancel")}
         </Button>
       </div>
       <ProgressBar value={total > 0 ? done / total : 0} className="h-2" />
@@ -111,6 +117,7 @@ function SearchProgress() {
 }
 
 function DuplicateResults() {
+  const { t } = useTranslation("duplicates");
   const report = useDuplicatesStore((state) => state.report)!;
   const selection = useSelection(getPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -129,22 +136,22 @@ function DuplicateResults() {
     <>
       <div className="grid grid-cols-3 gap-4">
         <StatCard
-          label="Espacio repetido"
+          label={t("results.wasted")}
           icon={CopyCheck}
           color="var(--color-warning)"
           value={<AnimatedBytes bytes={report.totalWasted} />}
-          hint="Lo que liberas dejando una sola copia"
+          hint={t("results.wastedHint")}
         />
         <StatCard
-          label="Copias de más"
+          label={t("results.extraCopies")}
           icon={CopyCheck}
           value={<AnimatedNumber value={report.duplicateFiles} />}
-          hint={`${formatNumber(report.groups.length)} grupos`}
+          hint={t("results.groups", { count: report.groups.length, formatted: formatNumber(report.groups.length) })}
         />
         <Card className="flex flex-col justify-between">
-          <p className="text-[13px] text-muted">Búsqueda en {formatDuration(report.durationMs)}</p>
+          <p className="text-[13px] text-muted">{t("results.searchedIn", { duration: formatDuration(report.durationMs) })}</p>
           <Button variant="secondary" onClick={selectAllCopies}>
-            Marcar copias (dejar la más antigua)
+            {t("results.selectCopies")}
           </Button>
         </Card>
       </div>
@@ -156,7 +163,7 @@ function DuplicateResults() {
       </div>
       {visible < report.groups.length && (
         <Button variant="ghost" className="self-center" onClick={() => setVisible((value) => value + PAGE_SIZE)}>
-          Mostrar {Math.min(PAGE_SIZE, report.groups.length - visible)} grupos más
+          {t("results.showMore", { count: Math.min(PAGE_SIZE, report.groups.length - visible) })}
         </Button>
       )}
 

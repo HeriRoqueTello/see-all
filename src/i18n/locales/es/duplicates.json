@@ -1,0 +1,39 @@
+{
+  "minSizeAll": "Todos",
+  "eyebrow": "Duplicados",
+  "title": "Copias idénticas",
+  "description": "Compara el contenido real de los archivos, no solo el nombre. Siempre se deja al menos una copia.",
+  "search": "Buscar duplicados",
+  "startError": "No se pudo buscar duplicados",
+  "intro": {
+    "title": "Busca archivos repetidos",
+    "description": "Elige un tamaño mínimo y presiona Buscar duplicados. Los archivos grandes tardan más porque se lee su contenido."
+  },
+  "none": {
+    "title": "No hay duplicados",
+    "description": "Cada archivo es único."
+  },
+  "progress": {
+    "full": "Comparando contenido completo",
+    "partial": "Comparando inicio y final",
+    "bytes": "{{done}} de {{total}}",
+    "files": "{{done}} de {{total}} archivos"
+  },
+  "results": {
+    "wasted": "Espacio repetido",
+    "wastedHint": "Lo que liberas dejando una sola copia",
+    "extraCopies": "Copias de más",
+    "groups_one": "{{formatted}} grupo",
+    "groups_other": "{{formatted}} grupos",
+    "searchedIn": "Búsqueda en {{duration}}",
+    "selectCopies": "Marcar copias (dejar la más antigua)",
+    "showMore_one": "Mostrar {{count}} grupo más",
+    "showMore_other": "Mostrar {{count}} grupos más"
+  },
+  "group": {
+    "copiesOf_one": "{{count}} copia de",
+    "copiesOf_other": "{{count}} copias de",
+    "repeated": "{{size}} repetidos",
+    "oldest": "Más antiguo"
+  }
+}

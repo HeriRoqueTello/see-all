@@ -1,0 +1,29 @@
+{
+  "eyebrow": "Programas",
+  "title": "Programas instalados",
+  "description": "Ordenados por lo que ocupan. El tamaño lo informa cada instalador, así que algunos no lo tienen.",
+  "refresh": "Actualizar",
+  "searchPlaceholder": "Buscar por nombre o fabricante…",
+  "sort": {
+    "size": "Tamaño",
+    "name": "Nombre",
+    "date": "Fecha"
+  },
+  "stats": {
+    "count": "Programas",
+    "size": "Espacio informado"
+  },
+  "row": {
+    "noSize": "Sin dato",
+    "folder": "Carpeta",
+    "uninstall": "Desinstalar"
+  },
+  "uninstall": {
+    "title": "¿Desinstalar {{name}}?",
+    "description": "Se abrirá el desinstalador del programa. Windows puede pedir permisos de administrador.",
+    "confirm": "Abrir desinstalador",
+    "opened": "Se abrió el desinstalador",
+    "openedBody": "Sigue sus pasos y luego presiona Actualizar.",
+    "error": "No se pudo desinstalar"
+  }
+}

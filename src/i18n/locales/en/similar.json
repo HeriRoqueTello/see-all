@@ -1,0 +1,35 @@
+{
+  "eyebrow": "Similar photos",
+  "title": "Nearly identical photos",
+  "description": "Finds bursts, the same photo in another size or with a light edit. Compares how they look, not the bytes.",
+  "search": "Find similar",
+  "startError": "Couldn't search for similar photos",
+  "intro": {
+    "title": "Find photos that look repeated",
+    "description": "I analyze every image in the scan (JPG, PNG, WebP, BMP, GIF over 20 KB). With many photos it takes a few minutes."
+  },
+  "none": {
+    "title": "No similar photos",
+    "description": "I checked {{formatted}} images."
+  },
+  "progress": {
+    "title": "Looking at your photos",
+    "detail": "{{done}} of {{total}} images"
+  },
+  "results": {
+    "reclaimable": "Reclaimable space",
+    "reclaimableHint": "Keeping only the best of each group",
+    "groups": "Groups",
+    "analyzed": "{{formatted}} images checked in {{duration}}",
+    "quickSelect": "Quick select",
+    "selectLower": "Select the lower quality ones",
+    "showMore_one": "Show {{count}} more group",
+    "showMore_other": "Show {{count}} more groups"
+  },
+  "group": {
+    "count_one": "{{count}} similar photo",
+    "count_other": "{{count}} similar photos",
+    "reclaimable": "{{size}} reclaimable",
+    "best": "Best quality"
+  }
+}

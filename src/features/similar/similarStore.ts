@@ -1,3 +1,4 @@
+import { i18n } from "@/i18n";
 import { api, similarEvents } from "@/shared/api/commands";
 import type { SimilarProgress, SimilarReport } from "@/shared/api/types";
 import { createJobStore } from "@/shared/store/createJobStore";
@@ -7,7 +8,9 @@ export const useSimilarStore = createJobStore<SimilarProgress, SimilarReport>({
   events: similarEvents,
   start: api.startSimilar,
   cancel: api.cancelSimilar,
-  startErrorTitle: "No se pudo buscar fotos parecidas",
+  get startErrorTitle() {
+    return i18n.t("similar:startError");
+  },
 });
 
 /** Quita del reporte las fotos que ya no están y descarta los grupos que quedan con una sola. */

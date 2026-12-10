@@ -1,6 +1,7 @@
 import { ChevronDown, Eye, Folder } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, Checkbox, cn } from "@/design-system";
 import type { CleanupGroup, CleanupItem } from "@/shared/api/types";
 import { fileActions } from "@/shared/file-actions";
@@ -18,6 +19,7 @@ interface CleanupGroupCardProps {
 
 /** Tarjeta plegable con un grupo de limpieza y sus elementos. */
 export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: CleanupGroupCardProps) {
+  const { t } = useTranslation("cleanup");
   const [open, setOpen] = useState(false);
   const meta = CLEANUP_META[group.kind];
   const Icon = meta.icon;
@@ -31,7 +33,7 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
           checked={allSelected}
           indeterminate={!allSelected && selectedCount > 0}
           onChange={(value) => onToggleAll(group.items, value)}
-          ariaLabel={`Seleccionar ${meta.title}`}
+          ariaLabel={t("common:fileTable.select", { name: meta.title })}
         />
         <div
           className="flex size-10 shrink-0 items-center justify-center rounded-md"
@@ -45,11 +47,11 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
         </button>
         <div className="text-right">
           <p className="font-mono text-lg font-semibold tabular">{formatBytes(group.bytes)}</p>
-          <p className="text-[11px] text-subtle tabular">{formatNumber(group.count)} elementos</p>
+          <p className="text-[11px] text-subtle tabular">{t("items", { count: group.count, formatted: formatNumber(group.count) })}</p>
         </div>
         <button
           type="button"
-          aria-label={open ? "Ocultar elementos" : "Ver elementos"}
+          aria-label={open ? t("group.hideItems") : t("group.showItems")}
           onClick={() => setOpen((value) => !value)}
           className="cursor-pointer rounded-sm p-1 text-subtle hover:bg-surface-3 hover:text-fg"
         >
@@ -74,7 +76,7 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
                   isSelected(item) ? "bg-danger/8" : "hover:bg-surface-2",
                 )}
               >
-                <Checkbox checked={isSelected(item)} onChange={() => onToggle(item)} ariaLabel={`Seleccionar ${item.name}`} />
+                <Checkbox checked={isSelected(item)} onChange={() => onToggle(item)} ariaLabel={t("common:fileTable.select", { name: item.name })} />
                 {item.isDir && <Folder size={14} className="shrink-0 text-cat-folder" />}
                 <div className="min-w-0 flex-1">
                   <p className="truncate">{item.name}</p>
@@ -86,7 +88,7 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
                 <span className="w-20 text-right font-mono text-xs tabular">{formatBytes(item.size)}</span>
                 <button
                   type="button"
-                  aria-label="Vista previa"
+                  aria-label={t("common:dropZone.preview")}
                   onClick={(event) => {
                     event.stopPropagation();
                     fileActions.preview(item);
@@ -99,7 +101,7 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
             ))}
             {group.count > VISIBLE_ITEMS && (
               <li className="px-3 py-2 text-xs text-subtle">
-                Se muestran los {VISIBLE_ITEMS} más pesados de {formatNumber(group.count)}.
+                {t("group.showingTop", { visible: VISIBLE_ITEMS, total: formatNumber(group.count) })}
               </li>
             )}
           </motion.ul>

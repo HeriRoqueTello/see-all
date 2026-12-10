@@ -1,6 +1,7 @@
 import { Database, Search, Trash2 } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Card, Checkbox, cn, fadeUpItem, SkeletonRows, staggerContainer, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { AppCache } from "@/shared/api/types";
@@ -12,6 +13,7 @@ const getPath = (cache: AppCache) => cache.path;
 
 /** Cachés de navegadores y programas conocidos. Se buscan a pedido porque medirlas tarda unos segundos. */
 export function AppCachesCard() {
+  const { t } = useTranslation("cleanup");
   const [caches, setCaches] = useState<AppCache[] | null>(null);
   const [loading, setLoading] = useState(false);
   const selection = useSelection(getPath);
@@ -24,7 +26,7 @@ export function AppCachesCard() {
       setCaches(await api.findCaches());
       selection.clear();
     } catch (error) {
-      toast.error("No se pudieron buscar las cachés", errorMessage(error));
+      toast.error(t("caches.error"), errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -43,15 +45,14 @@ export function AppCachesCard() {
           <Database size={19} />
         </div>
         <div className="flex-1">
-          <p className="font-semibold">Cachés de aplicaciones</p>
+          <p className="font-semibold">{t("caches.title")}</p>
           <p className="text-xs text-muted">
-            Navegadores, Discord, Spotify, VS Code, npm, pip, Cargo y sombreadores de la tarjeta gráfica. Se regeneran
-            solas; cierra esas apps antes de limpiar.
+            {t("caches.description")}
           </p>
         </div>
         {caches && <p className="font-mono text-lg font-semibold tabular">{formatBytes(total)}</p>}
         <Button size="sm" icon={Search} loading={loading} onClick={() => void search()}>
-          {caches ? "Volver a buscar" : "Buscar cachés"}
+          {caches ? t("caches.searchAgain") : t("caches.search")}
         </Button>
       </div>
 
@@ -61,7 +62,7 @@ export function AppCachesCard() {
         </div>
       )}
 
-      {caches && caches.length === 0 && <p className="mt-4 text-sm text-subtle">No encontré cachés de apps conocidas.</p>}
+      {caches && caches.length === 0 && <p className="mt-4 text-sm text-subtle">{t("caches.none")}</p>}
 
       {caches && caches.length > 0 && (
         <>
@@ -83,14 +84,14 @@ export function AppCachesCard() {
                     {cache.path}
                   </p>
                 </div>
-                <span className="text-[11px] text-subtle tabular">{formatNumber(cache.files)} archivos</span>
+                <span className="text-[11px] text-subtle tabular">{t("files", { count: cache.files, formatted: formatNumber(cache.files) })}</span>
                 <span className="w-20 text-right font-mono text-xs tabular">{formatBytes(cache.size)}</span>
               </motion.li>
             ))}
           </motion.ul>
           <div className="mt-3 flex justify-end">
             <Button size="sm" variant="danger" icon={Trash2} disabled={selection.count === 0} onClick={trashSelected}>
-              Limpiar {selection.count > 0 ? formatBytes(selectedBytes) : "seleccionadas"}
+              {selection.count > 0 ? t("caches.cleanSize", { size: formatBytes(selectedBytes) }) : t("caches.cleanSelected")}
             </Button>
           </div>
         </>

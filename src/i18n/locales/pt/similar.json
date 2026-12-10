@@ -1,0 +1,35 @@
+{
+  "eyebrow": "Fotos parecidas",
+  "title": "Fotos quase iguais",
+  "description": "Encontra sequências, a mesma foto em outro tamanho ou com uma edição leve. Compara como elas parecem, não os bytes.",
+  "search": "Buscar parecidas",
+  "startError": "Não foi possível buscar fotos parecidas",
+  "intro": {
+    "title": "Encontre fotos repetidas a olho nu",
+    "description": "Analiso cada imagem da varredura (JPG, PNG, WebP, BMP, GIF com mais de 20 KB). Com muitas fotos leva alguns minutos."
+  },
+  "none": {
+    "title": "Não há fotos parecidas",
+    "description": "Verifiquei {{formatted}} imagens."
+  },
+  "progress": {
+    "title": "Olhando suas fotos",
+    "detail": "{{done}} de {{total}} imagens"
+  },
+  "results": {
+    "reclaimable": "Espaço recuperável",
+    "reclaimableHint": "Deixando só a melhor de cada grupo",
+    "groups": "Grupos",
+    "analyzed": "{{formatted}} imagens verificadas em {{duration}}",
+    "quickSelect": "Seleção rápida",
+    "selectLower": "Marcar as de menor qualidade",
+    "showMore_one": "Mostrar mais {{count}} grupo",
+    "showMore_other": "Mostrar mais {{count}} grupos"
+  },
+  "group": {
+    "count_one": "{{count}} foto parecida",
+    "count_other": "{{count}} fotos parecidas",
+    "reclaimable": "{{size}} recuperáveis",
+    "best": "Melhor qualidade"
+  }
+}

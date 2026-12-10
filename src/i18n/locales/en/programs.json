@@ -1,0 +1,29 @@
+{
+  "eyebrow": "Programs",
+  "title": "Installed programs",
+  "description": "Sorted by how much space they take. Each installer reports its own size, so some don't have one.",
+  "refresh": "Refresh",
+  "searchPlaceholder": "Search by name or publisher…",
+  "sort": {
+    "size": "Size",
+    "name": "Name",
+    "date": "Date"
+  },
+  "stats": {
+    "count": "Programs",
+    "size": "Reported space"
+  },
+  "row": {
+    "noSize": "Unknown",
+    "folder": "Folder",
+    "uninstall": "Uninstall"
+  },
+  "uninstall": {
+    "title": "Uninstall {{name}}?",
+    "description": "The program's uninstaller will open. Windows may ask for administrator permission.",
+    "confirm": "Open uninstaller",
+    "opened": "The uninstaller opened",
+    "openedBody": "Follow its steps and then press Refresh.",
+    "error": "Couldn't uninstall"
+  }
+}
