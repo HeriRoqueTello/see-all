@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { Button, Card, fadeUpItem, staggerContainer } from "@/design-system";
-import { api } from "@/shared/api/commands";
+import { fileActions } from "@/shared/file-actions";
 import type { FileEntry } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
 import { formatBytes, parentPath } from "@/shared/lib/format";
@@ -25,9 +25,9 @@ export function LargestFilesCard({ files, onSeeAll }: LargestFilesCardProps) {
           <motion.li
             key={file.path}
             variants={fadeUpItem}
-            onClick={() => void api.revealPath(file.path)}
-            title="Mostrar en el Explorador"
-            className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-surface-2"
+            onClick={() => fileActions.preview(file)}
+            title="Vista previa"
+            className="flex cursor-pointer items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-surface-2/70"
           >
             <CategoryIcon category={file.category} size={30} />
             <div className="min-w-0 flex-1">

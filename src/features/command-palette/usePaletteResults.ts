@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { NAV_ITEMS, SETTINGS_ITEM, useNavigation } from "@/app/navigation";
 import { api } from "@/shared/api/commands";
+import { fileActions } from "@/shared/file-actions";
 import type { FileEntry } from "@/shared/api/types";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useScanStore } from "@/shared/store/scanStore";
@@ -50,7 +51,7 @@ export function usePaletteResults(query: string): PaletteResult[] {
       kind: "file",
       id: `file:${file.path}`,
       file,
-      run: (openFile) => void (openFile ? api.openPath(file.path) : api.revealPath(file.path)),
+      run: (openFile) => (openFile ? void api.openPath(file.path) : fileActions.preview(file)),
     }));
     return [...pages, ...fileResults];
   }, [query, files, navigate]);

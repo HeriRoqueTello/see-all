@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Button, CountUp, EmptyState, PageHeader, Stagger, StaggerItem, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { CleanupItem, CleanupReport } from "@/shared/api/types";
-import { SelectionBar, TrashDialog } from "@/shared/components/file-table";
+import { SelectionBar } from "@/shared/components/file-table";
+import { fileActions } from "@/shared/file-actions";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
@@ -26,7 +27,6 @@ export function CleanupPage() {
 function CleanupContent() {
   const revision = useScanStore((state) => state.revision);
   const [report, setReport] = useState<CleanupReport | null>(null);
-  const [pendingTrash, setPendingTrash] = useState<CleanupItem[]>([]);
   const selection = useSelection(getPath);
   const selectedBytes = selection.items.reduce((sum, item) => sum + item.size, 0);
 
@@ -90,10 +90,9 @@ function CleanupContent() {
           count={selection.count}
           bytes={selectedBytes}
           onClear={selection.clear}
-          onTrash={() => setPendingTrash(selection.items)}
+          onTrash={() => fileActions.trash(selection.items, selection.clear)}
         />
       </div>
-      <TrashDialog files={pendingTrash} onClose={() => setPendingTrash([])} onDone={selection.clear} />
     </>
   );
 }

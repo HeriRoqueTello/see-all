@@ -2,7 +2,8 @@ use crate::error::{AppError, AppResult};
 use crate::index::{FilePage, FileQuery, TreeLevel};
 use crate::model::{now_unix_seconds, DirStat};
 use crate::state::AppState;
-use crate::system::TrashResult;
+use crate::system::{preview_info, write_csv, MoveResult, PreviewInfo, TrashResult};
+use std::path::Path;
 use crate::workflows;
 use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
@@ -39,6 +40,33 @@ pub fn dir_children(state: State<'_, AppState>, path: Option<String>) -> AppResu
 #[tauri::command]
 pub fn trash_files(app: AppHandle, paths: Vec<String>) -> TrashResult {
     workflows::trash(&app, &paths)
+}
+
+/// Mueve archivos o carpetas a otra carpeta.
+#[tauri::command]
+pub fn move_paths(app: AppHandle, paths: Vec<String>, destination: String) -> AppResult<MoveResult> {
+    workflows::move_paths(&app, &paths, &destination)
+}
+
+/// Renombra y devuelve la ruta nueva.
+#[tauri::command]
+pub fn rename_path(app: AppHandle, path: String, new_name: String) -> AppResult<String> {
+    workflows::rename(&app, &path, &new_name)
+}
+
+/// Exporta a CSV todos los archivos que cumplen la consulta. Devuelve cuántas filas escribió.
+#[tauri::command]
+pub fn export_csv(state: State<'_, AppState>, query: FileQuery, destination: String) -> AppResult<usize> {
+    let guard = state.index.read();
+    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let files = index.matching(&query, now_unix_seconds());
+    write_csv(&files, Path::new(&destination))
+}
+
+/// Datos para el panel de vista previa.
+#[tauri::command]
+pub fn get_preview(path: String) -> AppResult<PreviewInfo> {
+    Ok(preview_info(Path::new(&path))?)
 }
 
 #[tauri::command]

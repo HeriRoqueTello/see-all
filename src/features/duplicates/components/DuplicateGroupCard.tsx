@@ -1,9 +1,10 @@
-import { ExternalLink, FolderOpen } from "lucide-react";
+import { ExternalLink, Eye, FolderOpen } from "lucide-react";
 import { memo } from "react";
 import { Badge, Card, Checkbox, cn } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { DuplicateGroup, FileEntry } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { fileActions } from "@/shared/file-actions";
 import { formatBytes, formatDate, parentPath } from "@/shared/lib/format";
 
 interface DuplicateGroupCardProps {
@@ -36,7 +37,7 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
               key={file.path}
               onClick={() => onToggle(file)}
               className={cn(
-                "group flex items-center gap-3 rounded-md px-2.5 py-2 transition-colors",
+                "group flex items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors",
                 selected ? "bg-danger/8" : "hover:bg-surface-2",
               )}
             >
@@ -51,6 +52,9 @@ function DuplicateGroupCardComponent({ group, isSelected, onToggle }: DuplicateG
               </div>
               {index === 0 && <Badge tone="success">Más antiguo</Badge>}
               <div className="flex gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+                <IconButton label="Vista previa" onClick={() => fileActions.preview(file)}>
+                  <Eye size={14} />
+                </IconButton>
                 <IconButton label="Abrir" onClick={() => void api.openPath(file.path)}>
                   <ExternalLink size={14} />
                 </IconButton>
@@ -76,7 +80,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
         event.stopPropagation();
         onClick();
       }}
-      className="flex size-7 cursor-pointer items-center justify-center rounded-sm text-subtle hover:bg-surface-3 hover:text-fg"
+      className="flex size-8 cursor-pointer items-center justify-center rounded-full text-subtle hover:bg-surface-3 hover:text-fg"
     >
       {children}
     </button>

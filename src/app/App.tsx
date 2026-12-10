@@ -13,6 +13,7 @@ import { OrganizerPage } from "@/features/organizer/OrganizerPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
 import { onAutoOrganized } from "@/shared/api/commands";
+import { FileActionsLayer } from "@/shared/file-actions";
 import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
 import { useSettingsStore } from "@/shared/store/settingsStore";
 import { Backdrop } from "./layout/Backdrop";
@@ -69,6 +70,7 @@ export function App() {
           </AnimatePresence>
         </main>
       </div>
+      <FileActionsLayer />
       <CommandPalette />
       <Toaster />
     </div>

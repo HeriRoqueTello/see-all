@@ -12,7 +12,8 @@ import {
   type SegmentOption,
 } from "@/design-system";
 import type { FileEntry } from "@/shared/api/types";
-import { SelectionBar, TrashDialog } from "@/shared/components/file-table";
+import { SelectionBar } from "@/shared/components/file-table";
+import { fileActions, moveToFolder } from "@/shared/file-actions";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
@@ -113,7 +114,6 @@ function DuplicateResults() {
   const removeFiles = useDuplicatesStore((state) => state.removeFiles);
   const selection = useSelection(getPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [pendingTrash, setPendingTrash] = useState<FileEntry[]>([]);
   const selectedBytes = selection.items.reduce((sum, file) => sum + file.size, 0);
 
   // Marca todas las copias menos la más antigua de cada grupo
@@ -165,17 +165,21 @@ function DuplicateResults() {
           count={selection.count}
           bytes={selectedBytes}
           onClear={selection.clear}
-          onTrash={() => setPendingTrash(selection.items)}
+          onMove={() =>
+            void moveToFolder(selection.items.map(getPath)).then((moved) => {
+              if (!moved) return;
+              removeFiles(selection.items.map(getPath));
+              selection.clear();
+            })
+          }
+          onTrash={() =>
+            fileActions.trash(selection.items, (trashed) => {
+              removeFiles(trashed);
+              selection.clear();
+            })
+          }
         />
       </div>
-      <TrashDialog
-        files={pendingTrash}
-        onClose={() => setPendingTrash([])}
-        onDone={(trashed) => {
-          removeFiles(trashed);
-          selection.clear();
-        }}
-      />
     </>
   );
 }

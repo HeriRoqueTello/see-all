@@ -251,3 +251,21 @@ export interface AutoOrganized {
   name: string;
   destination: string;
 }
+
+export type PreviewKind = "image" | "video" | "audio" | "pdf" | "text" | "folder" | "none";
+
+export interface PreviewInfo {
+  kind: PreviewKind;
+  name: string;
+  size: number;
+  modified: number;
+  created: number;
+  category: Category;
+  text: string | null;
+  truncated: boolean;
+}
+
+export interface MoveResult {
+  moved: number;
+  failed: { path: string; error: string }[];
+}

@@ -4,7 +4,8 @@
 use crate::error::AppResult;
 use crate::organizer::{self, ExecutionResult, OrganizeRequest, UndoResult};
 use crate::state::{save_index_in_background, AppState};
-use crate::system::{move_to_trash, TrashResult};
+use crate::system::{self as fs_ops, move_to_trash, MoveResult, TrashResult};
+use std::path::Path;
 use std::collections::HashSet;
 use tauri::{AppHandle, Manager};
 
@@ -41,6 +42,20 @@ pub fn trash(app: &AppHandle, paths: &[String]) -> TrashResult {
     }
     save_index_in_background(app);
     result
+}
+
+/// Mueve archivos o carpetas a otra carpeta y actualiza el índice.
+pub fn move_paths(app: &AppHandle, paths: &[String], destination: &str) -> AppResult<MoveResult> {
+    let result = fs_ops::move_paths(paths, Path::new(destination))?;
+    update_index_after_moves(app, &result.pairs);
+    Ok(result)
+}
+
+/// Renombra un archivo o carpeta y actualiza el índice. Devuelve la ruta nueva.
+pub fn rename(app: &AppHandle, path: &str, new_name: &str) -> AppResult<String> {
+    let target = fs_ops::rename_path(Path::new(path), new_name)?.to_string_lossy().into_owned();
+    update_index_after_moves(app, &[(path.to_owned(), target.clone())]);
+    Ok(target)
 }
 
 fn update_index_after_moves(app: &AppHandle, moves: &[(String, String)]) {

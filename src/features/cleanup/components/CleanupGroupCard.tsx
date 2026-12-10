@@ -1,8 +1,9 @@
-import { ChevronDown, Folder } from "lucide-react";
+import { ChevronDown, Eye, Folder } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Card, Checkbox, cn } from "@/design-system";
 import type { CleanupGroup, CleanupItem } from "@/shared/api/types";
+import { fileActions } from "@/shared/file-actions";
 import { formatBytes, formatNumber, formatRelative, parentPath } from "@/shared/lib/format";
 import { CLEANUP_META } from "../cleanupMeta";
 
@@ -69,7 +70,7 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
                 key={item.path}
                 onClick={() => onToggle(item)}
                 className={cn(
-                  "flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] transition-colors",
+                  "flex items-center gap-3 rounded-2xl px-2.5 py-2 text-[13px] transition-colors",
                   isSelected(item) ? "bg-danger/8" : "hover:bg-surface-2",
                 )}
               >
@@ -83,6 +84,17 @@ export function CleanupGroupCard({ group, isSelected, onToggle, onToggleAll }: C
                 </div>
                 {item.lastUsed > 0 && <span className="text-[11px] text-subtle">{formatRelative(item.lastUsed)}</span>}
                 <span className="w-20 text-right font-mono text-xs tabular">{formatBytes(item.size)}</span>
+                <button
+                  type="button"
+                  aria-label="Vista previa"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    fileActions.preview(item);
+                  }}
+                  className="flex size-7 cursor-pointer items-center justify-center rounded-full text-subtle hover:bg-surface-3 hover:text-fg"
+                >
+                  <Eye size={13} />
+                </button>
               </li>
             ))}
             {group.count > VISIBLE_ITEMS && (

@@ -41,5 +41,11 @@ Ordenar mueve los archivos sueltos de la carpeta, no entra en subcarpetas. Así 
 ## 2026-12-09 · Solo treemap en el mapa del disco
 El treemap aprovecha todo el espacio y deja leer nombres y tamaños; el sunburst muestra lo mismo con menos área útil y textos difíciles de leer. Se implementó solo el treemap, con navegación por niveles. El layout lo calcula `d3-hierarchy` y los bloques se animan con `motion`.
 
+## 2026-12-09 · Acciones sobre archivos globales
+La vista previa, Renombrar y la Papelera viven en un store (`useFileActions`) y se montan una sola vez (`FileActionsLayer`). Cualquier pantalla las usa con `fileActions.preview(...)`, `fileActions.trash(...)`, sin repetir diálogos.
+
+## 2026-12-09 · Vista previa con el protocolo asset de Tauri
+Imágenes, videos, audio y PDF se cargan con `convertFileSrc` (protocolo `asset`, habilitado para todo el disco en `tauri.conf.json`). El PDF lo dibuja el visor integrado de WebView2. El texto lo lee el motor (64 KB) para no cargar archivos enormes.
+
 ## 2026-12-09 · Fuentes Geist
 Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.

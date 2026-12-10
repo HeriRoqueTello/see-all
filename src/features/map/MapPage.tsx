@@ -2,6 +2,7 @@ import { ArrowUp, FolderOpen } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, PageHeader, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
+import { fileActions } from "@/shared/file-actions";
 import type { TreeLevel, TreeNode } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
 import { Page } from "@/shared/components/Page";
@@ -19,7 +20,7 @@ export function MapPage() {
       <PageHeader
         eyebrow="Mapa del disco"
         title="Dónde está tu espacio"
-        description="Cada bloque es tan grande como lo que pesa. Haz clic en una carpeta para entrar, o en un archivo para verlo en el Explorador."
+        description="Cada bloque es tan grande como lo que pesa. Haz clic en una carpeta para entrar, o en un archivo para ver su vista previa."
       />
       <RequireScan>
         <MapContent />
@@ -48,7 +49,7 @@ function MapContent() {
   const open = useCallback((node: TreeNode) => {
     if (node.isRest) return;
     if (node.isDir) setTrail((previous) => [...previous, node.path]);
-    else void api.revealPath(node.path);
+    else fileActions.preview(node);
   }, []);
 
   const goUp = () => setTrail((previous) => (previous.length > 1 ? previous.slice(0, -1) : previous));

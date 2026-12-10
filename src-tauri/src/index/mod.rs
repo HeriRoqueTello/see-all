@@ -70,6 +70,9 @@ impl Index {
         }
 
         if changed {
+            // Lo que salió de la carpeta escaneada ya no pertenece a este índice
+            let root = Path::new(&self.root);
+            self.files.retain(|file| Path::new(&file.path).starts_with(root));
             rebuild_directory_stats(self);
         }
     }

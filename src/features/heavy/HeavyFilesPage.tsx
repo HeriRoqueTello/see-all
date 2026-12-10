@@ -54,6 +54,7 @@ function HeavyFiles({ minSize }: { minSize: number }) {
     <FileTable
       filters={filters}
       defaultSort="size"
+      exportName="see-all-pesados"
       emptyTitle="No hay archivos tan grandes"
       emptyDescription="Prueba con un umbral más bajo."
     />

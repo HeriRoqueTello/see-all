@@ -14,7 +14,7 @@ export function ExplorerPage() {
       <PageHeader
         eyebrow="Explorar"
         title="Todos tus archivos"
-        description="Busca, filtra y ordena. Doble clic para abrir un archivo. Escribe .pdf para buscar por extensión."
+        description="Busca, filtra y ordena. Espacio para vista previa, doble clic o Enter para abrir. Escribe .pdf para buscar por extensión."
       />
       <RequireScan>
         <ExplorerContent />
@@ -49,7 +49,7 @@ function ExplorerContent() {
         </div>
         <CategoryChips selected={categories} onToggle={toggleCategory} onClear={() => setCategories([])} />
       </div>
-      <FileTable filters={filters} defaultSort="size" />
+      <FileTable filters={filters} defaultSort="size" exportName="see-all-explorar" />
     </>
   );
 }

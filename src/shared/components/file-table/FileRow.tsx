@@ -1,8 +1,9 @@
-import { ExternalLink, FolderOpen, Trash2, type LucideIcon } from "lucide-react";
+import { Eye, ExternalLink, FolderOpen, Trash2, type LucideIcon } from "lucide-react";
 import { memo } from "react";
 import { Badge, Checkbox, cn } from "@/design-system";
 import { api } from "../../api/commands";
 import type { FileEntry } from "../../api/types";
+import { fileActions } from "../../file-actions/fileActionsStore";
 import { CATEGORY_META } from "../../lib/categories";
 import { formatBytes, formatDate, formatRelative, lastUsed, parentPath } from "../../lib/format";
 import { CategoryIcon } from "../CategoryIcon";
@@ -10,32 +11,38 @@ import { GRID_TEMPLATE, type DateColumn } from "./columns";
 
 interface FileRowProps {
   file: FileEntry;
+  index: number;
   selected: boolean;
+  focused: boolean;
   dateColumn: DateColumn;
   onToggle: (file: FileEntry) => void;
-  onTrash: (file: FileEntry) => void;
+  onFocus: (index: number) => void;
 }
 
-function FileRowComponent({ file, selected, dateColumn, onToggle, onTrash }: FileRowProps) {
+function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle, onFocus }: FileRowProps) {
   const meta = CATEGORY_META[file.category];
   const date = dateColumn === "lastUsed" ? lastUsed(file) : file.modified;
 
   return (
     <div
-      onClick={() => onToggle(file)}
+      onClick={() => {
+        onFocus(index);
+        onToggle(file);
+      }}
       onDoubleClick={() => void api.openPath(file.path)}
       className={cn(
         "group grid h-full cursor-default items-center rounded-2xl px-3 transition-[background,box-shadow] duration-200",
         selected
           ? "bg-[linear-gradient(90deg,rgb(139_92_246/0.16),rgb(139_92_246/0.04))] shadow-[inset_0_0_0_1px_rgb(139_92_246/0.25)]"
           : "hover:bg-surface-2/70",
+        focused && "ring-1 ring-accent-2/50",
       )}
       style={{ gridTemplateColumns: GRID_TEMPLATE }}
     >
       <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={`Seleccionar ${file.name}`} />
 
       <div className="flex min-w-0 items-center gap-3 pr-4">
-        <CategoryIcon category={file.category} size={32} />
+        <CategoryIcon category={file.category} size={34} />
         <div className="min-w-0">
           <p className="truncate text-sm font-medium" title={file.name}>
             {file.name}
@@ -58,9 +65,10 @@ function FileRowComponent({ file, selected, dateColumn, onToggle, onTrash }: Fil
       <span className="text-right font-mono text-[13px] font-medium tabular">{formatBytes(file.size)}</span>
 
       <div className="flex justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
-        <RowAction icon={ExternalLink} label="Abrir" onClick={() => void api.openPath(file.path)} />
+        <RowAction icon={Eye} label="Vista previa (Espacio)" onClick={() => fileActions.preview(file)} />
+        <RowAction icon={ExternalLink} label="Abrir (Enter)" onClick={() => void api.openPath(file.path)} />
         <RowAction icon={FolderOpen} label="Mostrar en el Explorador" onClick={() => void api.revealPath(file.path)} />
-        <RowAction icon={Trash2} label="Enviar a la Papelera" danger onClick={() => onTrash(file)} />
+        <RowAction icon={Trash2} label="Enviar a la Papelera (Supr)" danger onClick={() => fileActions.trash([file])} />
       </div>
     </div>
   );
@@ -93,5 +101,5 @@ function RowAction({ icon: Icon, label, danger, onClick }: RowActionProps) {
   );
 }
 
-/** Fila memorizada: solo se redibuja si cambia su archivo o su selección. */
+/** Fila memorizada: solo se redibuja si cambia su archivo, su selección o su foco. */
 export const FileRow = memo(FileRowComponent);

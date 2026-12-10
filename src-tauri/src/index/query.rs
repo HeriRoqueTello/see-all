@@ -46,13 +46,10 @@ pub struct FilePage {
 }
 
 impl Index {
+    /// Una página de resultados con los totales de toda la consulta.
     pub fn query(&self, query: &FileQuery, now: i64) -> FilePage {
-        let filter = Filter::new(query, now);
-        let mut matches: Vec<&FileEntry> =
-            self.files.par_iter().filter(|file| filter.accepts(file)).collect();
-
+        let matches = self.matching(query, now);
         let total_bytes = matches.par_iter().map(|file| file.size).sum();
-        sort_entries(&mut matches, query.sort, query.descending);
 
         let limit = query.limit.clamp(1, MAX_PAGE_SIZE);
         let items = matches
@@ -63,6 +60,14 @@ impl Index {
             .collect();
 
         FilePage { total: matches.len(), total_bytes, items }
+    }
+
+    /// Todos los archivos que cumplen la consulta, ya ordenados, sin paginar.
+    pub fn matching(&self, query: &FileQuery, now: i64) -> Vec<&FileEntry> {
+        let filter = Filter::new(query, now);
+        let mut matches: Vec<&FileEntry> = self.files.par_iter().filter(|file| filter.accepts(file)).collect();
+        sort_entries(&mut matches, query.sort, query.descending);
+        matches
     }
 }
 

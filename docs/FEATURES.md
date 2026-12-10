@@ -2,11 +2,34 @@
 
 Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los requerimientos originales.
 
+## Vista previa y acciones sobre archivos
+
+- Panel lateral de vidrio que se abre con el ícono del ojo, con `Espacio` en las tablas, desde Ctrl+K, el Mapa o el Dashboard.
+- Muestra imágenes, videos (con controles), audio, PDF (visor de Edge) y texto o código (primeros 64 KB). Para otros tipos indica que no hay vista previa.
+- Detalles: tamaño, fecha de modificación y creación, carpeta con botón para copiar la ruta.
+- Acciones: **Abrir** (botón principal), mostrar en el Explorador, **Renombrar**, **Mover a…** y Papelera.
+- **Mover a…** también está en la barra de selección de las tablas y de Duplicados. Si el destino está en otro disco copia y luego borra el original. Si ya existe un archivo con el mismo nombre agrega "(1)".
+- **Renombrar** (también con `F2`) selecciona el nombre sin la extensión y rechaza caracteres inválidos de Windows.
+- **Exportar CSV** en Explorar, Pesados y Sin usar: exporta todo lo que cumple los filtros (no solo lo visible), en UTF-8 con BOM para que Excel lea bien los acentos.
+- Lo que se mueve o renombra desde la app se actualiza en el índice; si sale de la carpeta escaneada deja de aparecer.
+
+### Atajos de teclado en las tablas
+
+| Tecla | Acción |
+|---|---|
+| Flechas | Mover el foco |
+| `Espacio` | Vista previa |
+| `Enter` / doble clic | Abrir |
+| `F2` | Renombrar |
+| `Supr` | Enviar a la Papelera (lo seleccionado o el elemento con foco) |
+| `Ctrl+A` | Seleccionar todo lo cargado |
+| `Esc` | Quitar selección |
+
 ## Búsqueda rápida (Ctrl+K)
 
 - `Ctrl+K` desde cualquier pantalla, o el botón "Buscar…" del menú lateral.
 - Busca pantallas por nombre y, si hay un escaneo, los 8 archivos más pesados cuyo nombre coincide (desde 2 letras, incluye ocultos).
-- Flechas para moverse, Enter para ir a la pantalla o mostrar el archivo en el Explorador, Ctrl+Enter para abrir el archivo, Esc para cerrar.
+- Flechas para moverse, Enter para ir a la pantalla o abrir la vista previa del archivo, Ctrl+Enter para abrir el archivo, Esc para cerrar.
 
 ## Escanear (Inicio)
 

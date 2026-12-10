@@ -122,7 +122,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
 
       <div className="flex gap-4 border-t border-line px-5 py-2.5 text-[11px] text-subtle">
         <span>↑↓ moverse</span>
-        <span>Enter ir o mostrar en el Explorador</span>
+        <span>Enter ir o vista previa</span>
         <span>Ctrl+Enter abrir archivo</span>
       </div>
     </>

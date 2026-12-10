@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-09 (tercera parte)
+
+### Agregado
+- Interfaz más pulida: vidrio, formas de píldora y squircle, bordes iluminados, inclinación 3D, esferas de luz, fondo vivo y esqueletos de carga.
+- Panel de vista previa con botón Abrir, Renombrar, Mover a… y Papelera.
+- Mover a… (también entre discos) y Renombrar desde las tablas.
+- Exportar a CSV desde Explorar, Pesados y Sin usar.
+- Atajos de teclado en las tablas.
+
 ## 2026-12-09 (segunda parte)
 
 ### Agregado

@@ -1,19 +1,22 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { SearchX } from "lucide-react";
+import { Download, Keyboard, SearchX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EmptyState } from "@/design-system";
+import { Button, EmptyState, SkeletonRows } from "@/design-system";
 import type { FileEntry, SortKey } from "../../api/types";
+import { fileActions } from "../../file-actions/fileActionsStore";
+import { exportQueryToCsv, moveToFolder } from "../../file-actions/operations";
 import { useSelection } from "../../hooks/useSelection";
 import { formatBytes, formatNumber } from "../../lib/format";
 import { type DateColumn } from "./columns";
 import { FileRow } from "./FileRow";
 import { FileTableHeader } from "./FileTableHeader";
 import { SelectionBar } from "./SelectionBar";
-import { TrashDialog } from "./TrashDialog";
 import { useFileQuery, type FileFilters } from "./useFileQuery";
+import { useTableKeyboard } from "./useTableKeyboard";
 
-const ROW_HEIGHT = 56;
+const ROW_HEIGHT = 60;
 const LOAD_MORE_THRESHOLD = 30;
+const SHORTCUTS_HINT = "Espacio: vista previa · Enter: abrir · F2: renombrar · Supr: Papelera · Ctrl+A: todo · Flechas: moverse";
 
 interface FileTableProps {
   filters: FileFilters;
@@ -22,11 +25,13 @@ interface FileTableProps {
   dateColumn?: DateColumn;
   emptyTitle?: string;
   emptyDescription?: string;
+  /** Nombre sugerido para el archivo al exportar */
+  exportName?: string;
 }
 
 const getPath = (file: FileEntry) => file.path;
 
-/** Tabla de archivos virtualizada con orden, selección múltiple y acciones. */
+/** Tabla de archivos virtualizada con orden, selección múltiple, atajos y acciones. */
 export function FileTable({
   filters,
   defaultSort = "size",
@@ -34,10 +39,11 @@ export function FileTable({
   dateColumn = "modified",
   emptyTitle = "No hay archivos que coincidan",
   emptyDescription = "Prueba con otros filtros.",
+  exportName = "archivos",
 }: FileTableProps) {
   const [sort, setSort] = useState<SortKey>(defaultSort);
   const [descending, setDescending] = useState(defaultDescending);
-  const [pendingTrash, setPendingTrash] = useState<FileEntry[]>([]);
+  const [focused, setFocused] = useState(0);
   const { items, total, totalBytes, loading, error, loadMore } = useFileQuery(filters, sort, descending);
   const selection = useSelection(getPath);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -68,19 +74,48 @@ export function FileTable({
     [sort],
   );
 
-  const handleTrashOne = useCallback((file: FileEntry) => setPendingTrash([file]), []);
+  const onKeyDown = useTableKeyboard({
+    items,
+    focused,
+    setFocused,
+    scrollTo: (index) => virtualizer.scrollToIndex(index, { align: "auto" }),
+    selected: selection.items,
+    selectAll: () => selection.setMany(items, true),
+    clearSelection: selection.clear,
+  });
+
+  const moveSelection = async () => {
+    if (await moveToFolder(selection.items.map(getPath))) selection.clear();
+  };
+
   const selectedBytes = selection.items.reduce((sum, file) => sum + file.size, 0);
   const allVisibleSelected = items.length > 0 && items.every(selection.isSelected);
 
   return (
-    <div className="glass-panel relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg">
-      <div className="flex h-11 items-center justify-between border-b border-line px-4 text-xs text-muted">
+    <div
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      className="glass-panel relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+    >
+      <div className="flex h-12 items-center gap-4 border-b border-line px-4 text-xs text-muted">
         <span>
           <span className="font-semibold text-fg tabular">{formatNumber(total)}</span> archivos
         </span>
         <span>
           Total <span className="font-mono font-semibold text-fg tabular">{formatBytes(totalBytes)}</span>
         </span>
+        <span className="ml-auto flex items-center gap-1.5 text-subtle" title={SHORTCUTS_HINT}>
+          <Keyboard size={13} /> Atajos
+        </span>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={Download}
+          disabled={total === 0}
+          onClick={() => void exportQueryToCsv({ ...filters, sort, descending }, exportName)}
+        >
+          Exportar CSV
+        </Button>
       </div>
 
       <FileTableHeader
@@ -94,7 +129,11 @@ export function FileTable({
       />
 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-20">
-        {!loading && items.length === 0 ? (
+        {loading && items.length === 0 ? (
+          <div className="p-4">
+            <SkeletonRows rows={8} />
+          </div>
+        ) : items.length === 0 ? (
           <EmptyState icon={SearchX} title={error ?? emptyTitle} description={error ? undefined : emptyDescription} />
         ) : (
           <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
@@ -108,10 +147,12 @@ export function FileTable({
                 >
                   <FileRow
                     file={file}
+                    index={row.index}
                     selected={selection.isSelected(file)}
+                    focused={row.index === focused}
                     dateColumn={dateColumn}
                     onToggle={selection.toggle}
-                    onTrash={handleTrashOne}
+                    onFocus={setFocused}
                   />
                 </div>
               );
@@ -124,10 +165,9 @@ export function FileTable({
         count={selection.count}
         bytes={selectedBytes}
         onClear={selection.clear}
-        onTrash={() => setPendingTrash(selection.items)}
+        onMove={() => void moveSelection()}
+        onTrash={() => fileActions.trash(selection.items, selection.clear)}
       />
-
-      <TrashDialog files={pendingTrash} onClose={() => setPendingTrash([])} onDone={selection.clear} />
     </div>
   );
 }

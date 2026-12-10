@@ -34,6 +34,7 @@ export function UnusedFilesPage() {
           filters={filters}
           defaultSort="size"
           dateColumn="lastUsed"
+          exportName="see-all-sin-usar"
           emptyTitle="Todo se usó hace poco"
           emptyDescription="No hay archivos sin usar en ese periodo."
         />

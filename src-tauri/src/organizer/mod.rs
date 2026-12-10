@@ -5,6 +5,7 @@ mod planner;
 
 pub use executor::{execute, ExecutionResult};
 pub use journal::{HistoryItem, Journal, UndoResult};
+pub use paths::unique_destination;
 pub use planner::{plan, OrganizeRequest, Selection};
 
 use crate::model::Category;
