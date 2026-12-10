@@ -5,7 +5,7 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
-## Estado actual (2026-12-10, versión 0.4.0 lista, falta publicar la etiqueta)
+## Estado actual (2026-12-10, versión 0.4.0 publicada)
 
 Fases 0 a 9 completas. De la fase 10 (memoria, datos y fotos) está hecho todo salvo guardar cada carpeta una sola vez en el índice; de la fase 11 (escaneo turbo) está hecha la detección de discos mecánicos. Falta el escaneo turbo NTFS con ayudante de administrador y la actualización por USN Journal (necesitan que el usuario acepte UAC para probarlos). Compila sin warnings, `pnpm typecheck` limpio y 39 tests en Rust pasan (3 opcionales con `--ignored`). Google Drive sigue esperando credenciales OAuth del usuario.
 

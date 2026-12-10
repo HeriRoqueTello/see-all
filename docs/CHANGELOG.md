@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 (en preparación)
+## 0.4.0 (2026-12-10)
 
 ### Cambiado
 - Duplicados y Fotos parecidas detectan los discos mecánicos y los leen con dos hilos y en orden de carpeta, para que el cabezal no salte (los SSD siguen usando todos los hilos).
@@ -11,10 +11,6 @@
 - Ordenar anota cada archivo apenas lo mueve: si la app se cierra o se corta la luz a mitad, al volver a abrir la operación aparece en el historial y se puede deshacer.
 - Ajustes > Datos de la app muestra cuánto ocupan las miniaturas y permite vaciarlas.
 - Duplicados ya no muestra hardlinks (el mismo archivo físico enlazado desde varias carpetas, como hace pnpm) como copias.
-
-## 0.4.0 (2026-12-09)
-
-### Cambiado
 - Escaneo, hashes y búsquedas corren en modo de fondo de Windows (baja prioridad de CPU, disco y memoria) y dejan dos núcleos libres: Windows no se frena mientras See All trabaja.
 - Administrador de memoria `mimalloc`.
 - La Papelera recibe todo en una sola operación de Windows.

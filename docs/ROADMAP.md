@@ -80,7 +80,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Ventana destruida en la bandeja, inicio con Windows liviano
 - [x] Aviso de apps abiertas antes de limpiar cachés
 
-## Fase 10: Memoria, datos y fotos (versión 0.5.0)
+## Fase 10: Memoria, datos y fotos (lo hecho salió en la 0.4.0)
 - [x] Índice más liviano: cada archivo guarda solo su ruta (nombre, extensión y minúsculas se calculan)
 - [ ] Índice compacto: cada carpeta guardada una sola vez (siguiente paso de memoria)
 - [x] Deshacer a prueba de cortes (registro de la operación en curso)
@@ -92,7 +92,7 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Hardlinks fuera de Duplicados
 - [x] Pantallas cargadas a pedido
 
-## Fase 11: Escaneo turbo (versión 0.6.0)
+## Fase 11: Escaneo turbo (próxima versión)
 - [x] Detectar disco mecánico o SSD y leer los mecánicos con dos hilos en orden de carpeta (Duplicados y Fotos parecidas)
 - [ ] Escaneo turbo NTFS con ayudante de administrador y advertencia
 - [ ] Actualización rápida por cambios (USN Journal)
