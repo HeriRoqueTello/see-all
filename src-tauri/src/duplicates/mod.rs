@@ -3,6 +3,7 @@ mod hashing;
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};
 use crate::model::FileEntry;
+use crate::system::drive_kind::par_filter_map_by_drive;
 use hashing::{full_hash, partial_hash, physical_identity, PARTIAL_CHUNK};
 use rayon::prelude::*;
 use serde::Serialize;
@@ -103,15 +104,12 @@ fn hash_groups(
     cancel: &AtomicBool,
     hash: impl Fn(&FileEntry) -> Option<String> + Sync,
 ) -> Vec<Vec<FileEntry>> {
-    let hashed: Vec<(String, FileEntry)> = files
-        .into_par_iter()
-        .filter_map(|file| {
-            if cancel.load(Ordering::Relaxed) {
-                return None;
-            }
-            hash(&file).map(|h| (format!("{}:{h}", file.size), file))
-        })
-        .collect();
+    let hashed: Vec<(String, FileEntry)> = par_filter_map_by_drive(files, |file| &file.path, |file| {
+        if cancel.load(Ordering::Relaxed) {
+            return None;
+        }
+        hash(&file).map(|h| (format!("{}:{h}", file.size), file))
+    });
 
     let mut groups: HashMap<String, Vec<FileEntry>> = HashMap::new();
     for (key, file) in hashed {

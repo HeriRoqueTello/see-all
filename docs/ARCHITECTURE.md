@@ -180,6 +180,10 @@ src/
 - La ventana principal tiene `create: false`. `desktop::show_main_window` la crea desde la configuración cuando hace falta. Cerrarla con "cerrar a la bandeja" la destruye; `RunEvent::ExitRequested` sin código evita que la app termine. "Salir" de la bandeja usa `app.exit(0)` y sí cierra.
 - Lo que estaba corriendo en la interfaz (por ejemplo una búsqueda de duplicados) se pierde si se cierra la ventana; el índice vive en el motor y se recupera al abrirla.
 
+## Discos mecánicos
+
+`system::drive_kind::is_rotational` consulta una vez por unidad `IOCTL_STORAGE_QUERY_PROPERTY` (`StorageDeviceSeekPenaltyProperty`, sin permisos de administrador) y lo recuerda. `par_filter_map_by_drive` separa el trabajo: lo de SSD va al pool general y lo de discos mecánicos a un pool de 2 hilos, ordenado por ruta. Lo usan los hashes de Duplicados y las huellas de Fotos parecidas. El escaneo no lo usa porque leer carpetas es mucho más liviano que leer contenido.
+
 ## Seguridad al borrar
 
 `system::is_protected` bloquea en el motor (no solo en la interfaz) raíces de disco, `SystemRoot`, `Program Files`, `ProgramData`, carpetas especiales de la raíz y la carpeta del usuario en sí. Lo usan la Papelera, mover, renombrar y el planificador de Ordenar.

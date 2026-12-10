@@ -1,9 +1,9 @@
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};
 use crate::model::FileEntry;
+use crate::system::drive_kind::par_filter_map_by_drive;
 use image::imageops::FilterType;
 use image::ImageReader;
-use rayon::prelude::*;
 use serde::Serialize;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -75,17 +75,14 @@ pub fn find_similar_images(
                 std::thread::sleep(PROGRESS_INTERVAL);
             }
         });
-        let result = files
-            .into_par_iter()
-            .filter_map(|file| {
-                if cancel.load(Ordering::Relaxed) {
-                    return None;
-                }
-                let fingerprint = fingerprint(Path::new(&file.path));
-                done.fetch_add(1, Ordering::Relaxed);
-                fingerprint.map(|fp| (file, fp))
-            })
-            .collect();
+        let result = par_filter_map_by_drive(files, |file| &file.path, |file| {
+            if cancel.load(Ordering::Relaxed) {
+                return None;
+            }
+            let fingerprint = fingerprint(Path::new(&file.path));
+            done.fetch_add(1, Ordering::Relaxed);
+            fingerprint.map(|fp| (file, fp))
+        });
         finished.store(true, Ordering::Relaxed);
         result
     });

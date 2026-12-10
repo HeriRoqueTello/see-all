@@ -3,6 +3,7 @@
 ## 0.5.0 (en preparación)
 
 ### Cambiado
+- Duplicados y Fotos parecidas detectan los discos mecánicos y los leen con dos hilos y en orden de carpeta, para que el cabezal no salte (los SSD siguen usando todos los hilos).
 - Cada pantalla se carga recién cuando se abre: la app arranca con menos código.
 - Miniaturas de fotos en las tablas de archivos, Duplicados y Fotos parecidas. Fotos parecidas ya no carga cada foto en tamaño completo.
 - El índice ocupa bastante menos RAM: cada archivo guarda solo su ruta y el nombre, la extensión y la búsqueda sin mayúsculas se calculan al vuelo (unos 180 bytes menos por archivo, cerca de 800 MB menos con 4,4 millones).

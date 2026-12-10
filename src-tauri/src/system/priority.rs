@@ -16,6 +16,16 @@ pub fn enter_background_mode() {
 #[cfg(not(windows))]
 pub fn enter_background_mode() {}
 
+/// Grupo de hilos chico y en modo de fondo, para trabajos que no deben competir con el resto.
+pub fn background_pool(name: &'static str, threads: usize) -> rayon::ThreadPool {
+    rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .thread_name(move |i| format!("see-all-{name}-{i}"))
+        .start_handler(|_| enter_background_mode())
+        .build()
+        .expect("no se pudo crear un grupo de hilos")
+}
+
 /// Configura los hilos de trabajo (escaneo, hashes, consultas): dejan núcleos libres y corren en modo de fondo.
 pub fn configure_worker_pool() {
     let cores = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4);

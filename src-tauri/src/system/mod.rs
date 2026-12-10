@@ -1,3 +1,4 @@
+pub mod drive_kind;
 mod drives;
 mod export;
 mod file_actions;

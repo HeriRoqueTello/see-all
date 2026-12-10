@@ -41,14 +41,7 @@ pub fn serve(app: AppHandle, request: Request<Vec<u8>>, responder: UriSchemeResp
 
 fn workers() -> &'static rayon::ThreadPool {
     static POOL: OnceLock<rayon::ThreadPool> = OnceLock::new();
-    POOL.get_or_init(|| {
-        rayon::ThreadPoolBuilder::new()
-            .num_threads(WORKERS)
-            .thread_name(|i| format!("see-all-thumbnails-{i}"))
-            .start_handler(|_| crate::system::priority::enter_background_mode())
-            .build()
-            .expect("no se pudo crear el grupo de hilos de miniaturas")
-    })
+    POOL.get_or_init(|| crate::system::priority::background_pool("thumbnails", WORKERS))
 }
 
 /// Miniatura JPEG de una foto, desde la caché o generada en el momento.

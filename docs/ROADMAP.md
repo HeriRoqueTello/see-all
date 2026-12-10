@@ -93,6 +93,6 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Pantallas cargadas a pedido
 
 ## Fase 11: Escaneo turbo (versión 0.6.0)
-- [ ] Detectar disco mecánico o SSD y ajustar hilos
+- [x] Detectar disco mecánico o SSD y leer los mecánicos con dos hilos en orden de carpeta (Duplicados y Fotos parecidas)
 - [ ] Escaneo turbo NTFS con ayudante de administrador y advertencia
 - [ ] Actualización rápida por cambios (USN Journal)
