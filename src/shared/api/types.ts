@@ -278,6 +278,14 @@ export interface PreviewInfo {
   category: Category;
   text: string | null;
   truncated: boolean;
+  photo: PhotoInfo | null;
+}
+
+export interface PhotoInfo {
+  takenAt: number | null;
+  camera: string | null;
+  width: number | null;
+  height: number | null;
 }
 
 export interface MoveResult {
@@ -314,4 +322,50 @@ export interface InstalledProgram {
   size: number;
   installLocation: string;
   uninstallCommand: string;
+}
+
+export interface HistoryPoint {
+  scannedAt: number;
+  totalBytes: number;
+  totalFiles: number;
+}
+
+export interface DirChange {
+  path: string;
+  before: number;
+  after: number;
+  delta: number;
+}
+
+export interface ScanComparison {
+  previousAt: number;
+  currentAt: number;
+  deltaBytes: number;
+  deltaFiles: number;
+  grown: DirChange[];
+  shrunk: DirChange[];
+}
+
+export interface SimilarProgress {
+  done: number;
+  total: number;
+}
+
+export interface SimilarImage {
+  file: FileEntry;
+  width: number;
+  height: number;
+}
+
+export interface SimilarGroup {
+  id: string;
+  images: SimilarImage[];
+  reclaimable: number;
+}
+
+export interface SimilarReport {
+  groups: SimilarGroup[];
+  analyzed: number;
+  reclaimable: number;
+  durationMs: number;
 }

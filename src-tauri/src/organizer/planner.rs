@@ -1,6 +1,7 @@
 use super::paths::unique_destination;
 use super::{GroupStat, OrganizeOptions, OrganizePlan, PlannedMove, SkippedItem, FOLDERS_GROUP};
 use crate::error::{AppError, AppResult};
+use crate::media::photo_info::taken_at;
 use crate::model::{extension_of, is_hidden, to_unix_seconds, Category};
 use chrono::{DateTime, Local};
 use serde::Deserialize;
@@ -159,7 +160,12 @@ impl<'a> PlanBuilder<'a> {
 
         let mut relative = PathBuf::from(&group);
         if self.options.by_date && category.is_some() {
-            relative.push(year_month(modified));
+            // Las fotos usan la fecha en que se tomaron, si la cámara la guardó
+            let date = match category {
+                Some(Category::Image) => taken_at(&entry.path()).unwrap_or(modified),
+                _ => modified,
+            };
+            relative.push(year_month(date));
         }
 
         let destination_dir = self.folder.join(&relative);

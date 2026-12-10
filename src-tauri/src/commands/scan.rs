@@ -31,7 +31,11 @@ pub fn start_scan(app: AppHandle, state: State<'_, AppState>, root: String) -> A
         match result {
             Ok(index) => {
                 let summary = index.summary(now_unix_seconds());
-                *app.state::<AppState>().index.write() = Some(index);
+                let state = app.state::<AppState>();
+                if let Err(error) = state.history.lock().record(&index) {
+                    eprintln!("no se pudo guardar el historial: {error:?}");
+                }
+                *state.index.write() = Some(index);
                 let _ = app.emit(EVENT_DONE, summary);
                 save_index_in_background(&app);
             }

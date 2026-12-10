@@ -3,7 +3,10 @@ mod commands;
 mod desktop;
 mod duplicates;
 mod error;
+mod history;
 mod index;
+mod jobs;
+mod media;
 mod model;
 mod organizer;
 mod scanner;
@@ -61,6 +64,10 @@ pub fn run() {
             commands::cleanup::system_files,
             commands::duplicates::start_duplicates,
             commands::duplicates::cancel_duplicates,
+            commands::history::scan_history,
+            commands::history::compare_scans,
+            commands::media::start_similar,
+            commands::media::cancel_similar,
             commands::files::query_files,
             commands::files::top_dirs,
             commands::files::dir_children,

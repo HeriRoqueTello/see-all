@@ -27,6 +27,8 @@ chrono = "0.4"
 sysinfo = "0.33"
 rmp-serde = "1"
 blake3 = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif"] }
+kamadak-exif = "0.6"
 notify = "9"
 winreg = "0.56"
 windows-sys = { version = "0.59", features = ["Win32_UI_Shell", "Win32_Foundation"] }

@@ -12,6 +12,7 @@ import type {
   FilePage,
   FileQuery,
   HistoryItem,
+  HistoryPoint,
   InstalledProgram,
   KnownFolder,
   LaunchRequest,
@@ -20,8 +21,11 @@ import type {
   OrganizeRequest,
   PreviewInfo,
   RecycleBinInfo,
+  ScanComparison,
   ScanProgress,
   Settings,
+  SimilarProgress,
+  SimilarReport,
   Summary,
   SystemFile,
   TrashResult,
@@ -38,6 +42,11 @@ export const api = {
 
   startDuplicates: (minSize: number) => invoke<void>("start_duplicates", { minSize }),
   cancelDuplicates: () => invoke<void>("cancel_duplicates"),
+  startSimilar: () => invoke<void>("start_similar"),
+  cancelSimilar: () => invoke<void>("cancel_similar"),
+
+  scanHistory: (root: string) => invoke<HistoryPoint[]>("scan_history", { root }),
+  compareScans: (root: string) => invoke<ScanComparison | null>("compare_scans", { root }),
 
   analyzeCleanup: () => invoke<CleanupReport>("analyze_cleanup"),
   findCaches: () => invoke<AppCache[]>("find_caches"),
@@ -100,6 +109,17 @@ export const onAutoOrganized = (handler: (moved: AutoOrganized) => void): Promis
 /** Pedido de abrir algo cuando la app ya estaba abierta (clic derecho en el Explorador). */
 export const onLaunchRequest = (handler: (request: LaunchRequest) => void): Promise<UnlistenFn> =>
   listen<LaunchRequest>("app://launch-request", (event) => handler(event.payload));
+
+// Eventos de la búsqueda de imágenes parecidas.
+
+export const similarEvents = {
+  onProgress: (handler: (progress: SimilarProgress) => void): Promise<UnlistenFn> =>
+    listen<SimilarProgress>("similar://progress", (event) => handler(event.payload)),
+  onDone: (handler: (report: SimilarReport) => void): Promise<UnlistenFn> =>
+    listen<SimilarReport>("similar://done", (event) => handler(event.payload)),
+  onError: (handler: (message: string) => void): Promise<UnlistenFn> =>
+    listen<string>("similar://error", (event) => handler(event.payload)),
+};
 
 /** Convierte cualquier error de invoke en un texto legible. */
 export function errorMessage(error: unknown): string {

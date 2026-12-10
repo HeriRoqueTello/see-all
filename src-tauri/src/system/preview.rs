@@ -1,3 +1,4 @@
+use crate::media::photo_info::{read_photo_info, PhotoInfo};
 use crate::model::{extension_of, to_unix_seconds, Category};
 use serde::Serialize;
 use std::fs::File;
@@ -37,6 +38,8 @@ pub struct PreviewInfo {
     /// Primeros 64 KB si es texto
     pub text: Option<String>,
     pub truncated: bool,
+    /// Datos EXIF si es una foto
+    pub photo: Option<PhotoInfo>,
 }
 
 /// Datos para el panel de vista previa de un archivo o carpeta.
@@ -49,7 +52,10 @@ pub fn preview_info(path: &Path) -> std::io::Result<PreviewInfo> {
     let kind = if metadata.is_dir() { PreviewKind::Folder } else { kind_for(&extension, category) };
     let (text, truncated) = if kind == PreviewKind::Text { read_text(path)? } else { (None, false) };
 
+    let photo = if kind == PreviewKind::Image { read_photo_info(path) } else { None };
+
     Ok(PreviewInfo {
+        photo,
         kind,
         size: metadata.len(),
         modified: to_unix_seconds(metadata.modified()),

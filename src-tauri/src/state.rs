@@ -1,5 +1,7 @@
 use crate::desktop::launch::LaunchRequest;
+use crate::history::ScanHistory;
 use crate::index::{snapshot, Index};
+use crate::jobs::JobFlags;
 use crate::organizer::Journal;
 use crate::settings::Settings;
 use crate::watcher::DownloadsWatcher;
@@ -12,12 +14,14 @@ use tauri::{AppHandle, Manager};
 const JOURNAL_FILE: &str = "organize-journal.json";
 const SETTINGS_FILE: &str = "settings.json";
 const SNAPSHOT_FILE: &str = "index.msgpack";
+const HISTORY_FILE: &str = "scan-history.json";
 
 /// Archivos que la app guarda en su carpeta de datos.
 pub struct AppPaths {
     pub journal: PathBuf,
     pub settings: PathBuf,
     pub snapshot: PathBuf,
+    pub history: PathBuf,
 }
 
 impl AppPaths {
@@ -26,6 +30,7 @@ impl AppPaths {
             journal: data_dir.join(JOURNAL_FILE),
             settings: data_dir.join(SETTINGS_FILE),
             snapshot: data_dir.join(SNAPSHOT_FILE),
+            history: data_dir.join(HISTORY_FILE),
         }
     }
 }
@@ -38,8 +43,9 @@ pub struct AppState {
     pub journal: Mutex<Journal>,
     pub scanning: Arc<AtomicBool>,
     pub cancel_scan: Arc<AtomicBool>,
-    pub finding_duplicates: Arc<AtomicBool>,
-    pub cancel_duplicates: Arc<AtomicBool>,
+    pub history: Mutex<ScanHistory>,
+    pub duplicates_job: JobFlags,
+    pub similar_job: JobFlags,
     pub downloads_watcher: Mutex<Option<DownloadsWatcher>>,
     /// Pedido recibido por argumentos antes de que la interfaz estuviera lista
     pub pending_launch: Mutex<Option<LaunchRequest>>,
@@ -54,8 +60,9 @@ impl AppState {
             journal: Mutex::new(Journal::load(paths.journal.clone())),
             scanning: Arc::new(AtomicBool::new(false)),
             cancel_scan: Arc::new(AtomicBool::new(false)),
-            finding_duplicates: Arc::new(AtomicBool::new(false)),
-            cancel_duplicates: Arc::new(AtomicBool::new(false)),
+            history: Mutex::new(ScanHistory::load(paths.history.clone())),
+            duplicates_job: JobFlags::default(),
+            similar_job: JobFlags::default(),
             downloads_watcher: Mutex::new(None),
             pending_launch: Mutex::new(None),
             paths,
