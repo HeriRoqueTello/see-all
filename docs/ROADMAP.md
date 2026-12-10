@@ -67,3 +67,10 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Idiomas: español, inglés y portugués (interfaz, motor e instalador)
 - [x] README en inglés y portugués y archivos de comunidad de GitHub
 - [x] Licencia MIT (React Bits con su propia licencia)
+
+## Fase 9: Rendimiento y seguridad al borrar (versión 0.4.0)
+- [x] Comandos pesados fuera del hilo de la ventana (se acabó el "sin responder")
+- [x] Caché de la última consulta del Explorador
+- [x] Archivos del celular y la nube fuera de Duplicados y Fotos parecidas, con opción para incluirlos
+- [x] Avisos de juegos, desarrollo, sistema y programas en tablas, vista previa, listas, mapa y Papelera
+- [ ] Bajar la memoria del índice con millones de archivos (rutas compartidas por carpeta)

@@ -56,6 +56,18 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · Comandos pesados siempre en segundo plano
+La app quedaba "sin responder" porque los comandos síncronos de Tauri corren en el hilo de la ventana. Regla: todo comando que pueda tardar es `async` y usa `in_background` o `with_index`.
+
+## 2026-12-09 · Caché de consultas con posiciones
+Ordenar 4 millones de archivos en cada página era el cuello de botella del scroll. Se guarda solo la última consulta, como posiciones `u32` (unos 17 MB con 4,4 millones), en vez de copias o referencias. Una sola consulta alcanza porque la interfaz pide páginas de la misma consulta seguidas.
+
+## 2026-12-09 · Celular y nube fuera de las búsquedas por contenido
+Comparar un archivo del celular vinculado o de OneDrive obliga a descargarlo: es lento y el usuario no lo espera. Quedan afuera por defecto y un interruptor guardado en los ajustes los incluye. Los escaneos viejos se siguen leyendo porque el campo nuevo tiene `#[serde(default)]`.
+
+## 2026-12-09 · Avisos de contexto en la interfaz
+La clasificación de rutas (juegos, desarrollo, sistema...) vive en TypeScript y no en el motor: es una tabla de reglas simple, se evalúa solo para las filas visibles y no hace falta guardarla en el índice ni en el snapshot.
+
 ## 2026-12-09 · i18next para los idiomas
 Se usa `i18next` con `react-i18next` (estándar en React) en vez de un sistema propio. Un namespace por feature mantiene los JSON chicos y sin conflictos. En el motor alcanza con un catálogo cerrado en Rust, sin dependencias, porque son pocos textos.
 

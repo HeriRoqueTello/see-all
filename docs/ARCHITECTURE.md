@@ -165,6 +165,18 @@ src/
 
 `shared/components/file-table` es el componente más reutilizado. Recibe filtros y opciones; maneja sola la consulta paginada (`useFileQuery`), el orden, la selección (`useSelection`), la barra de selección y el diálogo de Papelera. Usa `@tanstack/react-virtual`, así que solo dibuja las filas visibles.
 
+## Hilos y rendimiento
+
+- **Ningún trabajo pesado en el hilo de la ventana.** En Tauri los comandos que no son `async` corren en el hilo principal: si tardan, Windows marca la ventana como "sin responder". Todo comando que lee el índice, toca disco o el registro es `async` y usa `commands::in_background` (o `with_index`, que además abre el índice para leer). Solo quedan síncronos los instantáneos (abrir, mostrar en carpeta, cancelar).
+- **Caché de consultas.** `Index::query` guarda la última consulta (sin la página) como posiciones `u32` ya filtradas y ordenadas (4 bytes por archivo). Pedir otra página es solo recortar ese vector. Se vacía en `after_change`, que llaman todos los métodos que modifican el índice.
+- **Escaneo**: recorrido paralelo con rayon y avance limitado a un evento cada 150 ms.
+- **Duplicados**: tamaño, después inicio y final, después contenido completo; así casi nunca se lee un archivo entero.
+- **Archivos en línea**: el escáner marca `online` con los atributos de marcador de Windows (`OFFLINE`, `RECALL_ON_OPEN`, `RECALL_ON_DATA_ACCESS`) y la carpeta `CrossDevice`. Leerlos los descarga, así que las búsquedas por contenido los saltean salvo que `include_online_files` esté activo.
+
+## Avisos de contexto
+
+`src/shared/lib/pathContext.ts` clasifica una ruta con una tabla de reglas en orden (la primera que coincide gana, así Steam dentro de Program Files cuenta como juego). Es una función pura y barata: se evalúa en cada fila sin guardar nada. Los componentes `PathContextIcon`, `PathContextBadge` y `PathContextNotice` (en `src/shared/components/PathContextBadge.tsx`) muestran el resultado. Para reconocer algo nuevo basta con agregar una regla y sus textos en `common.json`.
+
 ## Rendimiento medido
 
 Escaneo de la carpeta del usuario en el equipo de desarrollo (2026-12-09, build release):

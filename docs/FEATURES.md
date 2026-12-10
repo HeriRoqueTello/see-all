@@ -25,6 +25,26 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 | `Ctrl+A` | Seleccionar todo lo cargado |
 | `Esc` | Quitar selección |
 
+## Avisos de contexto
+
+Al lado de cada archivo o carpeta aparece un ícono cuando es parte de algo que no conviene borrar a ciegas. Al pasar el mouse (o en la vista previa) se explica qué pasa si se borra.
+
+| Contexto | Riesgo | Ejemplos |
+|---|---|---|
+| Sistema | Alto | `C:\Windows`, `System Volume Information` |
+| Partidas guardadas | Alto | `Saved Games`, `Documents\My Games`, `.minecraft\saves` |
+| Juego | Alto | Steam, Epic Games, Riot Games, GOG, Xbox, Ubisoft, EA, Battle.net, Rockstar, Minecraft |
+| Desarrollo | Alto | `.git`, discos de Docker y WSL |
+| Programa instalado | Alto | `Program Files`, `ProgramData`, `WindowsApps` |
+| Herramienta de desarrollo | Medio | `.rustup`, `.cargo`, Android SDK, Conda, extensiones de VS Code |
+| Datos de apps | Medio | `AppData` |
+| Dependencias | Bajo | `node_modules`, `.venv`, `__pycache__`, cachés de Gradle, Maven y NuGet |
+| Celular o nube | Bajo | `CrossDevice` (celular vinculado), OneDrive, Google Drive, iCloud |
+
+- Se ve en la tabla de archivos, la vista previa, las listas de carpetas pesadas y el mapa del disco.
+- El diálogo de Papelera lista los contextos de riesgo medio o alto de la selección antes de confirmar.
+- La vista previa de un archivo del celular o la nube no se carga sola, porque eso lo descarga.
+
 ## Búsqueda rápida (Ctrl+K)
 
 - `Ctrl+K` desde cualquier pantalla, o el botón "Buscar…" del menú lateral.
@@ -75,6 +95,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 ## Duplicados
 
 - Compara el contenido real, no el nombre. Tamaño mínimo: todos, 1 MB, 10 MB o 100 MB (por defecto 1 MB). Ignora ocultos y archivos de 0 bytes.
+- Los archivos del celular vinculado y de la nube (OneDrive, Google Drive para escritorio...) quedan afuera, porque compararlos obliga a descargarlos. El interruptor "Incluir celular y nube" los suma y se recuerda.
 - Tres etapas para leer lo mínimo: mismo tamaño, mismo inicio y final (16 KB de cada lado), mismo contenido completo con BLAKE3. Los archivos de 32 KB o menos ya se leen completos en la segunda etapa.
 - Progreso por etapa (archivos o bytes) y botón Cancelar. La búsqueda sigue aunque cambies de pantalla.
 - Resultado: espacio repetido, copias de más y grupos ordenados por espacio desperdiciado (hasta 1.000 grupos, se muestran de a 40).
@@ -84,6 +105,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 ## Fotos parecidas
 
 - Analiza las imágenes del escaneo (JPG, PNG, WebP, BMP, GIF de más de 20 KB; hasta 60.000, las más pesadas primero).
+- Mismo interruptor "Incluir celular y nube" que en Duplicados.
 - Huella perceptual dHash de 64 bits; dos fotos son parecidas si difieren en 6 bits o menos. Encuentra la misma foto en otro tamaño o formato, ráfagas y ediciones leves.
 - En cada grupo la de mayor resolución va primero con "Mejor calidad". "Marcar las de menor calidad" selecciona el resto.
 - Progreso, cancelación y la búsqueda sigue aunque cambies de pantalla. Mover a… y Papelera desde la barra de selección.
@@ -177,4 +199,5 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 ## Limitaciones conocidas
 
 - El índice guardado refleja el momento del último escaneo (se puede actualizar una sola carpeta desde el Mapa): cambios hechos fuera de la app (por ejemplo desde el Explorador) no se ven hasta volver a escanear. Lo que se hace desde la app (Papelera, Ordenar, Deshacer) sí se refleja.
+- La detección del celular vinculado usa los atributos de marcador de Windows y la carpeta `CrossDevice`. Si Windows muestra el celular de otra forma (por ejemplo MTP sin letra de unidad), esos archivos no entran al escaneo.
 - La vista previa de Ordenar no está virtualizada; carpetas con muchos miles de archivos sueltos pueden ir más lentas.

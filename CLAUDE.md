@@ -5,9 +5,9 @@ Motor en **Rust** (Tauri 2) e interfaz en **React + TypeScript** con un design s
 
 Idioma del proyecto: **español** (interfaz, documentación y commits).
 
-## Estado actual (2026-12-09, versión 0.2.0)
+## Estado actual (2026-12-09, versión 0.3.0 publicada, 0.4.0 en preparación)
 
-Fases 0 a 7 implementadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). La interfaz usa componentes reales de React Bits. Compila sin warnings, `pnpm typecheck` limpio y 27 tests en Rust pasan. El usuario todavía no probó la app a mano. Pendiente (fase 8): Google Drive y actualizador desde GitHub, ambos esperando datos del usuario.
+Fases 0 a 9 implementadas (ver `docs/ROADMAP.md` y `docs/FEATURES.md`). Idiomas español, inglés y portugués. Actualizador desde GitHub Releases funcionando con firma. Compila sin warnings, `pnpm typecheck` limpio y 30 tests en Rust pasan. Pendiente: Google Drive (espera credenciales OAuth del usuario) y bajar la memoria del índice.
 
 Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`, `docs/SETUP.md`, `docs/CHANGELOG.md`.
 
@@ -33,6 +33,7 @@ Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, 
 - **Arquitectura por dominio**: Rust separado en módulos (`scanner`, `index`, `organizer`, `system`, `commands`); React separado por features (`src/features/<feature>`).
 - **Buenas prácticas y clean code**: funciones y módulos pequeños con una sola responsabilidad, nombres claros, sin código muerto, tipos explícitos en los límites (comandos Rust y API de la interfaz).
 - Nunca borrar archivos del usuario de forma permanente: siempre a la Papelera.
+- **Nada pesado en el hilo de la ventana**: todo comando de Tauri que pueda tardar es `async` y usa `commands::in_background` o `with_index`.
 
 ## Stack
 
