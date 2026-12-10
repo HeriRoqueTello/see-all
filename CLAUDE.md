@@ -66,7 +66,9 @@ cd src-tauri; cargo check   # chequeo rápido del motor Rust
 cd src-tauri; cargo test --lib   # tests del motor
 ```
 
-Requisitos de Windows: ver `docs/SETUP.md`.
+Requisitos de Windows: ver `docs/SETUP.md`. Publicar versiones: ver `docs/RELEASING.md`.
+
+Repositorio: https://github.com/HeriRoqueTello/see-all (público). La clave privada de firma vive en `%USERPROFILE%\.tauri\see-all.key` y nunca se sube.
 
 ## Estructura
 

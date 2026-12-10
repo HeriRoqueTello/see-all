@@ -1,4 +1,5 @@
-import { FolderInput, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
+import { CloudDownload, FolderInput, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
+import { UpdatesSection } from "@/features/updates/UpdatesSection";
 import { PageHeader, SegmentedControl, Toggle, type SegmentOption } from "@/design-system";
 import type { Theme } from "@/shared/api/types";
 import { Page } from "@/shared/components/Page";
@@ -24,6 +25,14 @@ export function SettingsPage() {
   return (
     <Page>
       <PageHeader eyebrow="Ajustes" title="Preferencias" description="Los cambios se guardan solos." />
+
+      <SettingsSection
+        icon={CloudDownload}
+        title="Actualizaciones"
+        description="Las versiones nuevas se publican en GitHub y se instalan desde aquí."
+      >
+        <UpdatesSection />
+      </SettingsSection>
 
       <SettingsSection icon={Palette} title="Apariencia" description="Tema de la interfaz.">
         <SegmentedControl options={THEMES} value={settings.theme} onChange={(theme) => void update({ theme })} />

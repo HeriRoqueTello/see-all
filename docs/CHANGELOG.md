@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-09 (cuarta parte)
+
+### Agregado
+- Actualizaciones desde GitHub Releases: botón en Ajustes, revisión al abrir y reinicio automático.
+- Flujo de GitHub Actions que compila, firma y publica cada versión al subir una etiqueta `vX.Y.Z`.
+- Guía `docs/RELEASING.md`.
+
 ## 2026-12-09 (tercera parte)
 
 ### Agregado

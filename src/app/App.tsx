@@ -24,6 +24,7 @@ import { Sidebar } from "./layout/Sidebar";
 import { TitleBar } from "./layout/TitleBar";
 import { useNavigation, type RouteId } from "./navigation";
 import { useLaunchRequests } from "./useLaunchRequests";
+import { useUpdateStore } from "@/features/updates/updateStore";
 
 const PAGES: Record<RouteId, ComponentType> = {
   home: HomePage,
@@ -53,6 +54,7 @@ export function App() {
   useScanFeedback();
   usePaletteShortcut();
   useLaunchRequests();
+  useStartupUpdateCheck();
 
   return (
     <div className="relative flex h-full">
@@ -114,5 +116,24 @@ function useAutoOrganizeFeedback() {
       useScanStore.getState().markIndexChanged();
     });
     return () => void unlisten.then((dispose) => dispose());
+  }, []);
+}
+
+const UPDATE_CHECK_DELAY_MS = 6000;
+
+/** Revisa en silencio si hay versión nueva poco después de abrir la app y avisa con un botón. */
+function useStartupUpdateCheck() {
+  useEffect(() => {
+    const timer = window.setTimeout(async () => {
+      await useUpdateStore.getState().checkForUpdates(true);
+      const { status, update } = useUpdateStore.getState();
+      if (status === "available" && update) {
+        toast.success(`Hay una versión nueva: ${update.version}`, "Puedes instalarla desde Ajustes.", {
+          label: "Ver",
+          onClick: () => useNavigation.getState().navigate("settings"),
+        });
+      }
+    }, UPDATE_CHECK_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 }

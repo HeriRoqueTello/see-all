@@ -142,6 +142,13 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - **Arrastrar y soltar**: una carpeta sobre la ventana ofrece Escanear u Ordenar; un archivo abre la vista previa.
 - **Aviso de escaneo viejo**: si el escaneo guardado tiene más de 3 días aparece un aviso con "Volver a escanear".
 
+## Actualizaciones
+
+- Ajustes > Actualizaciones muestra la versión instalada y el botón **Buscar actualizaciones**.
+- Si hay una versión nueva muestra sus notas y **Descargar e instalar** con barra de progreso; al terminar la app se reinicia sola.
+- Al abrir la app se revisa en silencio a los pocos segundos y, si hay versión nueva, aparece un aviso con botón "Ver".
+- Las versiones vienen de los Releases de GitHub y están firmadas: la app rechaza paquetes que no estén firmados con la clave del proyecto. Cómo publicar: `docs/RELEASING.md`.
+
 ## Ajustes
 
 - **Apariencia**: tema oscuro o claro. Se aplica al instante y se guarda.
