@@ -6,7 +6,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 
 - Panel lateral de vidrio que se abre con el ícono del ojo, con `Espacio` en las tablas, desde Ctrl+K, el Mapa o el Dashboard.
 - Muestra imágenes, videos (con controles), audio, PDF (visor de Edge) y texto o código (primeros 64 KB). Para otros tipos indica que no hay vista previa.
-- Detalles: tamaño, fecha de modificación y creación, carpeta con botón para copiar la ruta.
+- Detalles: tamaño, fecha de modificación y creación, carpeta con botón para copiar la ruta. En fotos, también fecha de toma, cámara y resolución (EXIF).
 - Acciones: **Abrir** (botón principal), mostrar en el Explorador, **Renombrar**, **Mover a…** y Papelera.
 - **Mover a…** también está en la barra de selección de las tablas y de Duplicados. Si el destino está en otro disco copia y luego borra el original. Si ya existe un archivo con el mismo nombre agrega "(1)".
 - **Renombrar** (también con `F2`) selecciona el nombre sin la extensión y rechaza caracteres inválidos de Windows.
@@ -80,6 +80,18 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - En cada grupo la copia más antigua va primero con la etiqueta "Más antiguo".
 - "Marcar copias" selecciona todas menos la más antigua de cada grupo, para mandarlas a la Papelera en un paso.
 
+## Fotos parecidas
+
+- Analiza las imágenes del escaneo (JPG, PNG, WebP, BMP, GIF de más de 20 KB; hasta 60.000, las más pesadas primero).
+- Huella perceptual dHash de 64 bits; dos fotos son parecidas si difieren en 6 bits o menos. Encuentra la misma foto en otro tamaño o formato, ráfagas y ediciones leves.
+- En cada grupo la de mayor resolución va primero con "Mejor calidad". "Marcar las de menor calidad" selecciona el resto.
+- Progreso, cancelación y la búsqueda sigue aunque cambies de pantalla. Mover a… y Papelera desde la barra de selección.
+
+## Historial de espacio
+
+- Cada escaneo guarda un resumen (total, archivos y las 300 carpetas más pesadas) en `scan-history.json`, hasta 60 por carpeta raíz.
+- En el Dashboard, "Evolución del espacio" muestra una gráfica de área con cruz y tooltip, cuánto cambió desde el escaneo anterior y las carpetas que más crecieron o bajaron (priorizando la más específica: si casi todo el crecimiento de una carpeta viene de una subcarpeta, se muestra la subcarpeta).
+
 ## Limpieza
 
 - Analiza el último escaneo y agrupa lo que suele sobrar. Se recalcula cada vez que cambia el índice.
@@ -109,7 +121,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Solo mira el primer nivel de la carpeta (los archivos sueltos).
 - Carpetas destino: Imágenes, Videos, Audio, Documentos, Hojas y presentaciones, Comprimidos, Instaladores, Código, Fuentes, Otros.
 - Opciones:
-  - **Subcarpetas por fecha**: usa la fecha de modificación, por ejemplo `Imágenes/2026/12`.
+  - **Subcarpetas por fecha**: usa la fecha de modificación, por ejemplo `Imágenes/2026/12`. Las fotos usan la fecha en que se tomaron (EXIF) si la tienen.
   - **Mover también las carpetas**: las subcarpetas existentes van a `Carpetas`. Las carpetas destino creadas por la app nunca se mueven.
 - Vista previa: tarjetas por destino con cantidad y tamaño, y lista por grupo donde se puede desmarcar un archivo o un grupo entero y cambiar la categoría de cada archivo.
 - Si el nombre ya existe en el destino se marca "Se renombrará" y queda como `nombre (1).ext`.

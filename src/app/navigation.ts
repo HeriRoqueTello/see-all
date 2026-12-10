@@ -3,6 +3,7 @@ import {
   Copy,
   FolderInput,
   FolderSearch,
+  Images,
   LayoutDashboard,
   Map,
   Package,
@@ -22,6 +23,7 @@ export type RouteId =
   | "heavy"
   | "unused"
   | "duplicates"
+  | "similar"
   | "cleanup"
   | "organizer"
   | "programs"
@@ -53,6 +55,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "heavy", label: "Pesados", icon: Weight, section: "analyze", requiresScan: true },
   { id: "unused", label: "Sin usar", icon: Clock4, section: "analyze", requiresScan: true },
   { id: "duplicates", label: "Duplicados", icon: Copy, section: "analyze", requiresScan: true },
+  { id: "similar", label: "Fotos parecidas", icon: Images, section: "analyze", requiresScan: true },
   { id: "organizer", label: "Ordenar carpeta", icon: FolderInput, section: "act", requiresScan: false },
   { id: "cleanup", label: "Limpieza", icon: Sparkles, section: "act", requiresScan: true },
   { id: "programs", label: "Programas", icon: Package, section: "act", requiresScan: false },

@@ -21,7 +21,7 @@ import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
 import { formatBytes, formatDuration, formatNumber } from "@/shared/lib/format";
 import { DuplicateGroupCard } from "./components/DuplicateGroupCard";
-import { useDuplicatesStore } from "./duplicatesStore";
+import { removeDuplicateFiles, useDuplicatesStore } from "./duplicatesStore";
 
 const MB = 1024 ** 2;
 const PAGE_SIZE = 40;
@@ -112,7 +112,6 @@ function SearchProgress() {
 
 function DuplicateResults() {
   const report = useDuplicatesStore((state) => state.report)!;
-  const removeFiles = useDuplicatesStore((state) => state.removeFiles);
   const selection = useSelection(getPath);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const selectedBytes = selection.items.reduce((sum, file) => sum + file.size, 0);
@@ -169,13 +168,13 @@ function DuplicateResults() {
           onMove={() =>
             void moveToFolder(selection.items.map(getPath)).then((moved) => {
               if (!moved) return;
-              removeFiles(selection.items.map(getPath));
+              removeDuplicateFiles(selection.items.map(getPath));
               selection.clear();
             })
           }
           onTrash={() =>
             fileActions.trash(selection.items, (trashed) => {
-              removeFiles(trashed);
+              removeDuplicateFiles(trashed);
               selection.clear();
             })
           }

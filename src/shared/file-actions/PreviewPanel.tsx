@@ -89,6 +89,13 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
         {info && (
           <dl className="mt-5 grid grid-cols-[110px_1fr] gap-y-2.5 text-[13px]">
             {info.kind !== "folder" && <Detail label="Tamaño">{formatBytes(info.size)}</Detail>}
+            {info.photo?.takenAt && <Detail label="Tomada">{formatDate(info.photo.takenAt)}</Detail>}
+            {info.photo?.camera && <Detail label="Cámara">{info.photo.camera}</Detail>}
+            {info.photo?.width && info.photo.height && (
+              <Detail label="Resolución">
+                {info.photo.width}×{info.photo.height}
+              </Detail>
+            )}
             <Detail label="Modificado">{formatDate(info.modified)}</Detail>
             <Detail label="Creado">{formatDate(info.created)}</Detail>
             <Detail label="Carpeta">
