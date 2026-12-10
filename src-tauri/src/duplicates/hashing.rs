@@ -24,9 +24,23 @@ pub fn partial_hash(path: &Path, size: u64) -> io::Result<String> {
     Ok(hasher.finalize().to_hex().to_string())
 }
 
+/// Abre el archivo avisando a Windows que se va a leer de corrido una sola vez: lee por adelantado
+/// y no llena la caché del sistema con datos que no se van a volver a usar.
+fn open_sequential(path: &Path) -> io::Result<File> {
+    let mut options = std::fs::OpenOptions::new();
+    options.read(true);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_SEQUENTIAL_SCAN;
+        options.custom_flags(FILE_FLAG_SEQUENTIAL_SCAN);
+    }
+    options.open(path)
+}
+
 /// Hash de todo el contenido. Suma lo leído en `progress` y se detiene si se cancela.
 pub fn full_hash(path: &Path, progress: &AtomicU64, cancel: &AtomicBool) -> io::Result<String> {
-    let mut file = File::open(path)?;
+    let mut file = open_sequential(path)?;
     let mut hasher = blake3::Hasher::new();
     let mut buffer = vec![0u8; FULL_BUFFER];
 

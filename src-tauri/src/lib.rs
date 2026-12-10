@@ -7,6 +7,7 @@ mod history;
 mod i18n;
 mod index;
 mod jobs;
+mod logging;
 mod media;
 mod model;
 mod organizer;
@@ -18,12 +19,19 @@ mod watcher;
 mod workflows;
 
 use desktop::launch::{self, LaunchRequest, EVENT_LAUNCH_REQUEST, MINIMIZED_FLAG};
-use desktop::{show_main_window, MAIN_WINDOW};
+use desktop::show_main_window;
 use state::AppState;
-use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use tauri::{AppHandle, Emitter, Manager, RunEvent};
+
+/// Administrador de memoria más rápido que el de Windows cuando muchos hilos crean y liberan
+/// millones de textos a la vez, como durante el escaneo.
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 pub fn run() {
-    tauri::Builder::default()
+    system::priority::configure_worker_pool();
+
+    let app = tauri::Builder::default()
         // Debe ir primero: si la app ya está abierta, le pasa los argumentos y cierra la nueva
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             show_main_window(app);
@@ -42,19 +50,10 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let data_dir = app.path().app_data_dir()?;
+            logging::init(&data_dir);
             app.manage(AppState::new(&data_dir));
             start_desktop_integration(app.handle())?;
             Ok(())
-        })
-        .on_window_event(|window, event| {
-            // Con "cerrar a la bandeja" la ventana se oculta en vez de cerrarse
-            if let WindowEvent::CloseRequested { api, .. } = event {
-                let close_to_tray = window.state::<AppState>().settings.read().close_to_tray;
-                if close_to_tray && window.label() == MAIN_WINDOW {
-                    api.prevent_close();
-                    let _ = window.hide();
-                }
-            }
         })
         .invoke_handler(tauri::generate_handler![
             commands::scan::start_scan,
@@ -94,8 +93,18 @@ pub fn run() {
             commands::system::list_programs,
             commands::system::uninstall_program,
         ])
-        .run(tauri::generate_context!())
+        .build(tauri::generate_context!())
         .expect("no se pudo iniciar la aplicación");
+
+    app.run(|app, event| {
+        // Con "cerrar a la bandeja" la ventana se destruye (libera cientos de MB del navegador interno)
+        // pero el motor sigue vivo en la bandeja. "Salir" del menú de la bandeja pide un código y sí cierra.
+        if let RunEvent::ExitRequested { code: None, api, .. } = event {
+            if app.state::<AppState>().settings.read().close_to_tray {
+                api.prevent_exit();
+            }
+        }
+    });
 }
 
 /// Bandeja, índice guardado, ajustes del sistema, avisos de disco y pedido de apertura inicial.
@@ -109,7 +118,7 @@ fn start_desktop_integration(app: &AppHandle) -> tauri::Result<()> {
     desktop::apply_system_settings(app);
     desktop::disk_monitor::start(app);
 
-    // Al iniciar con Windows arranca oculto; en cualquier otro caso se muestra
+    // Al iniciar con Windows arranca solo en la bandeja, sin crear la ventana; en cualquier otro caso se muestra
     if !launch::started_minimized(&args) {
         show_main_window(app);
     }

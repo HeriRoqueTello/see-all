@@ -1,8 +1,8 @@
-import { Database, Search, Trash2 } from "lucide-react";
+import { Database, Search, Trash2, TriangleAlert } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button, Card, Checkbox, cn, fadeUpItem, SkeletonRows, staggerContainer, toast } from "@/design-system";
+import { Badge, Button, Card, Checkbox, cn, fadeUpItem, SkeletonRows, staggerContainer, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { AppCache } from "@/shared/api/types";
 import { fileActions } from "@/shared/file-actions";
@@ -79,7 +79,17 @@ export function AppCachesCard() {
               >
                 <Checkbox checked={selection.isSelected(cache)} onChange={() => selection.toggle(cache)} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{cache.app}</p>
+                  <p className="flex items-center gap-2 font-medium">
+                    {cache.app}
+                    {cache.running && (
+                      <span title={t("caches.runningHint", { app: cache.app })}>
+                        <Badge tone="warning">
+                          <TriangleAlert size={11} />
+                          {t("caches.running")}
+                        </Badge>
+                      </span>
+                    )}
+                  </p>
                   <p className="truncate text-[11px] text-subtle" title={cache.path}>
                     {cache.path}
                   </p>

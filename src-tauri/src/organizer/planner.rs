@@ -52,6 +52,9 @@ pub fn plan(request: &OrganizeRequest, rules: &[OrganizeRule]) -> AppResult<Orga
     if !folder.is_dir() {
         return Err(AppError::new(i18n::folder_missing(&folder.display().to_string())));
     }
+    if crate::system::is_protected(folder) {
+        return Err(AppError::new(i18n::t(i18n::Msg::ProtectedPath)));
+    }
 
     let overrides = request.selection.as_ref().map(|selection| {
         selection

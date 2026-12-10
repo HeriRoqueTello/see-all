@@ -61,7 +61,7 @@ pub fn sync_downloads_watcher(app: &AppHandle) {
     let Ok(folder) = app.path().download_dir() else { return };
     match start(app.clone(), folder) {
         Ok(watcher) => *slot = Some(watcher),
-        Err(error) => eprintln!("no se pudo vigilar Descargas: {error}"),
+        Err(error) => tracing::warn!("no se pudo vigilar Descargas: {error}"),
     }
 }
 

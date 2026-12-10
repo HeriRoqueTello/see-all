@@ -1,7 +1,9 @@
 use rayon::prelude::*;
 use serde::Serialize;
 use std::fs;
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
+use sysinfo::{ProcessesToUpdate, System};
 
 /// Una carpeta de caché de una aplicación conocida.
 #[derive(Serialize)]
@@ -11,7 +13,21 @@ pub struct AppCache {
     pub path: String,
     pub size: u64,
     pub files: u64,
+    /// La aplicación está abierta: limpiar su caché ahora puede fallar o dañar sus datos
+    pub running: bool,
 }
+
+/// Proceso de cada aplicación, para saber si está abierta antes de limpiar su caché.
+const APP_PROCESSES: [(&str, &str); 8] = [
+    ("Google Chrome", "chrome.exe"),
+    ("Microsoft Edge", "msedge.exe"),
+    ("Brave", "brave.exe"),
+    ("Firefox", "firefox.exe"),
+    ("Discord", "discord.exe"),
+    ("Slack", "slack.exe"),
+    ("Visual Studio Code", "code.exe"),
+    ("Spotify", "spotify.exe"),
+];
 
 /// Dónde guarda caché cada aplicación. `*` significa "cada perfil" (cada subcarpeta).
 const CACHE_LOCATIONS: [(&str, &str, &str); 22] = [
@@ -41,6 +57,7 @@ const CACHE_LOCATIONS: [(&str, &str, &str); 22] = [
 
 /// Busca las cachés que existen en este equipo y mide cuánto ocupan.
 pub fn find_app_caches() -> Vec<AppCache> {
+    let running = running_apps();
     let mut caches: Vec<AppCache> = CACHE_LOCATIONS
         .par_iter()
         .flat_map_iter(|(app, base_var, pattern)| {
@@ -49,13 +66,35 @@ pub fn find_app_caches() -> Vec<AppCache> {
         })
         .map(|(app, path)| {
             let (size, files) = folder_size(&path);
-            AppCache { app: (*app).to_owned(), path: path.to_string_lossy().into_owned(), size, files }
+            AppCache {
+                app: (*app).to_owned(),
+                path: path.to_string_lossy().into_owned(),
+                size,
+                files,
+                running: running.contains(*app),
+            }
         })
         .filter(|cache| cache.size > 0)
         .collect();
 
     caches.sort_unstable_by(|a, b| b.size.cmp(&a.size));
     caches
+}
+
+/// Aplicaciones conocidas que están abiertas en este momento.
+fn running_apps() -> HashSet<&'static str> {
+    let mut system = System::new();
+    system.refresh_processes(ProcessesToUpdate::All, true);
+    let processes: HashSet<String> = system
+        .processes()
+        .values()
+        .map(|process| process.name().to_string_lossy().to_lowercase())
+        .collect();
+    APP_PROCESSES
+        .iter()
+        .filter(|(_, exe)| processes.contains(*exe))
+        .map(|(app, _)| *app)
+        .collect()
 }
 
 /// Resuelve un patrón con `*` (un nivel de subcarpetas) a las rutas que existen.

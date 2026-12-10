@@ -4,6 +4,7 @@ use crate::index::{snapshot, Summary};
 use crate::model::now_unix_seconds;
 use crate::scanner;
 use crate::state::{save_index_in_background, AppState};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter, Manager, State};
@@ -25,16 +26,21 @@ pub fn start_scan(app: AppHandle, state: State<'_, AppState>, root: String) -> A
     let cancel = state.cancel_scan.clone();
 
     std::thread::spawn(move || {
-        let result = scanner::scan(&PathBuf::from(&root), &excluded, &cancel, |progress| {
-            let _ = app.emit(EVENT_PROGRESS, progress);
-        });
+        crate::system::priority::enter_background_mode();
+        // Un error inesperado no debe dejar el escaneo marcado como "en curso" para siempre
+        let result = catch_unwind(AssertUnwindSafe(|| {
+            scanner::scan(&PathBuf::from(&root), &excluded, &cancel, |progress| {
+                let _ = app.emit(EVENT_PROGRESS, progress);
+            })
+        }))
+        .unwrap_or_else(|_| Err(AppError::new(t(Msg::UnexpectedError))));
 
         match result {
             Ok(index) => {
                 let summary = index.summary(now_unix_seconds());
                 let state = app.state::<AppState>();
                 if let Err(error) = state.history.lock().record(&index) {
-                    eprintln!("no se pudo guardar el historial: {error:?}");
+                    tracing::warn!("no se pudo guardar el historial: {error:?}");
                 }
                 *state.index.write() = Some(index);
                 let _ = app.emit(EVENT_DONE, summary);

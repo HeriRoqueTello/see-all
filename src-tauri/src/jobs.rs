@@ -1,6 +1,7 @@
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};
 use serde::Serialize;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use tauri::{AppHandle, Emitter};
@@ -36,10 +37,14 @@ where
     let cancel = flags.cancel.clone();
 
     std::thread::spawn(move || {
+        crate::system::priority::enter_background_mode();
         let emit_progress = |progress: P| {
             let _ = app.emit(&format!("{prefix}://progress"), progress);
         };
-        match work(&cancel, &emit_progress) {
+        // Un error inesperado no debe dejar la tarea marcada como "corriendo" para siempre
+        let outcome = catch_unwind(AssertUnwindSafe(|| work(&cancel, &emit_progress)))
+            .unwrap_or_else(|_| Err(AppError::new(t(Msg::UnexpectedError))));
+        match outcome {
             Ok(result) => {
                 let _ = app.emit(&format!("{prefix}://done"), result);
             }

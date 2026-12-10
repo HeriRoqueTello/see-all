@@ -8,18 +8,31 @@ pub mod tray;
 
 use crate::state::AppState;
 use crate::watcher::sync_downloads_watcher;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, WebviewWindow, WebviewWindowBuilder};
 use tauri_plugin_autostart::ManagerExt as AutostartExt;
 use tauri_plugin_notification::NotificationExt;
 
 pub const MAIN_WINDOW: &str = "main";
 
-/// Muestra la ventana principal, la restaura si estaba minimizada y le da el foco.
+/// Muestra la ventana principal (la crea si se había cerrado a la bandeja), la restaura y le da el foco.
 pub fn show_main_window(app: &AppHandle) {
-    if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
+    let window = app.get_webview_window(MAIN_WINDOW).or_else(|| create_main_window(app));
+    if let Some(window) = window {
         let _ = window.show();
         let _ = window.unminimize();
         let _ = window.set_focus();
+    }
+}
+
+/// Crea la ventana principal con la configuración de `tauri.conf.json`.
+fn create_main_window(app: &AppHandle) -> Option<WebviewWindow> {
+    let config = app.config().app.windows.iter().find(|window| window.label == MAIN_WINDOW)?.clone();
+    match WebviewWindowBuilder::from_config(app, &config).and_then(|builder| builder.build()) {
+        Ok(window) => Some(window),
+        Err(error) => {
+            tracing::error!("no se pudo crear la ventana: {error}");
+            None
+        }
     }
 }
 
@@ -43,12 +56,12 @@ pub fn apply_system_settings(app: &AppHandle) {
     if autolaunch.is_enabled().unwrap_or(false) != settings.start_with_windows {
         let result = if settings.start_with_windows { autolaunch.enable() } else { autolaunch.disable() };
         if let Err(error) = result {
-            eprintln!("no se pudo cambiar el inicio con Windows: {error}");
+            tracing::warn!("no se pudo cambiar el inicio con Windows: {error}");
         }
     }
 
     if let Err(error) = context_menu::set_enabled(settings.explorer_context_menu) {
-        eprintln!("no se pudo cambiar el menú contextual: {error}");
+        tracing::warn!("no se pudo cambiar el menú contextual: {error}");
     }
 
     sync_downloads_watcher(app);

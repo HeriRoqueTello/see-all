@@ -56,7 +56,9 @@
     "none": "No encontré cachés de apps conocidas.",
     "error": "No se pudieron buscar las cachés",
     "cleanSize": "Limpiar {{size}}",
-    "cleanSelected": "Limpiar seleccionadas"
+    "cleanSelected": "Limpiar seleccionadas",
+    "running": "Abierta",
+    "runningHint": "{{app}} está abierta. Ciérrala antes de limpiar: si no, algunos archivos no se podrán borrar o la app podría perder datos."
   },
   "recycleBin": {
     "title": "Papelera de reciclaje",

@@ -56,7 +56,9 @@
     "none": "I didn't find caches from known apps.",
     "error": "Couldn't search for caches",
     "cleanSize": "Clean {{size}}",
-    "cleanSelected": "Clean selected"
+    "cleanSelected": "Clean selected",
+    "running": "Open",
+    "runningHint": "{{app}} is open. Close it before cleaning: otherwise some files can't be deleted or the app could lose data."
   },
   "recycleBin": {
     "title": "Recycle Bin",

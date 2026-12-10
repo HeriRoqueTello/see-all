@@ -67,6 +67,8 @@ pub enum Msg {
     ContextScan,
     ContextOrganize,
     ContextScanHere,
+    ProtectedPath,
+    UnexpectedError,
 }
 
 /// Texto de `msg` en el idioma actual.
@@ -142,6 +144,16 @@ fn texts(msg: Msg) -> [&'static str; 3] {
         ],
         Msg::TrayOpen => ["Abrir See All", "Open See All", "Abrir o See All"],
         Msg::TrayQuit => ["Salir", "Quit", "Sair"],
+        Msg::ProtectedPath => [
+            "Es una carpeta del sistema o de programas: See All no la toca para no romper Windows.",
+            "It's a system or program folder: See All won't touch it so Windows doesn't break.",
+            "É uma pasta do sistema ou de programas: o See All não mexe nela para não quebrar o Windows.",
+        ],
+        Msg::UnexpectedError => [
+            "Ocurrió un error inesperado. Quedó registrado en el log de la app.",
+            "Something unexpected went wrong. It was saved in the app log.",
+            "Ocorreu um erro inesperado. Ficou registrado no log do app.",
+        ],
         Msg::ContextScan => ["Analizar con See All", "Analyze with See All", "Analisar com o See All"],
         Msg::ContextOrganize => ["Ordenar con See All", "Organize with See All", "Organizar com o See All"],
         Msg::ContextScanHere => [

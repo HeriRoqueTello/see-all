@@ -316,6 +316,8 @@ export interface AppCache {
   path: string;
   size: number;
   files: number;
+  /** La aplicación está abierta */
+  running: boolean;
 }
 
 export interface RecycleBinInfo {

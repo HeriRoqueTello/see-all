@@ -80,7 +80,7 @@ pub fn save_index_in_background(app: &AppHandle) {
         let guard = state.index.read();
         if let Some(index) = guard.as_ref() {
             if let Err(error) = snapshot::save(index, &state.paths.snapshot) {
-                eprintln!("no se pudo guardar el índice: {error:?}");
+                tracing::warn!("no se pudo guardar el índice: {error:?}");
             }
         }
     });

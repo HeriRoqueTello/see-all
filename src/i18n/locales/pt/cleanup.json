@@ -56,7 +56,9 @@
     "none": "Não encontrei caches de aplicativos conhecidos.",
     "error": "Não foi possível buscar os caches",
     "cleanSize": "Limpar {{size}}",
-    "cleanSelected": "Limpar selecionados"
+    "cleanSelected": "Limpar selecionados",
+    "running": "Aberto",
+    "runningHint": "{{app}} está aberto. Feche antes de limpar: senão alguns arquivos não poderão ser apagados ou o app pode perder dados."
   },
   "recycleBin": {
     "title": "Lixeira",

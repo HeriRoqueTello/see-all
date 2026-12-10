@@ -22,7 +22,8 @@
         "visible": false,
         "decorations": false,
         "shadow": true,
-        "backgroundColor": "#11111C"
+        "backgroundColor": "#11111C",
+        "create": false
       }
     ],
     "security": {
