@@ -101,12 +101,6 @@ impl Index {
         *self.query_cache.get_mut() = QueryCache::default();
     }
 
-    /// Recalcula lo que no se guarda en disco después de cargar un snapshot.
-    fn refresh_derived(&mut self) {
-        for file in &mut self.files {
-            file.refresh_derived();
-        }
-    }
 }
 
 #[cfg(test)]
@@ -115,12 +109,8 @@ mod tests {
     use crate::model::{Category, FileEntry};
 
     fn entry(path: &str) -> FileEntry {
-        let name = Path::new(path).file_name().unwrap().to_string_lossy().into_owned();
         FileEntry {
             path: path.into(),
-            name_lower: name.to_lowercase(),
-            name,
-            extension: String::new(),
             size: 10,
             modified: 0,
             accessed: 0,
@@ -151,7 +141,7 @@ mod tests {
         index.apply_moves(&[("C:\\r\\a.txt".into(), "C:\\r\\Docs\\a (1).txt".into())]);
 
         assert_eq!(index.files[0].path, "C:\\r\\Docs\\a (1).txt");
-        assert_eq!(index.files[0].name, "a (1).txt");
+        assert_eq!(index.files[0].name(), "a (1).txt");
         assert_eq!(index.files[1].path, "C:\\r\\b.txt");
     }
 

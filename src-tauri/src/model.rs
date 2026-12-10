@@ -88,12 +88,12 @@ impl Category {
 }
 
 /// Un archivo leído durante el escaneo. Las fechas van en segundos Unix.
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+/// Solo guarda la ruta: el nombre y la extensión se leen de ella cuando hacen falta. Con millones
+/// de archivos, guardarlos aparte (más una copia en minúsculas) costaba cientos de MB de RAM.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(from = "StoredFileEntry")]
 pub struct FileEntry {
     pub path: String,
-    pub name: String,
-    pub extension: String,
     pub size: u64,
     pub modified: i64,
     pub accessed: i64,
@@ -101,10 +101,7 @@ pub struct FileEntry {
     pub category: Category,
     pub hidden: bool,
     /// Vive en el celular vinculado o en la nube: leerlo lo descarga primero
-    #[serde(default)]
     pub online: bool,
-    #[serde(skip)]
-    pub name_lower: String,
 }
 
 impl FileEntry {
@@ -113,20 +110,102 @@ impl FileEntry {
         self.modified.max(self.accessed)
     }
 
-    /// Cambia la ruta del archivo y recalcula los campos que dependen del nombre.
-    pub fn relocate(&mut self, new_path: String) {
-        self.name = std::path::Path::new(&new_path)
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
-        self.path = new_path;
-        self.refresh_derived();
+    /// Nombre del archivo con su extensión (lo que va después de la última barra).
+    pub fn name(&self) -> &str {
+        self.path.rsplit(['\\', '/']).next().unwrap_or(&self.path)
     }
 
-    /// Recalcula los campos que no se guardan en disco.
-    pub fn refresh_derived(&mut self) {
-        self.name_lower = self.name.to_lowercase();
+    /// Extensión tal como está escrita, sin punto. Vacía si no tiene.
+    pub fn extension(&self) -> &str {
+        let name = self.name();
+        match name.rsplit_once('.') {
+            Some((stem, extension)) if !stem.is_empty() => extension,
+            _ => "",
+        }
     }
+
+    /// Compara la extensión sin importar mayúsculas (`ext` en minúsculas y sin punto).
+    pub fn has_extension(&self, ext: &str) -> bool {
+        self.extension().eq_ignore_ascii_case(ext)
+    }
+
+    /// Cambia la ruta del archivo (después de moverlo o renombrarlo).
+    pub fn relocate(&mut self, new_path: String) {
+        self.path = new_path;
+    }
+}
+
+/// La interfaz y el snapshot reciben también el nombre y la extensión, en el mismo formato de siempre.
+impl Serialize for FileEntry {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut state = serializer.serialize_struct("FileEntry", 10)?;
+        state.serialize_field("path", &self.path)?;
+        state.serialize_field("name", self.name())?;
+        state.serialize_field("extension", &self.extension().to_ascii_lowercase())?;
+        state.serialize_field("size", &self.size)?;
+        state.serialize_field("modified", &self.modified)?;
+        state.serialize_field("accessed", &self.accessed)?;
+        state.serialize_field("created", &self.created)?;
+        state.serialize_field("category", &self.category)?;
+        state.serialize_field("hidden", &self.hidden)?;
+        state.serialize_field("online", &self.online)?;
+        state.end()
+    }
+}
+
+/// Forma en la que se guarda un archivo en el snapshot (igual desde la versión 0.3.0).
+/// El nombre y la extensión se leen y se descartan porque salen de la ruta.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct StoredFileEntry {
+    path: String,
+    #[serde(default)]
+    name: serde::de::IgnoredAny,
+    #[serde(default)]
+    extension: serde::de::IgnoredAny,
+    size: u64,
+    modified: i64,
+    accessed: i64,
+    created: i64,
+    category: Category,
+    hidden: bool,
+    #[serde(default)]
+    online: bool,
+}
+
+impl From<StoredFileEntry> for FileEntry {
+    fn from(stored: StoredFileEntry) -> Self {
+        let _ = (stored.name, stored.extension);
+        Self {
+            path: stored.path,
+            size: stored.size,
+            modified: stored.modified,
+            accessed: stored.accessed,
+            created: stored.created,
+            category: stored.category,
+            hidden: stored.hidden,
+            online: stored.online,
+        }
+    }
+}
+
+/// Indica si `text` contiene `needle` sin importar mayúsculas. `needle` ya viene en minúsculas.
+/// Para nombres sin acentos compara byte a byte, sin crear textos nuevos.
+pub fn contains_ignore_case(text: &str, needle: &str) -> bool {
+    if needle.is_empty() {
+        return true;
+    }
+    if text.is_ascii() {
+        return needle.is_ascii()
+            && text.as_bytes().windows(needle.len()).any(|window| window.eq_ignore_ascii_case(needle.as_bytes()));
+    }
+    text.to_lowercase().contains(needle)
+}
+
+/// Orden alfabético sin importar mayúsculas, sin crear textos nuevos.
+pub fn cmp_ignore_case(a: &str, b: &str) -> std::cmp::Ordering {
+    a.chars().flat_map(char::to_lowercase).cmp(b.chars().flat_map(char::to_lowercase))
 }
 
 /// Tamaño acumulado de una carpeta (incluye subcarpetas).
@@ -217,5 +296,48 @@ mod tests {
     fn extracts_lowercase_extension() {
         assert_eq!(extension_of("Foto.JPG"), "jpg");
         assert_eq!(extension_of("sin_extension"), "");
+    }
+}
+
+#[cfg(test)]
+mod file_entry_tests {
+    use super::*;
+
+    fn file(path: &str) -> FileEntry {
+        FileEntry {
+            path: path.into(),
+            size: 1,
+            modified: 0,
+            accessed: 0,
+            created: 0,
+            category: Category::Other,
+            hidden: false,
+            online: false,
+        }
+    }
+
+    #[test]
+    fn reads_name_and_extension_from_the_path() {
+        assert_eq!(file("C:\\a\\Foto.JPG").name(), "Foto.JPG");
+        assert_eq!(file("C:\\a\\Foto.JPG").extension(), "JPG");
+        assert!(file("C:\\a\\Foto.JPG").has_extension("jpg"));
+        assert_eq!(file("C:\\a\\.gitignore").extension(), "");
+        assert_eq!(file("C:\\a\\LEEME").extension(), "");
+    }
+
+    #[test]
+    fn searches_and_sorts_ignoring_case() {
+        assert!(contains_ignore_case("Factura-MARZO.pdf", "marzo"));
+        assert!(contains_ignore_case("Canción Ñandú.mp3", "ñandú"));
+        assert!(!contains_ignore_case("foto.jpg", "ñ"));
+        assert_eq!(cmp_ignore_case("abc", "ABD"), std::cmp::Ordering::Less);
+    }
+
+    #[test]
+    fn interface_still_receives_name_and_extension() {
+        let json = serde_json::to_value(file("C:\\a\\Foto.JPG")).unwrap();
+        assert_eq!(json["name"], "Foto.JPG");
+        assert_eq!(json["extension"], "jpg");
+        assert_eq!(json["path"], "C:\\a\\Foto.JPG");
     }
 }

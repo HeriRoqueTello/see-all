@@ -114,7 +114,7 @@ fn build_group(kind: CleanupKind, mut items: Vec<CleanupItem>) -> CleanupGroup {
 fn file_item(file: &FileEntry) -> CleanupItem {
     CleanupItem {
         path: file.path.clone(),
-        name: file.name.clone(),
+        name: file.name().to_owned(),
         size: file.size,
         is_dir: false,
         last_used: file.last_used(),

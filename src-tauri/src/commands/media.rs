@@ -26,7 +26,7 @@ pub async fn start_similar(app: AppHandle) -> AppResult<()> {
                     && !file.hidden
                     && (include_online || !file.online)
                     && file.size >= MIN_IMAGE_BYTES
-                    && SUPPORTED_EXTENSIONS.contains(&file.extension.as_str())
+                    && SUPPORTED_EXTENSIONS.iter().any(|ext| file.has_extension(ext))
             })
             .cloned()
             .collect();

@@ -5,6 +5,7 @@
 ### Cambiado
 - Cada pantalla se carga recién cuando se abre: la app arranca con menos código.
 - Miniaturas de fotos en las tablas de archivos, Duplicados y Fotos parecidas. Fotos parecidas ya no carga cada foto en tamaño completo.
+- El índice ocupa bastante menos RAM: cada archivo guarda solo su ruta y el nombre, la extensión y la búsqueda sin mayúsculas se calculan al vuelo (unos 180 bytes menos por archivo, cerca de 800 MB menos con 4,4 millones).
 - Ordenar anota cada archivo apenas lo mueve: si la app se cierra o se corta la luz a mitad, al volver a abrir la operación aparece en el historial y se puede deshacer.
 - Ajustes > Datos de la app muestra cuánto ocupan las miniaturas y permite vaciarlas.
 - Duplicados ya no muestra hardlinks (el mismo archivo físico enlazado desde varias carpetas, como hace pnpm) como copias.

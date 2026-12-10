@@ -184,6 +184,10 @@ src/
 
 `system::is_protected` bloquea en el motor (no solo en la interfaz) raíces de disco, `SystemRoot`, `Program Files`, `ProgramData`, carpetas especiales de la raíz y la carpeta del usuario en sí. Lo usan la Papelera, mover, renombrar y el planificador de Ordenar.
 
+## Memoria del índice
+
+`FileEntry` guarda `path`, tamaño, tres fechas, categoría y dos banderas. Nombre y extensión salen de la ruta (`name()`, `extension()`, `has_extension()`); no hay campos derivados que recalcular al mover o cargar. Para comparar sin mayúsculas usar `model::contains_ignore_case` y `model::cmp_ignore_case`, nunca `to_lowercase()` por archivo.
+
 ## Ordenar a prueba de cortes
 
 `workflows::organize` abre un `PendingOperation` antes de mover y `executor::execute` le avisa cada movimiento. Al guardar la entrada en el historial, el registro se borra. `Journal::load` llama a `pending::recover`: si quedó un registro, lo convierte en una entrada (sin las carpetas creadas, que quedan vacías al deshacer).

@@ -43,7 +43,7 @@ impl Index {
         });
         let files = self.files.iter().filter(|file| is_child(&file.path)).map(|file| TreeNode {
             path: file.path.clone(),
-            name: file.name.clone(),
+            name: file.name().to_owned(),
             size: file.size,
             files: 1,
             is_dir: false,

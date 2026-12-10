@@ -202,12 +202,8 @@ mod tests {
     use std::fs;
 
     fn entry(path: &Path, size: u64, created: i64) -> FileEntry {
-        let name = path.file_name().unwrap().to_string_lossy().into_owned();
         FileEntry {
             path: path.to_string_lossy().into_owned(),
-            name_lower: name.to_lowercase(),
-            name,
-            extension: String::new(),
             size,
             modified: created,
             accessed: created,

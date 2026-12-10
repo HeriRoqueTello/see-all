@@ -176,12 +176,8 @@ mod tests {
     use image::{ImageBuffer, Rgb};
 
     fn entry(path: &Path) -> FileEntry {
-        let name = path.file_name().unwrap().to_string_lossy().into_owned();
         FileEntry {
             path: path.to_string_lossy().into_owned(),
-            name_lower: name.to_lowercase(),
-            name,
-            extension: "png".into(),
             size: 100,
             modified: 0,
             accessed: 0,

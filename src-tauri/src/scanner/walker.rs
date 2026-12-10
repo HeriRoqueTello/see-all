@@ -162,15 +162,12 @@ fn build_entry(entry: &DirEntry, metadata: &Metadata) -> FileEntry {
 
     FileEntry {
         online: is_online_only(metadata, &path),
-        path,
-        name_lower: name.to_lowercase(),
         category: Category::from_extension(&extension),
+        path,
         size: metadata.len(),
         modified: to_unix_seconds(metadata.modified()),
         accessed: to_unix_seconds(metadata.accessed()),
         created: to_unix_seconds(metadata.created()),
         hidden: is_hidden(metadata),
-        extension,
-        name,
     }
 }

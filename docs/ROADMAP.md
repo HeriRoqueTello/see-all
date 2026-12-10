@@ -81,7 +81,8 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Aviso de apps abiertas antes de limpiar cachés
 
 ## Fase 10: Memoria, datos y fotos (versión 0.5.0)
-- [ ] Índice compacto: cada carpeta guardada una sola vez
+- [x] Índice más liviano: cada archivo guarda solo su ruta (nombre, extensión y minúsculas se calculan)
+- [ ] Índice compacto: cada carpeta guardada una sola vez (siguiente paso de memoria)
 - [x] Deshacer a prueba de cortes (registro de la operación en curso)
 - [x] SQLite para la caché de miniaturas
 - [x] Miniaturas en Fotos parecidas, Duplicados y tablas de archivos (caché SQLite con tope de 200 MB)

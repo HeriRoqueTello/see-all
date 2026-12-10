@@ -18,9 +18,9 @@ pub fn write_csv(files: &[&FileEntry], destination: &Path) -> AppResult<usize> {
         writeln!(
             writer,
             "{},{},{},{},{},{},{}",
-            escape(&file.name),
+            escape(file.name()),
             escape(&file.path),
-            escape(&file.extension),
+            escape(&file.extension().to_ascii_lowercase()),
             serde_json::to_string(&file.category)?.trim_matches('"'),
             file.size,
             format_date(file.modified),

@@ -1,5 +1,5 @@
 use super::Index;
-use crate::model::{Category, FileEntry};
+use crate::model::{cmp_ignore_case, contains_ignore_case, Category, FileEntry};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
@@ -137,8 +137,8 @@ impl<'a> Filter<'a> {
             && file.size <= self.max_size
             && (self.categories.is_empty() || self.categories.contains(&file.category))
             && self.used_before.map_or(true, |limit| file.last_used() < limit)
-            && self.extension.as_ref().map_or(true, |ext| &file.extension == ext)
-            && (self.search.is_empty() || file.name_lower.contains(&self.search))
+            && self.extension.as_ref().map_or(true, |ext| file.has_extension(ext))
+            && contains_ignore_case(file.name(), &self.search)
     }
 }
 
@@ -146,8 +146,8 @@ fn sort_positions(positions: &mut [u32], files: &[FileEntry], key: SortKey, desc
     let compare = |a: &&FileEntry, b: &&FileEntry| -> Ordering {
         match key {
             SortKey::Size => a.size.cmp(&b.size),
-            SortKey::Name => a.name_lower.cmp(&b.name_lower),
-            SortKey::Extension => a.extension.cmp(&b.extension),
+            SortKey::Name => cmp_ignore_case(a.name(), b.name()),
+            SortKey::Extension => cmp_ignore_case(a.extension(), b.extension()),
             SortKey::Category => (a.category as u8).cmp(&(b.category as u8)),
             SortKey::Modified => a.modified.cmp(&b.modified),
             SortKey::Accessed => a.accessed.cmp(&b.accessed),

@@ -56,6 +56,9 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · FileEntry guarda solo la ruta
+Antes cada archivo tenía cuatro textos (ruta, nombre, nombre en minúsculas y extensión). Ahora `name()` y `extension()` cortan la ruta, la búsqueda usa `contains_ignore_case` (byte a byte para nombres ASCII, sin crear textos) y el orden usa `cmp_ignore_case`. El JSON para la interfaz y el formato del snapshot no cambian: `Serialize` agrega nombre y extensión, y al leer se descartan con `IgnoredAny`. Guardar cada carpeta una sola vez ahorraría más, pero toca todo el índice: queda como siguiente paso.
+
 ## 2026-12-09 · Deshacer a prueba de cortes sin migrar a SQLite
 El historial de Ordenar sigue en JSON. Durante cada operación se escribe `organize-in-progress.jsonl` (una línea por archivo movido, forzando la escritura al disco cada 25). Si la app arranca y el archivo existe, la operación se suma al historial. Es más simple que migrar el historial a SQLite y cubre el mismo caso.
 

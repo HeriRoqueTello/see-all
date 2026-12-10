@@ -41,9 +41,7 @@ pub fn load(file: &Path) -> Option<Index> {
     if snapshot.version != SNAPSHOT_VERSION {
         return None;
     }
-    let mut index = snapshot.index;
-    index.refresh_derived();
-    Some(index)
+    Some(snapshot.index)
 }
 
 #[cfg(test)]
@@ -58,8 +56,6 @@ mod tests {
             root: "C:\\raiz".into(),
             files: vec![FileEntry {
                 path: "C:\\raiz\\Foto.JPG".into(),
-                name: "Foto.JPG".into(),
-                extension: "jpg".into(),
                 size: 42,
                 modified: 1,
                 accessed: 2,
@@ -67,7 +63,6 @@ mod tests {
                 category: Category::Image,
                 hidden: false,
                 online: false,
-                name_lower: String::new(),
             }],
             dirs: Vec::new(),
             empty_dirs: Vec::new(),
@@ -81,7 +76,8 @@ mod tests {
         save(&index, &file).unwrap();
         let loaded = load(&file).unwrap();
         assert_eq!(loaded.files[0].size, 42);
-        assert_eq!(loaded.files[0].name_lower, "foto.jpg");
+        assert_eq!(loaded.files[0].name(), "Foto.JPG");
+        assert_eq!(loaded.files[0].extension(), "JPG");
         std::fs::remove_file(file).unwrap();
     }
 

@@ -53,26 +53,26 @@ impl CleanupContext {
 /// Archivos temporales: dentro de la carpeta temporal, con extensión temporal o bloqueos de Office ("~$").
 pub fn is_temp(file: &FileEntry, context: &CleanupContext) -> bool {
     file.path.to_lowercase().starts_with(&context.temp_dir)
-        || TEMP_EXTENSIONS.contains(&file.extension.as_str())
-        || file.name.starts_with("~$")
+        || TEMP_EXTENSIONS.iter().any(|ext| file.has_extension(ext))
+        || file.name().starts_with("~$")
 }
 
 /// Ejecutables disfrazados con doble extensión, o salvapantallas (.scr), que casi nunca son legítimos.
 pub fn is_suspicious(file: &FileEntry) -> bool {
-    if file.extension == "scr" {
+    if file.has_extension("scr") {
         return true;
     }
-    if !EXECUTABLE_EXTENSIONS.contains(&file.extension.as_str()) {
+    if !EXECUTABLE_EXTENSIONS.iter().any(|ext| file.has_extension(ext)) {
         return false;
     }
-    let stem = Path::new(&file.name).file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let stem = Path::new(file.name()).file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
     let inner = Path::new(&stem).extension().map(|e| e.to_string_lossy().into_owned()).unwrap_or_default();
     DISGUISE_EXTENSIONS.contains(&inner.as_str())
 }
 
 /// Logs que nadie toca hace más de un mes.
 pub fn is_log(file: &FileEntry, context: &CleanupContext) -> bool {
-    file.extension == "log" && context.is_stale(file.last_used())
+    file.has_extension("log") && context.is_stale(file.last_used())
 }
 
 /// Instaladores en Descargas sin usar hace más de un mes: normalmente ya se instalaron.
@@ -110,12 +110,9 @@ mod tests {
         CleanupContext::new(100 * SECONDS_PER_DAY, Path::new("C:\\Temp"), Some(Path::new("C:\\Users\\a\\Downloads")))
     }
 
-    fn file(path: &str, extension: &str, category: Category, last_used_day: i64) -> FileEntry {
+    fn file(path: &str, category: Category, last_used_day: i64) -> FileEntry {
         FileEntry {
             path: path.into(),
-            name: Path::new(path).file_name().unwrap().to_string_lossy().into_owned(),
-            name_lower: String::new(),
-            extension: extension.into(),
             size: 1,
             modified: last_used_day * SECONDS_PER_DAY,
             accessed: 0,
@@ -129,26 +126,26 @@ mod tests {
     #[test]
     fn detects_temp_files() {
         let ctx = context();
-        assert!(is_temp(&file("C:\\temp\\x.dat", "dat", Category::Other, 99), &ctx));
-        assert!(is_temp(&file("D:\\a\\~$informe.docx", "docx", Category::Document, 99), &ctx));
-        assert!(!is_temp(&file("D:\\a\\informe.docx", "docx", Category::Document, 99), &ctx));
+        assert!(is_temp(&file("C:\\temp\\x.dat", Category::Other, 99), &ctx));
+        assert!(is_temp(&file("D:\\a\\~$informe.docx", Category::Document, 99), &ctx));
+        assert!(!is_temp(&file("D:\\a\\informe.docx", Category::Document, 99), &ctx));
     }
 
     #[test]
     fn detects_disguised_executables() {
-        let suspicious = |name: &str, ext: &str| is_suspicious(&file(&format!("C:\\d\\{name}"), ext, Category::Installer, 1));
-        assert!(suspicious("factura.pdf.exe", "exe"));
-        assert!(suspicious("foto.jpg.scr", "scr"));
-        assert!(!suspicious("setup.exe", "exe"));
-        assert!(!suspicious("app.v2.exe", "exe"));
+        let suspicious = |name: &str| is_suspicious(&file(&format!("C:\\d\\{name}"), Category::Installer, 1));
+        assert!(suspicious("factura.pdf.exe"));
+        assert!(suspicious("foto.jpg.scr"));
+        assert!(!suspicious("setup.exe"));
+        assert!(!suspicious("app.v2.exe"));
     }
 
     #[test]
     fn detects_old_installers_only_in_downloads() {
         let ctx = context();
-        assert!(is_old_installer(&file("C:\\Users\\a\\Downloads\\setup.exe", "exe", Category::Installer, 10), &ctx));
-        assert!(!is_old_installer(&file("C:\\Users\\a\\Downloads\\setup.exe", "exe", Category::Installer, 95), &ctx));
-        assert!(!is_old_installer(&file("C:\\Programas\\setup.exe", "exe", Category::Installer, 10), &ctx));
+        assert!(is_old_installer(&file("C:\\Users\\a\\Downloads\\setup.exe", Category::Installer, 10), &ctx));
+        assert!(!is_old_installer(&file("C:\\Users\\a\\Downloads\\setup.exe", Category::Installer, 95), &ctx));
+        assert!(!is_old_installer(&file("C:\\Programas\\setup.exe", Category::Installer, 10), &ctx));
     }
 
     #[test]
