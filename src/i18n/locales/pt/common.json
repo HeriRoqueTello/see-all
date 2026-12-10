@@ -38,5 +38,145 @@
     "cleanup": "Limpeza",
     "programs": "Programas",
     "settings": "Configurações"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "reveal": "Mostrar no Explorador",
+    "rescan": "Varrer de novo"
+  },
+  "errors": {
+    "unexpected": "Ocorreu um erro inesperado"
+  },
+  "pickFolder": "Escolha uma pasta",
+  "app": {
+    "scanFailed": "A varredura não terminou",
+    "autoOrganized": "Organizei {{name}}",
+    "autoOrganizedBody": "Agora está em Downloads/{{destination}}",
+    "updateAvailable": "Há uma nova versão: {{version}}",
+    "updateAvailableBody": "Você pode instalá-la em Configurações.",
+    "view": "Ver"
+  },
+  "sidebar": {
+    "tagline": "Seus arquivos, em ordem",
+    "search": "Buscar…",
+    "indexSummary": "{{files}} arquivos · {{when}}"
+  },
+  "titleBar": {
+    "minimize": "Minimizar",
+    "restore": "Restaurar",
+    "maximize": "Maximizar",
+    "close": "Fechar"
+  },
+  "dropZone": {
+    "question": "O que faço com {{name}}?",
+    "scan": "Varrer",
+    "organize": "Organizar",
+    "preview": "Pré-visualizar",
+    "dropHere": "Solte aqui",
+    "hint": "Uma pasta para varrer ou organizar, ou um arquivo para visualizar."
+  },
+  "fileTable": {
+    "select": "Selecionar {{name}}",
+    "selectAllVisible": "Selecionar tudo o que está visível",
+    "preview": "Pré-visualizar (Espaço)",
+    "open": "Abrir (Enter)",
+    "trash": "Enviar para a Lixeira (Del)",
+    "files": "arquivos",
+    "total": "Total",
+    "shortcuts": "Atalhos",
+    "shortcutsHint": "Espaço: pré-visualizar · Enter: abrir · F2: renomear · Del: Lixeira · Ctrl+A: tudo · Setas: mover",
+    "exportCsv": "Exportar CSV",
+    "exportName": "arquivos",
+    "emptyTitle": "Nenhum arquivo corresponde",
+    "emptyDescription": "Tente outros filtros.",
+    "columns": {
+      "name": "Nome",
+      "type": "Tipo",
+      "size": "Tamanho",
+      "modified": "Modificado",
+      "lastUsed": "Último uso"
+    }
+  },
+  "selectionBar": {
+    "selected": "selecionados",
+    "clear": "Limpar",
+    "move": "Mover para…",
+    "trash": "Lixeira"
+  },
+  "trash": {
+    "success_one": "{{count}} item enviado para a Lixeira",
+    "success_other": "{{count}} itens enviados para a Lixeira",
+    "successBody": "Você pode recuperá-los na Lixeira.",
+    "failed_one": "{{count}} item não pôde ser movido",
+    "failed_other": "{{count}} itens não puderam ser movidos",
+    "failedBody": "Podem estar abertos ou protegidos.",
+    "error": "Não foi possível concluir",
+    "titleOne": "Enviar para a Lixeira?",
+    "titleMany": "Enviar {{formatted}} itens para a Lixeira?",
+    "description": "Isso libera <strong>{{size}}</strong>. Você pode recuperá-los na Lixeira.",
+    "confirm": "Enviar para a Lixeira",
+    "more": "e mais {{count}}…"
+  },
+  "requireScan": {
+    "title": "Primeiro varra um disco ou pasta",
+    "description": "Preciso ler seus arquivos para mostrar esta seção.",
+    "action": "Ir para a varredura"
+  },
+  "stale": {
+    "message": "Esta varredura é de <strong>{{when}}</strong>. Pode haver mudanças que você ainda não vê.",
+    "hide": "Ocultar aviso"
+  },
+  "directoryList": {
+    "files_one": "{{formatted}} arquivo",
+    "files_other": "{{formatted}} arquivos"
+  },
+  "chips": {
+    "all": "Todos"
+  },
+  "preview": {
+    "close": "Fechar pré-visualização",
+    "folderKind": "Pasta",
+    "size": "Tamanho",
+    "taken": "Tirada em",
+    "camera": "Câmera",
+    "resolution": "Resolução",
+    "modified": "Modificado",
+    "created": "Criado",
+    "folder": "Pasta",
+    "open": "Abrir",
+    "explorer": "Explorador",
+    "rename": "Renomear",
+    "move": "Mover",
+    "trash": "Lixeira",
+    "truncated": "… (mostrando os primeiros 64 KB)",
+    "folderPlaceholder": "É uma pasta. Abra-a para ver o conteúdo.",
+    "noPreview": "Não há pré-visualização para este tipo. Você pode abri-lo com o programa dele.",
+    "copied": "Caminho copiado",
+    "copyFailed": "Não foi possível copiar",
+    "copyPath": "Copiar caminho"
+  },
+  "rename": {
+    "title": "Renomear",
+    "confirm": "Renomear",
+    "success": "Nome alterado",
+    "error": "Não foi possível renomear"
+  },
+  "operations": {
+    "chooseDestination": "Escolha para onde mover",
+    "moved_one": "{{formatted}} item movido",
+    "moved_other": "{{formatted}} itens movidos",
+    "moveFailed_one": "{{count}} item não pôde ser movido",
+    "moveFailed_other": "{{count}} itens não puderam ser movidos",
+    "moveError": "Não foi possível mover",
+    "exportTitle": "Exportar para CSV",
+    "exported_one": "{{formatted}} linha exportada",
+    "exported_other": "{{formatted}} linhas exportadas",
+    "exportError": "Não foi possível exportar"
+  },
+  "jobs": {
+    "stopped": "Busca interrompida"
+  },
+  "settingsStore": {
+    "saveError": "Não foi possível salvar a configuração"
   }
 }

@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/design-system";
 import type { Category } from "../api/types";
 import { ALL_CATEGORIES, CATEGORY_META } from "../lib/categories";
@@ -11,11 +12,12 @@ interface CategoryChipsProps {
 
 /** Fila de chips para filtrar por una o varias categorías. */
 export function CategoryChips({ selected, onToggle, onClear }: CategoryChipsProps) {
+  const { t } = useTranslation();
   const noneSelected = selected.length === 0;
 
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Chip active={noneSelected} onClick={onClear} label="Todos" />
+      <Chip active={noneSelected} onClick={onClear} label={t("chips.all")} />
       {ALL_CATEGORIES.map((category) => {
         const meta = CATEGORY_META[category];
         return (

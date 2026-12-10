@@ -53,7 +53,8 @@ const toneIcons = {
   info: { icon: Info, color: "var(--color-accent-2)" },
 } as const;
 
-export function Toaster() {
+/** `closeLabel` es el texto accesible del botón de cerrar, en el idioma de la app. */
+export function Toaster({ closeLabel = "Close" }: { closeLabel?: string }) {
   const toasts = useToastStore((state) => state.toasts);
   const dismiss = useToastStore((state) => state.dismiss);
 
@@ -97,7 +98,7 @@ export function Toaster() {
                 )}
               </div>
               <button
-                aria-label="Cerrar"
+                aria-label={closeLabel}
                 className="h-fit cursor-pointer text-subtle hover:text-fg"
                 onClick={() => dismiss(item.id)}
               >

@@ -1,5 +1,6 @@
 import { PencilLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Dialog, Input, toast } from "@/design-system";
 import { api, errorMessage } from "../api/commands";
 import { useScanStore } from "../store/scanStore";
@@ -7,6 +8,7 @@ import { useFileActions } from "./fileActionsStore";
 
 /** Diálogo para cambiar el nombre de un archivo o carpeta. */
 export function RenameDialog() {
+  const { t } = useTranslation();
   const target = useFileActions((state) => state.renameTarget);
   const close = useFileActions((state) => state.closeRename);
   const [name, setName] = useState("");
@@ -30,13 +32,13 @@ export function RenameDialog() {
     setWorking(true);
     try {
       await api.renamePath(target.path, name);
-      toast.success("Nombre cambiado", name);
+      toast.success(t("rename.success"), name);
       useScanStore.getState().markIndexChanged();
       const preview = useFileActions.getState().preview;
       if (preview?.path === target.path) useFileActions.getState().closePreview();
       close();
     } catch (error) {
-      toast.error("No se pudo renombrar", errorMessage(error));
+      toast.error(t("rename.error"), errorMessage(error));
     } finally {
       setWorking(false);
     }
@@ -46,15 +48,15 @@ export function RenameDialog() {
     <Dialog
       open={target !== null}
       onClose={close}
-      title="Renombrar"
+      title={t("rename.title")}
       description={target?.path}
       footer={
         <>
           <Button variant="ghost" onClick={close}>
-            Cancelar
+            {t("common.cancel")}
           </Button>
           <Button variant="primary" icon={PencilLine} loading={working} onClick={confirm}>
-            Renombrar
+            {t("rename.confirm")}
           </Button>
         </>
       }

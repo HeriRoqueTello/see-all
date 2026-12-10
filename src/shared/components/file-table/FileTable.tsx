@@ -1,6 +1,7 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Download, Keyboard, SearchX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, EmptyState, SkeletonRows } from "@/design-system";
 import type { FileEntry, SortKey } from "../../api/types";
 import { fileActions } from "../../file-actions/fileActionsStore";
@@ -16,7 +17,6 @@ import { useTableKeyboard } from "./useTableKeyboard";
 
 const ROW_HEIGHT = 60;
 const LOAD_MORE_THRESHOLD = 30;
-const SHORTCUTS_HINT = "Espacio: vista previa · Enter: abrir · F2: renombrar · Supr: Papelera · Ctrl+A: todo · Flechas: moverse";
 
 interface FileTableProps {
   filters: FileFilters;
@@ -37,10 +37,11 @@ export function FileTable({
   defaultSort = "size",
   defaultDescending = true,
   dateColumn = "modified",
-  emptyTitle = "No hay archivos que coincidan",
-  emptyDescription = "Prueba con otros filtros.",
-  exportName = "archivos",
+  emptyTitle,
+  emptyDescription,
+  exportName,
 }: FileTableProps) {
+  const { t } = useTranslation();
   const [sort, setSort] = useState<SortKey>(defaultSort);
   const [descending, setDescending] = useState(defaultDescending);
   const [focused, setFocused] = useState(0);
@@ -99,22 +100,22 @@ export function FileTable({
     >
       <div className="flex h-12 items-center gap-4 border-b border-line px-4 text-xs text-muted">
         <span>
-          <span className="font-semibold text-fg tabular">{formatNumber(total)}</span> archivos
+          <span className="font-semibold text-fg tabular">{formatNumber(total)}</span> {t("fileTable.files")}
         </span>
         <span>
-          Total <span className="font-mono font-semibold text-fg tabular">{formatBytes(totalBytes)}</span>
+          {t("fileTable.total")} <span className="font-mono font-semibold text-fg tabular">{formatBytes(totalBytes)}</span>
         </span>
-        <span className="ml-auto flex items-center gap-1.5 text-subtle" title={SHORTCUTS_HINT}>
-          <Keyboard size={13} /> Atajos
+        <span className="ml-auto flex items-center gap-1.5 text-subtle" title={t("fileTable.shortcutsHint")}>
+          <Keyboard size={13} /> {t("fileTable.shortcuts")}
         </span>
         <Button
           size="sm"
           variant="ghost"
           icon={Download}
           disabled={total === 0}
-          onClick={() => void exportQueryToCsv({ ...filters, sort, descending }, exportName)}
+          onClick={() => void exportQueryToCsv({ ...filters, sort, descending }, exportName ?? t("fileTable.exportName"))}
         >
-          Exportar CSV
+          {t("fileTable.exportCsv")}
         </Button>
       </div>
 
@@ -134,7 +135,11 @@ export function FileTable({
             <SkeletonRows rows={8} />
           </div>
         ) : items.length === 0 ? (
-          <EmptyState icon={SearchX} title={error ?? emptyTitle} description={error ? undefined : emptyDescription} />
+          <EmptyState
+            icon={SearchX}
+            title={error ?? emptyTitle ?? t("fileTable.emptyTitle")}
+            description={error ? undefined : (emptyDescription ?? t("fileTable.emptyDescription"))}
+          />
         ) : (
           <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
             {virtualRows.map((row) => {

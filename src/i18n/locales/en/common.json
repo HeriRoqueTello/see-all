@@ -38,5 +38,145 @@
     "cleanup": "Cleanup",
     "programs": "Programs",
     "settings": "Settings"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "reveal": "Show in File Explorer",
+    "rescan": "Scan again"
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred"
+  },
+  "pickFolder": "Choose a folder",
+  "app": {
+    "scanFailed": "The scan didn't finish",
+    "autoOrganized": "Organized {{name}}",
+    "autoOrganizedBody": "It's now in Downloads/{{destination}}",
+    "updateAvailable": "A new version is available: {{version}}",
+    "updateAvailableBody": "You can install it from Settings.",
+    "view": "View"
+  },
+  "sidebar": {
+    "tagline": "Your files, in order",
+    "search": "Search…",
+    "indexSummary": "{{files}} files · {{when}}"
+  },
+  "titleBar": {
+    "minimize": "Minimize",
+    "restore": "Restore",
+    "maximize": "Maximize",
+    "close": "Close"
+  },
+  "dropZone": {
+    "question": "What should I do with {{name}}?",
+    "scan": "Scan",
+    "organize": "Organize",
+    "preview": "Preview",
+    "dropHere": "Drop it here",
+    "hint": "A folder to scan or organize it, or a file to preview it."
+  },
+  "fileTable": {
+    "select": "Select {{name}}",
+    "selectAllVisible": "Select everything visible",
+    "preview": "Preview (Space)",
+    "open": "Open (Enter)",
+    "trash": "Move to Recycle Bin (Del)",
+    "files": "files",
+    "total": "Total",
+    "shortcuts": "Shortcuts",
+    "shortcutsHint": "Space: preview · Enter: open · F2: rename · Del: Recycle Bin · Ctrl+A: all · Arrows: move",
+    "exportCsv": "Export CSV",
+    "exportName": "files",
+    "emptyTitle": "No matching files",
+    "emptyDescription": "Try other filters.",
+    "columns": {
+      "name": "Name",
+      "type": "Type",
+      "size": "Size",
+      "modified": "Modified",
+      "lastUsed": "Last used"
+    }
+  },
+  "selectionBar": {
+    "selected": "selected",
+    "clear": "Clear",
+    "move": "Move to…",
+    "trash": "Recycle Bin"
+  },
+  "trash": {
+    "success_one": "{{count}} item moved to the Recycle Bin",
+    "success_other": "{{count}} items moved to the Recycle Bin",
+    "successBody": "You can restore them from the Recycle Bin.",
+    "failed_one": "{{count}} item couldn't be moved",
+    "failed_other": "{{count}} items couldn't be moved",
+    "failedBody": "They may be open or protected.",
+    "error": "Couldn't complete it",
+    "titleOne": "Move to the Recycle Bin?",
+    "titleMany": "Move {{formatted}} items to the Recycle Bin?",
+    "description": "This frees <strong>{{size}}</strong>. You can restore them from the Recycle Bin.",
+    "confirm": "Move to Recycle Bin",
+    "more": "and {{count}} more…"
+  },
+  "requireScan": {
+    "title": "Scan a drive or folder first",
+    "description": "I need to read your files to show you this section.",
+    "action": "Go to scan"
+  },
+  "stale": {
+    "message": "This scan is from <strong>{{when}}</strong>. There may be changes you can't see yet.",
+    "hide": "Hide notice"
+  },
+  "directoryList": {
+    "files_one": "{{formatted}} file",
+    "files_other": "{{formatted}} files"
+  },
+  "chips": {
+    "all": "All"
+  },
+  "preview": {
+    "close": "Close preview",
+    "folderKind": "Folder",
+    "size": "Size",
+    "taken": "Taken",
+    "camera": "Camera",
+    "resolution": "Resolution",
+    "modified": "Modified",
+    "created": "Created",
+    "folder": "Folder",
+    "open": "Open",
+    "explorer": "Explorer",
+    "rename": "Rename",
+    "move": "Move",
+    "trash": "Recycle Bin",
+    "truncated": "… (showing the first 64 KB)",
+    "folderPlaceholder": "It's a folder. Open it to see what's inside.",
+    "noPreview": "There's no preview for this type. You can open it with its app.",
+    "copied": "Path copied",
+    "copyFailed": "Couldn't copy",
+    "copyPath": "Copy path"
+  },
+  "rename": {
+    "title": "Rename",
+    "confirm": "Rename",
+    "success": "Name changed",
+    "error": "Couldn't rename"
+  },
+  "operations": {
+    "chooseDestination": "Choose where to move",
+    "moved_one": "{{formatted}} item moved",
+    "moved_other": "{{formatted}} items moved",
+    "moveFailed_one": "{{count}} item couldn't be moved",
+    "moveFailed_other": "{{count}} items couldn't be moved",
+    "moveError": "Couldn't move",
+    "exportTitle": "Export to CSV",
+    "exported_one": "{{formatted}} row exported",
+    "exported_other": "{{formatted}} rows exported",
+    "exportError": "Couldn't export"
+  },
+  "jobs": {
+    "stopped": "Search stopped"
+  },
+  "settingsStore": {
+    "saveError": "Couldn't save the setting"
   }
 }

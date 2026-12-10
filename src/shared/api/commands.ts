@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { i18n } from "@/i18n";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
   AppCache,
@@ -126,5 +127,5 @@ export const similarEvents = {
 export function errorMessage(error: unknown): string {
   if (typeof error === "string") return error;
   if (error instanceof Error) return error.message;
-  return "Ocurrió un error inesperado";
+  return i18n.t("common:errors.unexpected");
 }

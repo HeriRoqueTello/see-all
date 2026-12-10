@@ -1,5 +1,6 @@
 import { Radar } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "@/app/navigation";
 import { Button, EmptyState } from "@/design-system";
 import { useScanStore } from "../store/scanStore";
@@ -7,6 +8,7 @@ import { StaleIndexBanner } from "./StaleIndexBanner";
 
 /** Muestra su contenido solo si ya hay un escaneo; si no, invita a escanear. */
 export function RequireScan({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const hasSummary = useScanStore((state) => state.summary !== null);
   const navigate = useNavigation((state) => state.navigate);
 
@@ -22,11 +24,11 @@ export function RequireScan({ children }: { children: ReactNode }) {
   return (
     <EmptyState
       icon={Radar}
-      title="Primero escanea un disco o carpeta"
-      description="Necesito leer tus archivos para mostrarte esta sección."
+      title={t("requireScan.title")}
+      description={t("requireScan.description")}
       action={
         <Button variant="primary" icon={Radar} onClick={() => navigate("home")}>
-          Ir a escanear
+          {t("requireScan.action")}
         </Button>
       }
     />

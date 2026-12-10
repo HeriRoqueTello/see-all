@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { History, RefreshCw, X } from "lucide-react";
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Button } from "@/design-system";
 import { formatRelative } from "../lib/format";
 import { useScanStore } from "../store/scanStore";
@@ -9,6 +10,7 @@ const STALE_AFTER_SECONDS = 3 * 86_400;
 
 /** Aviso cuando el escaneo guardado tiene varios días, con atajo para repetirlo. */
 export function StaleIndexBanner() {
+  const { t } = useTranslation();
   const summary = useScanStore((state) => state.summary);
   const scanning = useScanStore((state) => state.status === "scanning");
   const startScan = useScanStore((state) => state.startScan);
@@ -29,15 +31,19 @@ export function StaleIndexBanner() {
           <div className="flex items-center gap-3 rounded-2xl border border-warning/25 bg-warning/8 px-4 py-2.5 text-sm">
             <History size={16} className="shrink-0 text-warning" />
             <span className="flex-1 text-muted">
-              Este escaneo es de <span className="font-medium text-fg">{formatRelative(summary!.scannedAt)}</span>.
-              Puede que haya cambios que todavía no ves.
+              <Trans
+                t={t}
+                i18nKey="stale.message"
+                values={{ when: formatRelative(summary!.scannedAt) }}
+                components={{ strong: <span className="font-medium text-fg" /> }}
+              />
             </span>
             <Button size="sm" variant="secondary" icon={RefreshCw} onClick={() => void startScan(summary!.root)}>
-              Volver a escanear
+              {t("common.rescan")}
             </Button>
             <button
               type="button"
-              aria-label="Ocultar aviso"
+              aria-label={t("stale.hide")}
               onClick={() => setDismissed(true)}
               className="cursor-pointer rounded-full p-1 text-subtle hover:text-fg"
             >

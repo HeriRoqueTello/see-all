@@ -1,5 +1,6 @@
 import { Eye, ExternalLink, FolderOpen, Trash2, type LucideIcon } from "lucide-react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge, Checkbox, cn } from "@/design-system";
 import { api } from "../../api/commands";
 import type { FileEntry } from "../../api/types";
@@ -20,6 +21,7 @@ interface FileRowProps {
 }
 
 function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle, onFocus }: FileRowProps) {
+  const { t } = useTranslation();
   const meta = CATEGORY_META[file.category];
   const date = dateColumn === "lastUsed" ? lastUsed(file) : file.modified;
 
@@ -39,7 +41,7 @@ function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle
       )}
       style={{ gridTemplateColumns: GRID_TEMPLATE }}
     >
-      <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={`Seleccionar ${file.name}`} />
+      <Checkbox checked={selected} onChange={() => onToggle(file)} ariaLabel={t("fileTable.select", { name: file.name })} />
 
       <div className="flex min-w-0 items-center gap-3 pr-4">
         <CategoryIcon category={file.category} size={34} />
@@ -65,10 +67,10 @@ function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle
       <span className="text-right font-mono text-[13px] font-medium tabular">{formatBytes(file.size)}</span>
 
       <div className="flex justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
-        <RowAction icon={Eye} label="Vista previa (Espacio)" onClick={() => fileActions.preview(file)} />
-        <RowAction icon={ExternalLink} label="Abrir (Enter)" onClick={() => void api.openPath(file.path)} />
-        <RowAction icon={FolderOpen} label="Mostrar en el Explorador" onClick={() => void api.revealPath(file.path)} />
-        <RowAction icon={Trash2} label="Enviar a la Papelera (Supr)" danger onClick={() => fileActions.trash([file])} />
+        <RowAction icon={Eye} label={t("fileTable.preview")} onClick={() => fileActions.preview(file)} />
+        <RowAction icon={ExternalLink} label={t("fileTable.open")} onClick={() => void api.openPath(file.path)} />
+        <RowAction icon={FolderOpen} label={t("common.reveal")} onClick={() => void api.revealPath(file.path)} />
+        <RowAction icon={Trash2} label={t("fileTable.trash")} danger onClick={() => fileActions.trash([file])} />
       </div>
     </div>
   );

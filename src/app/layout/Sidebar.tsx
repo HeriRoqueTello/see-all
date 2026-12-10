@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { HardDrive, RefreshCw, Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn, springSnappy } from "@/design-system";
 import { usePalette } from "@/features/command-palette/paletteStore";
 import { formatBytes, formatNumber, formatRelative } from "@/shared/lib/format";
@@ -10,6 +11,7 @@ import { Logo } from "./Logo";
 const SECTIONS: NavSection[] = ["start", "analyze", "act"];
 
 export function Sidebar() {
+  const { t } = useTranslation();
   const openPalette = usePalette((state) => state.setOpen);
 
   return (
@@ -18,7 +20,7 @@ export function Sidebar() {
         <Logo />
         <div className="pointer-events-none leading-tight">
           <p className="text-[15px] font-semibold tracking-tight">See All</p>
-          <p className="text-[11px] text-subtle">Tus archivos, en orden</p>
+          <p className="text-[11px] text-subtle">{t("sidebar.tagline")}</p>
         </div>
       </div>
 
@@ -29,7 +31,7 @@ export function Sidebar() {
           className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-full border border-line bg-surface-2/60 px-4 text-[13px] text-subtle transition-[border-color,color,box-shadow] duration-300 hover:border-accent/40 hover:text-muted hover:shadow-[0_0_0_4px_rgb(139_92_246/0.1)]"
         >
           <Search size={14} />
-          <span className="flex-1 text-left">Buscar…</span>
+          <span className="flex-1 text-left">{t("sidebar.search")}</span>
           <kbd className="rounded-sm border border-line px-1.5 font-mono text-[10px]">Ctrl K</kbd>
         </button>
       </div>
@@ -94,6 +96,7 @@ function NavButton({ item }: { item: NavItem }) {
 
 /** Resumen del último escaneo con atajo para repetirlo. */
 function IndexCard() {
+  const { t } = useTranslation();
   const summary = useScanStore((state) => state.summary);
   const status = useScanStore((state) => state.status);
   const startScan = useScanStore((state) => state.startScan);
@@ -111,7 +114,7 @@ function IndexCard() {
       </div>
       <p className="mt-2 font-mono text-lg font-semibold tabular">{formatBytes(summary.totalBytes)}</p>
       <p className="text-[11px] text-subtle">
-        {formatNumber(summary.totalFiles)} archivos · {formatRelative(summary.scannedAt)}
+        {t("sidebar.indexSummary", { files: formatNumber(summary.totalFiles), when: formatRelative(summary.scannedAt) })}
       </p>
       <button
         type="button"
@@ -123,7 +126,7 @@ function IndexCard() {
         className="mt-3 flex cursor-pointer items-center gap-1.5 text-xs font-medium text-accent-soft transition-colors hover:text-fg disabled:opacity-40"
       >
         <RefreshCw size={12} className={cn(status === "scanning" && "animate-spin")} />
-        Volver a escanear
+        {t("common.rescan")}
       </button>
     </div>
   );

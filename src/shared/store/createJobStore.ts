@@ -1,6 +1,7 @@
 import type { UnlistenFn } from "@tauri-apps/api/event";
 import { create } from "zustand";
 import { toast } from "@/design-system";
+import { i18n } from "@/i18n";
 import { errorMessage } from "../api/commands";
 
 type JobStatus = "idle" | "running" | "done";
@@ -60,7 +61,7 @@ export function createJobStore<P, R, A extends unknown[] = []>(config: JobConfig
     await config.events.onDone((report) => store.setState({ status: "done", report }));
     await config.events.onError((message) => {
       store.setState((state) => ({ status: state.report ? "done" : "idle" }));
-      toast.info("Búsqueda detenida", message);
+      toast.info(i18n.t("jobs.stopped"), message);
     });
   }
 

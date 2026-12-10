@@ -1,12 +1,14 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Copy, Minus, Square, X, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/design-system";
 
 const appWindow = getCurrentWindow();
 
 /** Barra de título propia: se puede arrastrar y tiene los botones de ventana. */
 export function TitleBar() {
+  const { t } = useTranslation();
   const [maximized, setMaximized] = useState(false);
 
   // Sigue el estado de maximizado para cambiar el ícono del botón
@@ -19,13 +21,13 @@ export function TitleBar() {
   return (
     <div data-tauri-drag-region className="relative z-40 flex h-10 shrink-0 items-center justify-end">
       <div className="flex h-full">
-        <WindowButton icon={Minus} label="Minimizar" onClick={() => void appWindow.minimize()} />
+        <WindowButton icon={Minus} label={t("titleBar.minimize")} onClick={() => void appWindow.minimize()} />
         <WindowButton
           icon={maximized ? Copy : Square}
-          label={maximized ? "Restaurar" : "Maximizar"}
+          label={maximized ? t("titleBar.restore") : t("titleBar.maximize")}
           onClick={() => void appWindow.toggleMaximize()}
         />
-        <WindowButton icon={X} label="Cerrar" danger onClick={() => void appWindow.close()} />
+        <WindowButton icon={X} label={t("titleBar.close")} danger onClick={() => void appWindow.close()} />
       </div>
     </div>
   );

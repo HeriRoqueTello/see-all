@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { Button, Dialog, toast } from "@/design-system";
 import { api, errorMessage } from "../../api/commands";
 import { formatBytes, formatNumber } from "../../lib/format";
@@ -23,6 +24,7 @@ const PREVIEW_LIMIT = 4;
 
 /** Confirma y envía archivos a la Papelera de reciclaje. */
 export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
+  const { t } = useTranslation();
   const [working, setWorking] = useState(false);
   const markIndexChanged = useScanStore((state) => state.markIndexChanged);
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
@@ -32,18 +34,15 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
     try {
       const result = await api.trashFiles(files.map((file) => file.path));
       if (result.trashed.length > 0) {
-        toast.success(
-          `${formatNumber(result.trashed.length)} elementos enviados a la Papelera`,
-          "Puedes recuperarlos desde la Papelera de reciclaje.",
-        );
+        toast.success(t("trash.success", { count: result.trashed.length }), t("trash.successBody"));
       }
       if (result.failed.length > 0) {
-        toast.error(`${result.failed.length} no se pudieron mover`, "Puede que estén abiertos o protegidos.");
+        toast.error(t("trash.failed", { count: result.failed.length }), t("trash.failedBody"));
       }
       markIndexChanged();
       onDone(result.trashed);
     } catch (error) {
-      toast.error("No se pudo completar", errorMessage(error));
+      toast.error(t("trash.error"), errorMessage(error));
     } finally {
       setWorking(false);
       onClose();
@@ -54,20 +53,22 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
     <Dialog
       open={files.length > 0}
       onClose={onClose}
-      title={files.length === 1 ? "¿Enviar a la Papelera?" : `¿Enviar ${formatNumber(files.length)} elementos a la Papelera?`}
+      title={files.length === 1 ? t("trash.titleOne") : t("trash.titleMany", { count: files.length, formatted: formatNumber(files.length) })}
       description={
-        <>
-          Se liberarán <span className="font-mono font-semibold text-fg">{formatBytes(totalBytes)}</span>. Podrás
-          recuperarlos desde la Papelera de reciclaje.
-        </>
+        <Trans
+          t={t}
+          i18nKey="trash.description"
+          values={{ size: formatBytes(totalBytes) }}
+          components={{ strong: <span className="font-mono font-semibold text-fg" /> }}
+        />
       }
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancelar
+            {t("common.cancel")}
           </Button>
           <Button variant="danger" icon={Trash2} loading={working} onClick={confirm}>
-            Enviar a la Papelera
+            {t("trash.confirm")}
           </Button>
         </>
       }
@@ -80,7 +81,7 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
           </li>
         ))}
         {files.length > PREVIEW_LIMIT && (
-          <li className="text-subtle">y {formatNumber(files.length - PREVIEW_LIMIT)} más…</li>
+          <li className="text-subtle">{t("trash.more", { count: files.length - PREVIEW_LIMIT })}</li>
         )}
       </ul>
     </Dialog>

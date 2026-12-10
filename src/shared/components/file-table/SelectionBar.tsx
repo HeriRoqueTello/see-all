@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { FolderInput, Trash2, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button, springSoft } from "@/design-system";
 import { formatBytes, formatNumber } from "../../lib/format";
 
@@ -14,6 +15,7 @@ interface SelectionBarProps {
 
 /** Barra flotante de vidrio que aparece cuando hay elementos seleccionados. */
 export function SelectionBar({ count, bytes, onClear, onTrash, onMove }: SelectionBarProps) {
+  const { t } = useTranslation();
   return (
     <AnimatePresence>
       {count > 0 && (
@@ -26,20 +28,20 @@ export function SelectionBar({ count, bytes, onClear, onTrash, onMove }: Selecti
         >
           <span className="text-sm whitespace-nowrap">
             <span className="font-semibold tabular">{formatNumber(count)}</span>
-            <span className="text-muted"> seleccionados · </span>
+            <span className="text-muted"> {t("selectionBar.selected")} · </span>
             <span className="font-mono font-semibold tabular">{formatBytes(bytes)}</span>
           </span>
           <div className="flex gap-1.5">
             <Button size="sm" variant="ghost" icon={X} onClick={onClear}>
-              Quitar
+              {t("selectionBar.clear")}
             </Button>
             {onMove && (
               <Button size="sm" variant="secondary" icon={FolderInput} onClick={onMove}>
-                Mover a…
+                {t("selectionBar.move")}
               </Button>
             )}
             <Button size="sm" variant="danger" icon={Trash2} onClick={onTrash}>
-              Papelera
+              {t("selectionBar.trash")}
             </Button>
           </div>
         </motion.div>

@@ -14,6 +14,7 @@ import { ProgramsPage } from "@/features/programs/ProgramsPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { SimilarPage } from "@/features/similar/SimilarPage";
 import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
+import { i18n } from "@/i18n";
 import { onAutoOrganized } from "@/shared/api/commands";
 import { FileActionsLayer } from "@/shared/file-actions";
 import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
@@ -87,7 +88,7 @@ export function App() {
       <FileActionsLayer />
       <DropZone />
       <CommandPalette />
-      <Toaster />
+      <Toaster closeLabel={i18n.t("titleBar.close")} />
     </div>
   );
 }
@@ -98,7 +99,7 @@ function useScanFeedback() {
     () =>
       useScanStore.subscribe((state, previous) => {
         if (state.error && state.error !== previous.error) {
-          toast.error("El escaneo no terminó", state.error);
+          toast.error(i18n.t("app.scanFailed"), state.error);
         }
         if (previous.status === "scanning" && state.status === "done" && !state.error) {
           useNavigation.getState().navigate("dashboard");
@@ -112,7 +113,7 @@ function useScanFeedback() {
 function useAutoOrganizeFeedback() {
   useEffect(() => {
     const unlisten = onAutoOrganized(({ name, destination }) => {
-      toast.success(`Ordené ${name}`, `Ahora está en Descargas/${destination}`);
+      toast.success(i18n.t("app.autoOrganized", { name }), i18n.t("app.autoOrganizedBody", { destination }));
       useScanStore.getState().markIndexChanged();
     });
     return () => void unlisten.then((dispose) => dispose());
@@ -128,8 +129,8 @@ function useStartupUpdateCheck() {
       await useUpdateStore.getState().checkForUpdates(true);
       const { status, update } = useUpdateStore.getState();
       if (status === "available" && update) {
-        toast.success(`Hay una versión nueva: ${update.version}`, "Puedes instalarla desde Ajustes.", {
-          label: "Ver",
+        toast.success(i18n.t("app.updateAvailable", { version: update.version }), i18n.t("app.updateAvailableBody"), {
+          label: i18n.t("app.view"),
           onClick: () => useNavigation.getState().navigate("settings"),
         });
       }

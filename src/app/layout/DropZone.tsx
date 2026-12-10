@@ -2,6 +2,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { AnimatePresence, motion } from "motion/react";
 import { Eye, FolderInput, Radar, Upload, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, ElectricBorder, springSoft, useThemeMode } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import { fileActions } from "@/shared/file-actions";
@@ -18,6 +19,7 @@ export function DropZone() {
   const [hovering, setHovering] = useState(false);
   const [dropped, setDropped] = useState<Dropped | null>(null);
   const theme = useThemeMode();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const unlisten = getCurrentWebview().onDragDropEvent(async (event) => {
@@ -61,27 +63,27 @@ export function DropZone() {
                   <>
                     <button
                       type="button"
-                      aria-label="Cancelar"
+                      aria-label={t("common.cancel")}
                       onClick={() => setDropped(null)}
                       className="absolute top-4 right-4 cursor-pointer rounded-full p-1.5 text-subtle hover:bg-surface-3 hover:text-fg"
                     >
                       <X size={16} />
                     </button>
-                    <p className="text-xl font-semibold">¿Qué hago con {baseName(dropped.path)}?</p>
+                    <p className="text-xl font-semibold">{t("dropZone.question", { name: baseName(dropped.path) })}</p>
                     <p className="max-w-md truncate font-mono text-xs text-subtle">{dropped.path}</p>
                     <div className="flex gap-2">
                       {dropped.isFolder ? (
                         <>
                           <Button variant="primary" icon={Radar} onClick={() => choose("scan")}>
-                            Escanear
+                            {t("dropZone.scan")}
                           </Button>
                           <Button icon={FolderInput} onClick={() => choose("organize")}>
-                            Ordenar
+                            {t("dropZone.organize")}
                           </Button>
                         </>
                       ) : (
                         <Button variant="primary" icon={Eye} onClick={() => choose("preview")}>
-                          Vista previa
+                          {t("dropZone.preview")}
                         </Button>
                       )}
                     </div>
@@ -95,8 +97,8 @@ export function DropZone() {
                     >
                       <Upload size={34} />
                     </motion.div>
-                    <p className="text-xl font-semibold">Suelta aquí</p>
-                    <p className="text-sm text-muted">Una carpeta para escanearla u ordenarla, o un archivo para verlo.</p>
+                    <p className="text-xl font-semibold">{t("dropZone.dropHere")}</p>
+                    <p className="text-sm text-muted">{t("dropZone.hint")}</p>
                   </>
                 )}
               </div>

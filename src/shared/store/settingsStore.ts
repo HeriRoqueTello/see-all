@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { toast } from "@/design-system";
 import { api, errorMessage } from "../api/commands";
-import { detectLanguage, setLanguage, type Language } from "@/i18n";
+import { detectLanguage, i18n, setLanguage, type Language } from "@/i18n";
 import type { Settings } from "../api/types";
 
 const DEFAULT_SETTINGS: Settings = {
@@ -54,7 +54,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     } catch (error) {
       applyTheme(previous);
       set({ settings: previous });
-      toast.error("No se pudo guardar el ajuste", errorMessage(error));
+      toast.error(i18n.t("settingsStore.saveError"), errorMessage(error));
     }
   },
 }));

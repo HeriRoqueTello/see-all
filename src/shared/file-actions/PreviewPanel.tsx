@@ -2,6 +2,7 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { AnimatePresence, motion } from "motion/react";
 import { Copy, ExternalLink, FileQuestion, Folder, FolderInput, FolderOpen, PencilLine, Trash2, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Skeleton, springSoft, toast } from "@/design-system";
 import { api, errorMessage } from "../api/commands";
 import type { PreviewInfo } from "../api/types";
@@ -43,6 +44,7 @@ export function PreviewPanel() {
 }
 
 function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () => void }) {
+  const { t } = useTranslation();
   const [info, setInfo] = useState<PreviewInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -63,11 +65,11 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
           <p className="truncate font-semibold" title={target.name}>
             {target.name}
           </p>
-          <p className="text-xs text-subtle">{category ? CATEGORY_META[category].label : "Carpeta"}</p>
+          <p className="text-xs text-subtle">{category ? CATEGORY_META[category].label : t("preview.folderKind")}</p>
         </div>
         <button
           type="button"
-          aria-label="Cerrar vista previa"
+          aria-label={t("preview.close")}
           onClick={onClose}
           className="flex size-8 cursor-pointer items-center justify-center rounded-full text-subtle hover:bg-surface-3 hover:text-fg"
         >
@@ -88,17 +90,17 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
 
         {info && (
           <dl className="mt-5 grid grid-cols-[110px_1fr] gap-y-2.5 text-[13px]">
-            {info.kind !== "folder" && <Detail label="Tamaño">{formatBytes(info.size)}</Detail>}
-            {info.photo?.takenAt && <Detail label="Tomada">{formatDate(info.photo.takenAt)}</Detail>}
-            {info.photo?.camera && <Detail label="Cámara">{info.photo.camera}</Detail>}
+            {info.kind !== "folder" && <Detail label={t("preview.size")}>{formatBytes(info.size)}</Detail>}
+            {info.photo?.takenAt && <Detail label={t("preview.taken")}>{formatDate(info.photo.takenAt)}</Detail>}
+            {info.photo?.camera && <Detail label={t("preview.camera")}>{info.photo.camera}</Detail>}
             {info.photo?.width && info.photo.height && (
-              <Detail label="Resolución">
+              <Detail label={t("preview.resolution")}>
                 {info.photo.width}×{info.photo.height}
               </Detail>
             )}
-            <Detail label="Modificado">{formatDate(info.modified)}</Detail>
-            <Detail label="Creado">{formatDate(info.created)}</Detail>
-            <Detail label="Carpeta">
+            <Detail label={t("preview.modified")}>{formatDate(info.modified)}</Detail>
+            <Detail label={t("preview.created")}>{formatDate(info.created)}</Detail>
+            <Detail label={t("preview.folder")}>
               <span className="flex items-start gap-1.5">
                 <span className="break-all">{parentPath(target.path)}</span>
                 <CopyButton text={target.path} />
@@ -110,17 +112,17 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
 
       <footer className="flex flex-col gap-2 border-t border-line p-4">
         <Button variant="primary" size="lg" icon={ExternalLink} onClick={() => void api.openPath(target.path)}>
-          Abrir
+          {t("preview.open")}
         </Button>
         <div className="grid grid-cols-4 gap-2">
-          <IconAction icon={FolderOpen} label="Explorador" onClick={() => void api.revealPath(target.path)} />
-          <IconAction icon={PencilLine} label="Renombrar" onClick={() => fileActions.rename(target)} />
+          <IconAction icon={FolderOpen} label={t("preview.explorer")} onClick={() => void api.revealPath(target.path)} />
+          <IconAction icon={PencilLine} label={t("preview.rename")} onClick={() => fileActions.rename(target)} />
           <IconAction
             icon={FolderInput}
-            label="Mover"
+            label={t("preview.move")}
             onClick={() => void moveToFolder([target.path]).then((moved) => moved && onClose())}
           />
-          <IconAction icon={Trash2} label="Papelera" danger onClick={() => fileActions.trash([target])} />
+          <IconAction icon={Trash2} label={t("preview.trash")} danger onClick={() => fileActions.trash([target])} />
         </div>
       </footer>
     </>
@@ -129,6 +131,7 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
 
 /** Muestra el contenido según el tipo: imagen, video, audio, PDF o texto. */
 function PreviewMedia({ path, info }: { path: string; info: PreviewInfo }) {
+  const { t } = useTranslation();
   const source = convertFileSrc(path);
 
   switch (info.kind) {
@@ -149,13 +152,13 @@ function PreviewMedia({ path, info }: { path: string; info: PreviewInfo }) {
       return (
         <pre className="max-h-[520px] w-full overflow-auto p-4 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-muted select-text">
           {info.text}
-          {info.truncated && <span className="text-subtle">{"\n\n"}… (se muestran los primeros 64 KB)</span>}
+          {info.truncated && <span className="text-subtle">{`\n\n${t("preview.truncated")}`}</span>}
         </pre>
       );
     case "folder":
-      return <Placeholder icon={<Folder size={44} />} text="Es una carpeta. Ábrela para ver su contenido." />;
+      return <Placeholder icon={<Folder size={44} />} text={t("preview.folderPlaceholder")} />;
     default:
-      return <Placeholder icon={<FileQuestion size={44} />} text="No hay vista previa para este tipo. Puedes abrirlo con su programa." />;
+      return <Placeholder icon={<FileQuestion size={44} />} text={t("preview.noPreview")} />;
   }
 }
 
@@ -178,16 +181,17 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function CopyButton({ text }: { text: string }) {
+  const { t } = useTranslation();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success("Ruta copiada");
+      toast.success(t("preview.copied"));
     } catch (error) {
-      toast.error("No se pudo copiar", errorMessage(error));
+      toast.error(t("preview.copyFailed"), errorMessage(error));
     }
   };
   return (
-    <button type="button" aria-label="Copiar ruta" onClick={copy} className="shrink-0 cursor-pointer text-subtle hover:text-fg">
+    <button type="button" aria-label={t("preview.copyPath")} onClick={copy} className="shrink-0 cursor-pointer text-subtle hover:text-fg">
       <Copy size={13} />
     </button>
   );

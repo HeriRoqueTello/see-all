@@ -38,5 +38,145 @@
     "cleanup": "Limpieza",
     "programs": "Programas",
     "settings": "Ajustes"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "reveal": "Mostrar en el Explorador",
+    "rescan": "Volver a escanear"
+  },
+  "errors": {
+    "unexpected": "Ocurrió un error inesperado"
+  },
+  "pickFolder": "Elige una carpeta",
+  "app": {
+    "scanFailed": "El escaneo no terminó",
+    "autoOrganized": "Ordené {{name}}",
+    "autoOrganizedBody": "Ahora está en Descargas/{{destination}}",
+    "updateAvailable": "Hay una versión nueva: {{version}}",
+    "updateAvailableBody": "Puedes instalarla desde Ajustes.",
+    "view": "Ver"
+  },
+  "sidebar": {
+    "tagline": "Tus archivos, en orden",
+    "search": "Buscar…",
+    "indexSummary": "{{files}} archivos · {{when}}"
+  },
+  "titleBar": {
+    "minimize": "Minimizar",
+    "restore": "Restaurar",
+    "maximize": "Maximizar",
+    "close": "Cerrar"
+  },
+  "dropZone": {
+    "question": "¿Qué hago con {{name}}?",
+    "scan": "Escanear",
+    "organize": "Ordenar",
+    "preview": "Vista previa",
+    "dropHere": "Suelta aquí",
+    "hint": "Una carpeta para escanearla u ordenarla, o un archivo para verlo."
+  },
+  "fileTable": {
+    "select": "Seleccionar {{name}}",
+    "selectAllVisible": "Seleccionar todo lo visible",
+    "preview": "Vista previa (Espacio)",
+    "open": "Abrir (Enter)",
+    "trash": "Enviar a la Papelera (Supr)",
+    "files": "archivos",
+    "total": "Total",
+    "shortcuts": "Atajos",
+    "shortcutsHint": "Espacio: vista previa · Enter: abrir · F2: renombrar · Supr: Papelera · Ctrl+A: todo · Flechas: moverse",
+    "exportCsv": "Exportar CSV",
+    "exportName": "archivos",
+    "emptyTitle": "No hay archivos que coincidan",
+    "emptyDescription": "Prueba con otros filtros.",
+    "columns": {
+      "name": "Nombre",
+      "type": "Tipo",
+      "size": "Tamaño",
+      "modified": "Modificado",
+      "lastUsed": "Último uso"
+    }
+  },
+  "selectionBar": {
+    "selected": "seleccionados",
+    "clear": "Quitar",
+    "move": "Mover a…",
+    "trash": "Papelera"
+  },
+  "trash": {
+    "success_one": "{{count}} elemento enviado a la Papelera",
+    "success_other": "{{count}} elementos enviados a la Papelera",
+    "successBody": "Puedes recuperarlos desde la Papelera de reciclaje.",
+    "failed_one": "{{count}} no se pudo mover",
+    "failed_other": "{{count}} no se pudieron mover",
+    "failedBody": "Puede que estén abiertos o protegidos.",
+    "error": "No se pudo completar",
+    "titleOne": "¿Enviar a la Papelera?",
+    "titleMany": "¿Enviar {{formatted}} elementos a la Papelera?",
+    "description": "Se liberarán <strong>{{size}}</strong>. Podrás recuperarlos desde la Papelera de reciclaje.",
+    "confirm": "Enviar a la Papelera",
+    "more": "y {{count}} más…"
+  },
+  "requireScan": {
+    "title": "Primero escanea un disco o carpeta",
+    "description": "Necesito leer tus archivos para mostrarte esta sección.",
+    "action": "Ir a escanear"
+  },
+  "stale": {
+    "message": "Este escaneo es de <strong>{{when}}</strong>. Puede que haya cambios que todavía no ves.",
+    "hide": "Ocultar aviso"
+  },
+  "directoryList": {
+    "files_one": "{{formatted}} archivo",
+    "files_other": "{{formatted}} archivos"
+  },
+  "chips": {
+    "all": "Todos"
+  },
+  "preview": {
+    "close": "Cerrar vista previa",
+    "folderKind": "Carpeta",
+    "size": "Tamaño",
+    "taken": "Tomada",
+    "camera": "Cámara",
+    "resolution": "Resolución",
+    "modified": "Modificado",
+    "created": "Creado",
+    "folder": "Carpeta",
+    "open": "Abrir",
+    "explorer": "Explorador",
+    "rename": "Renombrar",
+    "move": "Mover",
+    "trash": "Papelera",
+    "truncated": "… (se muestran los primeros 64 KB)",
+    "folderPlaceholder": "Es una carpeta. Ábrela para ver su contenido.",
+    "noPreview": "No hay vista previa para este tipo. Puedes abrirlo con su programa.",
+    "copied": "Ruta copiada",
+    "copyFailed": "No se pudo copiar",
+    "copyPath": "Copiar ruta"
+  },
+  "rename": {
+    "title": "Renombrar",
+    "confirm": "Renombrar",
+    "success": "Nombre cambiado",
+    "error": "No se pudo renombrar"
+  },
+  "operations": {
+    "chooseDestination": "Elige a dónde mover",
+    "moved_one": "{{formatted}} elemento movido",
+    "moved_other": "{{formatted}} elementos movidos",
+    "moveFailed_one": "{{count}} no se pudo mover",
+    "moveFailed_other": "{{count}} no se pudieron mover",
+    "moveError": "No se pudo mover",
+    "exportTitle": "Exportar a CSV",
+    "exported_one": "{{formatted}} fila exportada",
+    "exported_other": "{{formatted}} filas exportadas",
+    "exportError": "No se pudo exportar"
+  },
+  "jobs": {
+    "stopped": "Búsqueda detenida"
+  },
+  "settingsStore": {
+    "saveError": "No se pudo guardar el ajuste"
   }
 }

@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Checkbox, cn } from "@/design-system";
 import type { SortKey } from "../../api/types";
-import { DATE_COLUMN_LABEL, DATE_COLUMN_SORT, GRID_TEMPLATE, type DateColumn } from "./columns";
+import { dateColumnLabel, DATE_COLUMN_SORT, GRID_TEMPLATE, type DateColumn } from "./columns";
 
 interface FileTableHeaderProps {
   sort: SortKey;
@@ -22,6 +23,7 @@ export function FileTableHeader({
   someSelected,
   onToggleAll,
 }: FileTableHeaderProps) {
+  const { t } = useTranslation();
   const sortable = (key: SortKey, label: string, align: "left" | "right" = "left") => {
     const active = sort === key;
     const Arrow = descending ? ArrowDown : ArrowUp;
@@ -50,12 +52,12 @@ export function FileTableHeader({
         checked={allSelected}
         indeterminate={!allSelected && someSelected}
         onChange={onToggleAll}
-        ariaLabel="Seleccionar todo lo visible"
+        ariaLabel={t("fileTable.selectAllVisible")}
       />
-      {sortable("name", "Nombre")}
-      {sortable("category", "Tipo")}
-      {sortable(DATE_COLUMN_SORT[dateColumn], DATE_COLUMN_LABEL[dateColumn])}
-      {sortable("size", "Tamaño", "right")}
+      {sortable("name", t("fileTable.columns.name"))}
+      {sortable("category", t("fileTable.columns.type"))}
+      {sortable(DATE_COLUMN_SORT[dateColumn], dateColumnLabel(dateColumn))}
+      {sortable("size", t("fileTable.columns.size"), "right")}
       <span />
     </div>
   );
