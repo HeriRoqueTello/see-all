@@ -3,10 +3,10 @@ mod hashing;
 use crate::error::{AppError, AppResult};
 use crate::i18n::{t, Msg};
 use crate::model::FileEntry;
-use hashing::{full_hash, partial_hash, PARTIAL_CHUNK};
+use hashing::{full_hash, partial_hash, physical_identity, PARTIAL_CHUNK};
 use rayon::prelude::*;
 use serde::Serialize;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
@@ -70,6 +70,7 @@ pub fn find_duplicates(
         })
     });
     check_cancelled(cancel)?;
+    let same_start = without_hardlinks(same_start);
 
     // Los archivos chicos ya se leyeron completos en el hash parcial
     let (small, large): (Vec<_>, Vec<_>) = same_start
@@ -117,6 +118,22 @@ fn hash_groups(
         groups.entry(key).or_default().push(file);
     }
     groups.into_values().filter(|group| group.len() > 1).collect()
+}
+
+/// Deja una sola ruta por archivo físico. Herramientas como pnpm o Windows (WinSxS) enlazan el mismo
+/// archivo desde muchas carpetas: no son copias y borrarlas no libera espacio.
+fn without_hardlinks(groups: Vec<Vec<FileEntry>>) -> Vec<Vec<FileEntry>> {
+    groups
+        .into_par_iter()
+        .map(|group| {
+            let mut seen = HashSet::new();
+            group
+                .into_iter()
+                .filter(|file| physical_identity(Path::new(&file.path)).map_or(true, |id| seen.insert(id)))
+                .collect::<Vec<_>>()
+        })
+        .filter(|group| group.len() > 1)
+        .collect()
 }
 
 /// Ejecuta `work` mientras un hilo aparte reporta el avance de `counter`.
@@ -236,6 +253,24 @@ mod tests {
         assert_eq!(big_group.wasted, 100_000);
         // El más antiguo va primero
         assert!(big_group.files[0].path.ends_with("b.bin"));
+
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn hardlinks_are_not_duplicates() {
+        let dir = std::env::temp_dir().join(format!("see-all-hardlinks-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+
+        let original = dir.join("original.bin");
+        let link = dir.join("enlace.bin");
+        fs::write(&original, vec![3u8; 50_000]).unwrap();
+        fs::hard_link(&original, &link).unwrap();
+        let entries = vec![entry(&original, 50_000, 1), entry(&link, 50_000, 2)];
+
+        let report = find_duplicates(entries, &AtomicBool::new(false), |_| {}).unwrap();
+        assert!(report.groups.is_empty());
 
         fs::remove_dir_all(dir).unwrap();
     }

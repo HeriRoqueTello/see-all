@@ -24,6 +24,29 @@ pub fn partial_hash(path: &Path, size: u64) -> io::Result<String> {
     Ok(hasher.finalize().to_hex().to_string())
 }
 
+/// Identifica el archivo físico en el disco (volumen y número de archivo). Dos rutas con la misma
+/// identidad son enlaces duros (hardlinks) al mismo contenido: borrar una no libera espacio.
+#[cfg(windows)]
+pub fn physical_identity(path: &Path) -> Option<(u32, u64)> {
+    use std::os::windows::io::AsRawHandle;
+    use windows_sys::Win32::Storage::FileSystem::{GetFileInformationByHandle, BY_HANDLE_FILE_INFORMATION};
+
+    let file = File::open(path).ok()?;
+    // SAFETY: la estructura se llena por completo si la llamada tiene éxito y el handle es válido mientras vive `file`
+    let mut info: BY_HANDLE_FILE_INFORMATION = unsafe { std::mem::zeroed() };
+    let ok = unsafe { GetFileInformationByHandle(file.as_raw_handle() as _, &mut info) };
+    if ok == 0 {
+        return None;
+    }
+    let index = (u64::from(info.nFileIndexHigh) << 32) | u64::from(info.nFileIndexLow);
+    Some((info.dwVolumeSerialNumber, index))
+}
+
+#[cfg(not(windows))]
+pub fn physical_identity(_path: &Path) -> Option<(u32, u64)> {
+    None
+}
+
 /// Abre el archivo avisando a Windows que se va a leer de corrido una sola vez: lee por adelantado
 /// y no llena la caché del sistema con datos que no se van a volver a usar.
 fn open_sequential(path: &Path) -> io::Result<File> {
