@@ -1,19 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, type ComponentType } from "react";
 import { ClickSpark, Toaster, toast } from "@/design-system";
 import { CommandPalette, usePaletteShortcut } from "@/features/command-palette/CommandPalette";
-import { CleanupPage } from "@/features/cleanup/CleanupPage";
-import { DashboardPage } from "@/features/dashboard/DashboardPage";
-import { DuplicatesPage } from "@/features/duplicates/DuplicatesPage";
-import { ExplorerPage } from "@/features/explorer/ExplorerPage";
-import { HeavyFilesPage } from "@/features/heavy/HeavyFilesPage";
 import { HomePage } from "@/features/home/HomePage";
-import { MapPage } from "@/features/map/MapPage";
-import { OrganizerPage } from "@/features/organizer/OrganizerPage";
-import { ProgramsPage } from "@/features/programs/ProgramsPage";
-import { SettingsPage } from "@/features/settings/SettingsPage";
-import { SimilarPage } from "@/features/similar/SimilarPage";
-import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
 import { i18n } from "@/i18n";
 import { onAutoOrganized } from "@/shared/api/commands";
 import { FileActionsLayer } from "@/shared/file-actions";
@@ -27,19 +16,25 @@ import { useNavigation, type RouteId } from "./navigation";
 import { useLaunchRequests } from "./useLaunchRequests";
 import { useUpdateStore } from "@/features/updates/updateStore";
 
+/** Carga el código de una pantalla recién la primera vez que se abre. */
+function lazyPage<M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M) {
+  return lazy(async () => ({ default: (await load())[name] as ComponentType }));
+}
+
+// Inicio se carga de entrada porque es la primera pantalla; el resto, a pedido
 const PAGES: Record<RouteId, ComponentType> = {
   home: HomePage,
-  dashboard: DashboardPage,
-  map: MapPage,
-  explorer: ExplorerPage,
-  heavy: HeavyFilesPage,
-  unused: UnusedFilesPage,
-  duplicates: DuplicatesPage,
-  similar: SimilarPage,
-  cleanup: CleanupPage,
-  organizer: OrganizerPage,
-  programs: ProgramsPage,
-  settings: SettingsPage,
+  dashboard: lazyPage(() => import("@/features/dashboard/DashboardPage"), "DashboardPage"),
+  map: lazyPage(() => import("@/features/map/MapPage"), "MapPage"),
+  explorer: lazyPage(() => import("@/features/explorer/ExplorerPage"), "ExplorerPage"),
+  heavy: lazyPage(() => import("@/features/heavy/HeavyFilesPage"), "HeavyFilesPage"),
+  unused: lazyPage(() => import("@/features/unused/UnusedFilesPage"), "UnusedFilesPage"),
+  duplicates: lazyPage(() => import("@/features/duplicates/DuplicatesPage"), "DuplicatesPage"),
+  similar: lazyPage(() => import("@/features/similar/SimilarPage"), "SimilarPage"),
+  cleanup: lazyPage(() => import("@/features/cleanup/CleanupPage"), "CleanupPage"),
+  organizer: lazyPage(() => import("@/features/organizer/OrganizerPage"), "OrganizerPage"),
+  programs: lazyPage(() => import("@/features/programs/ProgramsPage"), "ProgramsPage"),
+  settings: lazyPage(() => import("@/features/settings/SettingsPage"), "SettingsPage"),
 };
 
 export function App() {
@@ -80,7 +75,9 @@ export function App() {
               exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Page />
+              <Suspense fallback={null}>
+                <Page />
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
