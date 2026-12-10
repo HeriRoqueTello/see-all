@@ -1,0 +1,42 @@
+{
+  "noDate": "No date",
+  "categories": {
+    "image": "Images",
+    "video": "Videos",
+    "audio": "Audio",
+    "document": "Documents",
+    "sheet": "Spreadsheets and slides",
+    "archive": "Archives",
+    "installer": "Installers",
+    "code": "Code",
+    "font": "Fonts",
+    "other": "Other",
+    "folders": "Folders"
+  },
+  "knownFolders": {
+    "downloads": "Downloads",
+    "desktop": "Desktop",
+    "documents": "Documents",
+    "pictures": "Pictures",
+    "videos": "Videos",
+    "music": "Music"
+  },
+  "navSections": {
+    "analyze": "Analyze",
+    "act": "Organize and clean"
+  },
+  "nav": {
+    "home": "Scan",
+    "dashboard": "Dashboard",
+    "map": "Disk map",
+    "explorer": "Explore",
+    "heavy": "Largest",
+    "unused": "Unused",
+    "duplicates": "Duplicates",
+    "similar": "Similar photos",
+    "organizer": "Organize folder",
+    "cleanup": "Cleanup",
+    "programs": "Programs",
+    "settings": "Settings"
+  }
+}

@@ -1,6 +1,7 @@
 import { CloudDownload, FolderInput, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
 import { UpdatesSection } from "@/features/updates/UpdatesSection";
 import { PageHeader, SegmentedControl, Toggle, type SegmentOption } from "@/design-system";
+import { LANGUAGES, type Language } from "@/i18n";
 import type { Theme } from "@/shared/api/types";
 import { Page } from "@/shared/components/Page";
 import { useSettingsStore } from "@/shared/store/settingsStore";
@@ -13,6 +14,8 @@ const DISK_LIMITS: SegmentOption<number>[] = [
   { value: 90, label: "90%" },
   { value: 95, label: "95%" },
 ];
+
+const LANGUAGE_OPTIONS: SegmentOption<Language>[] = LANGUAGES.map(({ code, label }) => ({ value: code, label }));
 
 const THEMES: SegmentOption<Theme>[] = [
   { value: "dark", label: "Oscuro" },
@@ -36,6 +39,11 @@ export function SettingsPage() {
 
       <SettingsSection icon={Palette} title="Apariencia" description="Tema de la interfaz.">
         <SegmentedControl options={THEMES} value={settings.theme} onChange={(theme) => void update({ theme })} />
+        <SegmentedControl
+          options={LANGUAGE_OPTIONS}
+          value={(settings.language || "es") as Language}
+          onChange={(language) => void update({ language })}
+        />
       </SettingsSection>
 
       <SettingsSection

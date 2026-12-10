@@ -195,6 +195,8 @@ export type Theme = "dark" | "light";
 
 export interface Settings {
   theme: Theme;
+  /** "es", "en" o "pt"; vacío hasta detectar el idioma del sistema */
+  language: string;
   excludedPaths: string[];
   autoOrganizeDownloads: boolean;
   organizeByDate: boolean;

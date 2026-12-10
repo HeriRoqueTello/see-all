@@ -12,6 +12,7 @@ import {
   Type,
   type LucideIcon,
 } from "lucide-react";
+import { i18n } from "@/i18n";
 import type { Category } from "../api/types";
 
 interface CategoryMeta {
@@ -20,26 +21,33 @@ interface CategoryMeta {
   icon: LucideIcon;
 }
 
+/** El nombre se lee en el idioma actual cada vez que se usa. Coincide con la carpeta que crea el motor. */
+function translatedMeta(key: string, color: string, icon: LucideIcon): CategoryMeta {
+  return {
+    get label() {
+      return i18n.t(`common:${key}`);
+    },
+    color,
+    icon,
+  };
+}
+
 /** Nombre, color e ícono de cada categoría. Única fuente para toda la interfaz. */
 export const CATEGORY_META: Record<Category, CategoryMeta> = {
-  image: { label: "Imágenes", color: "var(--color-cat-image)", icon: Image },
-  video: { label: "Videos", color: "var(--color-cat-video)", icon: Film },
-  audio: { label: "Audio", color: "var(--color-cat-audio)", icon: Music },
-  document: { label: "Documentos", color: "var(--color-cat-document)", icon: FileText },
-  sheet: { label: "Hojas y presentaciones", color: "var(--color-cat-sheet)", icon: FileSpreadsheet },
-  archive: { label: "Comprimidos", color: "var(--color-cat-archive)", icon: FileArchive },
-  installer: { label: "Instaladores", color: "var(--color-cat-installer)", icon: AppWindow },
-  code: { label: "Código", color: "var(--color-cat-code)", icon: Code2 },
-  font: { label: "Fuentes", color: "var(--color-cat-font)", icon: Type },
-  other: { label: "Otros", color: "var(--color-cat-other)", icon: FileQuestion },
+  image: translatedMeta("categories.image", "var(--color-cat-image)", Image),
+  video: translatedMeta("categories.video", "var(--color-cat-video)", Film),
+  audio: translatedMeta("categories.audio", "var(--color-cat-audio)", Music),
+  document: translatedMeta("categories.document", "var(--color-cat-document)", FileText),
+  sheet: translatedMeta("categories.sheet", "var(--color-cat-sheet)", FileSpreadsheet),
+  archive: translatedMeta("categories.archive", "var(--color-cat-archive)", FileArchive),
+  installer: translatedMeta("categories.installer", "var(--color-cat-installer)", AppWindow),
+  code: translatedMeta("categories.code", "var(--color-cat-code)", Code2),
+  font: translatedMeta("categories.font", "var(--color-cat-font)", Type),
+  other: translatedMeta("categories.other", "var(--color-cat-other)", FileQuestion),
 };
 
 /** Meta para las carpetas que se mueven a "Carpetas" al ordenar. */
-export const FOLDER_META: CategoryMeta = {
-  label: "Carpetas",
-  color: "var(--color-cat-folder)",
-  icon: Folder,
-};
+export const FOLDER_META: CategoryMeta = translatedMeta("categories.folders", "var(--color-cat-folder)", Folder);
 
 export const ALL_CATEGORIES = Object.keys(CATEGORY_META) as Category[];
 

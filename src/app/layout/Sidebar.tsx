@@ -4,7 +4,7 @@ import { cn, springSnappy } from "@/design-system";
 import { usePalette } from "@/features/command-palette/paletteStore";
 import { formatBytes, formatNumber, formatRelative } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
-import { NAV_ITEMS, NAV_SECTION_LABELS, SETTINGS_ITEM, useNavigation, type NavItem, type NavSection } from "../navigation";
+import { NAV_ITEMS, navSectionLabel, SETTINGS_ITEM, useNavigation, type NavItem, type NavSection } from "../navigation";
 import { Logo } from "./Logo";
 
 const SECTIONS: NavSection[] = ["start", "analyze", "act"];
@@ -37,9 +37,9 @@ export function Sidebar() {
       <nav className="mt-3 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-2">
         {SECTIONS.map((section) => (
           <div key={section} className="flex flex-col gap-0.5">
-            {NAV_SECTION_LABELS[section] && (
+            {navSectionLabel(section) && (
               <p className="mt-3 mb-1 px-3.5 text-[10px] font-semibold tracking-[0.14em] text-subtle uppercase">
-                {NAV_SECTION_LABELS[section]}
+                {navSectionLabel(section)}
               </p>
             )}
             {NAV_ITEMS.filter((item) => item.section === section).map((item) => (

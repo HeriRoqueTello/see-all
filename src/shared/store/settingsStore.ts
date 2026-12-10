@@ -1,10 +1,12 @@
 import { create } from "zustand";
 import { toast } from "@/design-system";
 import { api, errorMessage } from "../api/commands";
+import { detectLanguage, setLanguage, type Language } from "@/i18n";
 import type { Settings } from "../api/types";
 
 const DEFAULT_SETTINGS: Settings = {
   theme: "dark",
+  language: "",
   excludedPaths: [],
   autoOrganizeDownloads: false,
   organizeByDate: false,
@@ -32,6 +34,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const settings = await api.getSettings();
     applyTheme(settings);
     set({ settings, loaded: true });
+    // La primera vez se usa el idioma del sistema y se guarda para el motor
+    if (!settings.language) {
+      await get().update({ language: detectLanguage() });
+    } else {
+      setLanguage(settings.language as Language);
+    }
   },
 
   update: async (changes) => {
@@ -39,6 +47,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const next = { ...previous, ...changes };
     // Se aplica al instante y se revierte si el motor no pudo guardar
     applyTheme(next);
+    if (changes.language) setLanguage(changes.language as Language);
     set({ settings: next });
     try {
       set({ settings: await api.updateSettings(next) });

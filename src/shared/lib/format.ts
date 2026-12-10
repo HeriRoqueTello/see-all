@@ -1,3 +1,5 @@
+import { currentLocale, i18n } from "@/i18n";
+
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
 const SECONDS_PER_DAY = 86_400;
 
@@ -10,32 +12,29 @@ export function formatBytes(bytes: number, decimals = 1): string {
   return `${value.toFixed(digits)} ${BYTE_UNITS[exponent]}`;
 }
 
-/** 12345 -> "12.345" */
+/** 12345 -> "12.345" o "12,345" según el idioma */
 export function formatNumber(value: number): string {
-  return Math.round(value).toLocaleString("es");
+  return Math.round(value).toLocaleString(currentLocale());
 }
 
-/** Fecha Unix (segundos) -> "9 dic 2026" */
+/** Fecha Unix (segundos) -> "9 dic 2026" según el idioma */
 export function formatDate(unixSeconds: number): string {
-  if (!unixSeconds) return "Sin fecha";
-  return new Date(unixSeconds * 1000).toLocaleDateString("es", {
+  if (!unixSeconds) return i18n.t("common:noDate");
+  return new Date(unixSeconds * 1000).toLocaleDateString(currentLocale(), {
     day: "numeric",
     month: "short",
     year: "numeric",
   });
 }
 
-/** Fecha Unix (segundos) -> "hace 3 meses" */
+/** Fecha Unix (segundos) -> "hace 3 meses", "3 months ago"... con Intl según el idioma */
 export function formatRelative(unixSeconds: number, now = Date.now() / 1000): string {
-  if (!unixSeconds) return "Sin fecha";
+  if (!unixSeconds) return i18n.t("common:noDate");
+  const relative = new Intl.RelativeTimeFormat(currentLocale(), { numeric: "auto" });
   const days = Math.floor((now - unixSeconds) / SECONDS_PER_DAY);
-  if (days < 1) return "hoy";
-  if (days < 2) return "ayer";
-  if (days < 30) return `hace ${days} días`;
-  const months = Math.floor(days / 30);
-  if (months < 12) return months === 1 ? "hace 1 mes" : `hace ${months} meses`;
-  const years = Math.floor(days / 365);
-  return years === 1 ? "hace 1 año" : `hace ${years} años`;
+  if (days < 30) return relative.format(-days, "day");
+  if (days < 365) return relative.format(-Math.floor(days / 30), "month");
+  return relative.format(-Math.floor(days / 365), "year");
 }
 
 /** Milisegundos -> "1 min 12 s" */

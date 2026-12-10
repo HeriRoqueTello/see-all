@@ -1,0 +1,42 @@
+{
+  "noDate": "Sem data",
+  "categories": {
+    "image": "Imagens",
+    "video": "Vídeos",
+    "audio": "Áudio",
+    "document": "Documentos",
+    "sheet": "Planilhas e apresentações",
+    "archive": "Compactados",
+    "installer": "Instaladores",
+    "code": "Código",
+    "font": "Fontes",
+    "other": "Outros",
+    "folders": "Pastas"
+  },
+  "knownFolders": {
+    "downloads": "Downloads",
+    "desktop": "Área de trabalho",
+    "documents": "Documentos",
+    "pictures": "Imagens",
+    "videos": "Vídeos",
+    "music": "Músicas"
+  },
+  "navSections": {
+    "analyze": "Analisar",
+    "act": "Organizar e limpar"
+  },
+  "nav": {
+    "home": "Varrer",
+    "dashboard": "Painel",
+    "map": "Mapa do disco",
+    "explorer": "Explorar",
+    "heavy": "Maiores",
+    "unused": "Sem uso",
+    "duplicates": "Duplicados",
+    "similar": "Fotos parecidas",
+    "organizer": "Organizar pasta",
+    "cleanup": "Limpeza",
+    "programs": "Programas",
+    "settings": "Configurações"
+  }
+}

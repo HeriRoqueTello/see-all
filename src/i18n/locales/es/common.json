@@ -1,0 +1,42 @@
+{
+  "noDate": "Sin fecha",
+  "categories": {
+    "image": "Imágenes",
+    "video": "Videos",
+    "audio": "Audio",
+    "document": "Documentos",
+    "sheet": "Hojas y presentaciones",
+    "archive": "Comprimidos",
+    "installer": "Instaladores",
+    "code": "Código",
+    "font": "Fuentes",
+    "other": "Otros",
+    "folders": "Carpetas"
+  },
+  "knownFolders": {
+    "downloads": "Descargas",
+    "desktop": "Escritorio",
+    "documents": "Documentos",
+    "pictures": "Imágenes",
+    "videos": "Videos",
+    "music": "Música"
+  },
+  "navSections": {
+    "analyze": "Analizar",
+    "act": "Ordenar y limpiar"
+  },
+  "nav": {
+    "home": "Escanear",
+    "dashboard": "Dashboard",
+    "map": "Mapa del disco",
+    "explorer": "Explorar",
+    "heavy": "Pesados",
+    "unused": "Sin usar",
+    "duplicates": "Duplicados",
+    "similar": "Fotos parecidas",
+    "organizer": "Ordenar carpeta",
+    "cleanup": "Limpieza",
+    "programs": "Programas",
+    "settings": "Ajustes"
+  }
+}
