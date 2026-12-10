@@ -153,7 +153,9 @@
     "noPreview": "There's no preview for this type. You can open it with its app.",
     "copied": "Path copied",
     "copyFailed": "Couldn't copy",
-    "copyPath": "Copy path"
+    "copyPath": "Copy path",
+    "onlineDeferred": "This file is on your phone or in the cloud. Previewing it downloads it.",
+    "loadOnline": "Load preview"
   },
   "rename": {
     "title": "Rename",
@@ -182,5 +184,53 @@
   "onlineFiles": {
     "label": "Include phone and cloud",
     "hint": "They get downloaded to compare them, it can take a while"
+  },
+  "pathContext": {
+    "system": {
+      "label": "System",
+      "labelWithSource": "System",
+      "hint": "Part of Windows. Deleting it can stop the computer from booting. Best left alone."
+    },
+    "gameSave": {
+      "label": "Saved games",
+      "labelWithSource": "{{source}} saves",
+      "hint": "Games keep your progress and settings here. Delete it and you lose your saves."
+    },
+    "game": {
+      "label": "Game",
+      "labelWithSource": "{{source}} game",
+      "hint": "Files of an installed game. Delete them and the game stops working and has to be downloaded again. To free space, uninstall it from {{source}}."
+    },
+    "devCritical": {
+      "label": "Development",
+      "labelWithSource": "{{source}}",
+      "hint": "Data that can't be recovered: a repository's history or virtual machine and container disks. Deleting it loses that work."
+    },
+    "program": {
+      "label": "Installed program",
+      "labelWithSource": "Installed program",
+      "hint": "Files of a program. Delete them and the program breaks. To free space, uninstall it from Programs."
+    },
+    "devRegenerable": {
+      "label": "Dependencies",
+      "labelWithSource": "{{source}} dependencies",
+      "hint": "Safe to delete: it gets downloaded or generated again when you need it (for example with npm install). The project won't run until then."
+    },
+    "devTool": {
+      "label": "Developer tool",
+      "labelWithSource": "Tool: {{source}}",
+      "hint": "A programming tool installation. Delete it and you'll have to reinstall it to keep using it."
+    },
+    "appData": {
+      "label": "App data",
+      "labelWithSource": "App data",
+      "hint": "Settings, sessions and caches of your apps. Caches can be deleted, but other files keep settings or data you would lose."
+    },
+    "online": {
+      "label": "Phone or cloud",
+      "labelWithSource": "Phone or cloud",
+      "hint": "It lives on your linked phone or in the cloud. Opening it downloads it; deleting it here may delete it there too."
+    },
+    "trashWarning": "Careful with what you're deleting"
   }
 }

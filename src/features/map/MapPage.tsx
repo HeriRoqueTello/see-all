@@ -6,9 +6,11 @@ import { api, errorMessage } from "@/shared/api/commands";
 import { fileActions } from "@/shared/file-actions";
 import type { TreeLevel, TreeNode } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { PathContextIcon } from "@/shared/components/PathContextBadge";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { formatBytes, formatNumber } from "@/shared/lib/format";
+import { detectPathContext } from "@/shared/lib/pathContext";
 import { useScanStore } from "@/shared/store/scanStore";
 import { Breadcrumb } from "./components/Breadcrumb";
 import { Treemap } from "./components/Treemap";
@@ -105,7 +107,10 @@ function MapContent() {
                 >
                   <CategoryIcon category={node.category} size={24} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px]">{node.name}</p>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <p className="truncate text-[13px]">{node.name}</p>
+                      <NodeContext path={node.path} isRest={node.isRest} />
+                    </div>
                     {node.isDir && <p className="text-[11px] text-subtle">{t("files", { count: node.files, formatted: formatNumber(node.files) })}</p>}
                   </div>
                   <span className="font-mono text-xs text-muted tabular">{formatBytes(node.size)}</span>
@@ -117,4 +122,10 @@ function MapContent() {
       </div>
     </div>
   );
+}
+
+/** Ícono de aviso si la carpeta es de un juego, del sistema, de desarrollo... */
+function NodeContext({ path, isRest }: { path: string; isRest: boolean }) {
+  const context = isRest ? null : detectPathContext(path);
+  return context ? <PathContextIcon context={context} /> : null;
 }

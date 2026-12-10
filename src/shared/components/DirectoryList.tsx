@@ -5,6 +5,8 @@ import { fadeUpItem, ProgressBar, staggerContainer } from "@/design-system";
 import { api } from "../api/commands";
 import type { DirStat } from "../api/types";
 import { formatBytes, formatNumber, parentPath } from "../lib/format";
+import { detectPathContext } from "../lib/pathContext";
+import { PathContextBadge } from "./PathContextBadge";
 
 interface DirectoryListProps {
   dirs: DirStat[];
@@ -28,7 +30,10 @@ export function DirectoryList({ dirs }: DirectoryListProps) {
           <FolderOpen size={16} className="shrink-0 text-cat-folder" />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="truncate text-sm font-medium">{dir.name}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="truncate text-sm font-medium">{dir.name}</span>
+                <DirContext path={dir.path} />
+              </span>
               <span className="shrink-0 font-mono text-xs text-fg tabular">{formatBytes(dir.size)}</span>
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-3 text-[11px] text-subtle">
@@ -41,4 +46,9 @@ export function DirectoryList({ dirs }: DirectoryListProps) {
       ))}
     </motion.ul>
   );
+}
+
+function DirContext({ path }: { path: string }) {
+  const context = detectPathContext(path);
+  return context ? <PathContextBadge context={context} className="shrink-0" /> : null;
 }

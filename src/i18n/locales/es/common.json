@@ -153,7 +153,9 @@
     "noPreview": "No hay vista previa para este tipo. Puedes abrirlo con su programa.",
     "copied": "Ruta copiada",
     "copyFailed": "No se pudo copiar",
-    "copyPath": "Copiar ruta"
+    "copyPath": "Copiar ruta",
+    "onlineDeferred": "Este archivo está en el celular o en la nube. Ver la vista previa lo descarga.",
+    "loadOnline": "Cargar vista previa"
   },
   "rename": {
     "title": "Renombrar",
@@ -182,5 +184,53 @@
   "onlineFiles": {
     "label": "Incluir celular y nube",
     "hint": "Se descargan para compararlos, puede tardar"
+  },
+  "pathContext": {
+    "system": {
+      "label": "Sistema",
+      "labelWithSource": "Sistema",
+      "hint": "Es parte de Windows. Borrarlo puede impedir que el equipo arranque. Mejor no tocarlo."
+    },
+    "gameSave": {
+      "label": "Partidas guardadas",
+      "labelWithSource": "Partidas de {{source}}",
+      "hint": "Aquí los juegos guardan tu progreso y configuración. Si lo borras, pierdes las partidas."
+    },
+    "game": {
+      "label": "Juego",
+      "labelWithSource": "Juego de {{source}}",
+      "hint": "Archivos de un juego instalado. Si los borras, el juego deja de funcionar y tendrás que descargarlo de nuevo. Para liberar espacio, desinstálalo desde {{source}}."
+    },
+    "devCritical": {
+      "label": "Desarrollo",
+      "labelWithSource": "{{source}}",
+      "hint": "Datos que no se pueden recuperar: historial de un repositorio o discos de máquinas virtuales y contenedores. Borrarlo pierde ese trabajo."
+    },
+    "program": {
+      "label": "Programa instalado",
+      "labelWithSource": "Programa instalado",
+      "hint": "Archivos de un programa. Si los borras, el programa se rompe. Para liberar espacio, desinstálalo desde Programas."
+    },
+    "devRegenerable": {
+      "label": "Dependencias",
+      "labelWithSource": "Dependencias de {{source}}",
+      "hint": "Se puede borrar sin miedo: se vuelve a descargar o generar cuando lo necesites (por ejemplo con npm install). El proyecto no funcionará hasta entonces."
+    },
+    "devTool": {
+      "label": "Herramienta de desarrollo",
+      "labelWithSource": "Herramienta: {{source}}",
+      "hint": "Instalación de una herramienta de programación. Si la borras, tendrás que reinstalarla para seguir usándola."
+    },
+    "appData": {
+      "label": "Datos de apps",
+      "labelWithSource": "Datos de apps",
+      "hint": "Configuración, sesiones y cachés de tus aplicaciones. Las cachés se pueden borrar, pero otros archivos guardan ajustes o datos que se pierden."
+    },
+    "online": {
+      "label": "Celular o nube",
+      "labelWithSource": "Celular o nube",
+      "hint": "Vive en el celular vinculado o en la nube. Abrirlo lo descarga; borrarlo aquí puede borrarlo también allá."
+    },
+    "trashWarning": "Ojo con lo que vas a borrar"
   }
 }

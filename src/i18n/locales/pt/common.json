@@ -153,7 +153,9 @@
     "noPreview": "Não há pré-visualização para este tipo. Você pode abri-lo com o programa dele.",
     "copied": "Caminho copiado",
     "copyFailed": "Não foi possível copiar",
-    "copyPath": "Copiar caminho"
+    "copyPath": "Copiar caminho",
+    "onlineDeferred": "Este arquivo está no celular ou na nuvem. Ver a prévia baixa o arquivo.",
+    "loadOnline": "Carregar prévia"
   },
   "rename": {
     "title": "Renomear",
@@ -182,5 +184,53 @@
   "onlineFiles": {
     "label": "Incluir celular e nuvem",
     "hint": "São baixados para comparar, pode demorar"
+  },
+  "pathContext": {
+    "system": {
+      "label": "Sistema",
+      "labelWithSource": "Sistema",
+      "hint": "Faz parte do Windows. Apagar pode impedir o computador de iniciar. Melhor não mexer."
+    },
+    "gameSave": {
+      "label": "Jogos salvos",
+      "labelWithSource": "Saves de {{source}}",
+      "hint": "Aqui os jogos guardam seu progresso e configurações. Se apagar, você perde os saves."
+    },
+    "game": {
+      "label": "Jogo",
+      "labelWithSource": "Jogo da {{source}}",
+      "hint": "Arquivos de um jogo instalado. Se apagar, o jogo para de funcionar e terá que ser baixado de novo. Para liberar espaço, desinstale pela {{source}}."
+    },
+    "devCritical": {
+      "label": "Desenvolvimento",
+      "labelWithSource": "{{source}}",
+      "hint": "Dados que não podem ser recuperados: histórico de um repositório ou discos de máquinas virtuais e contêineres. Apagar perde esse trabalho."
+    },
+    "program": {
+      "label": "Programa instalado",
+      "labelWithSource": "Programa instalado",
+      "hint": "Arquivos de um programa. Se apagar, o programa quebra. Para liberar espaço, desinstale em Programas."
+    },
+    "devRegenerable": {
+      "label": "Dependências",
+      "labelWithSource": "Dependências de {{source}}",
+      "hint": "Pode apagar sem medo: é baixado ou gerado de novo quando precisar (por exemplo com npm install). O projeto não roda até lá."
+    },
+    "devTool": {
+      "label": "Ferramenta de desenvolvimento",
+      "labelWithSource": "Ferramenta: {{source}}",
+      "hint": "Instalação de uma ferramenta de programação. Se apagar, terá que reinstalar para continuar usando."
+    },
+    "appData": {
+      "label": "Dados de apps",
+      "labelWithSource": "Dados de apps",
+      "hint": "Configurações, sessões e caches dos seus apps. Os caches podem ser apagados, mas outros arquivos guardam ajustes ou dados que seriam perdidos."
+    },
+    "online": {
+      "label": "Celular ou nuvem",
+      "labelWithSource": "Celular ou nuvem",
+      "hint": "Fica no celular vinculado ou na nuvem. Abrir baixa o arquivo; apagar aqui pode apagar lá também."
+    },
+    "trashWarning": "Cuidado com o que vai apagar"
   }
 }

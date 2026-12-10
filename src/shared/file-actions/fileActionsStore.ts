@@ -7,6 +7,8 @@ export interface FileTarget {
   name: string;
   size: number;
   category?: Category | null;
+  /** Vive en el celular vinculado o en la nube */
+  online?: boolean;
 }
 
 interface FileActionsState {

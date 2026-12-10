@@ -4,13 +4,16 @@ import { Trans, useTranslation } from "react-i18next";
 import { Button, Dialog, toast } from "@/design-system";
 import { api, errorMessage } from "../../api/commands";
 import { formatBytes, formatNumber } from "../../lib/format";
+import { riskyContexts } from "../../lib/pathContext";
 import { useScanStore } from "../../store/scanStore";
+import { PathContextNotice } from "../PathContextBadge";
 
 /** Lo mínimo que necesita el diálogo: sirve para archivos y para carpetas. */
 export interface TrashTarget {
   path: string;
   name: string;
   size: number;
+  online?: boolean;
 }
 
 interface TrashDialogProps {
@@ -28,6 +31,7 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
   const [working, setWorking] = useState(false);
   const markIndexChanged = useScanStore((state) => state.markIndexChanged);
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+  const warnings = riskyContexts(files);
 
   const confirm = async () => {
     setWorking(true);
@@ -73,6 +77,14 @@ export function TrashDialog({ files, onClose, onDone }: TrashDialogProps) {
         </>
       }
     >
+      {warnings.length > 0 && (
+        <div className="mb-3 flex flex-col gap-2">
+          <p className="text-xs font-semibold tracking-wide text-warning uppercase">{t("pathContext.trashWarning")}</p>
+          {warnings.map((context) => (
+            <PathContextNotice key={`${context.kind}:${context.source ?? ""}`} context={context} />
+          ))}
+        </div>
+      )}
       <ul className="flex flex-col gap-1 rounded-md border border-line bg-surface-2 p-3 text-xs">
         {files.slice(0, PREVIEW_LIMIT).map((file) => (
           <li key={file.path} className="flex justify-between gap-3">

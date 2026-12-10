@@ -8,6 +8,8 @@ import { fileActions } from "../../file-actions/fileActionsStore";
 import { CATEGORY_META } from "../../lib/categories";
 import { formatBytes, formatDate, formatRelative, lastUsed, parentPath } from "../../lib/format";
 import { CategoryIcon } from "../CategoryIcon";
+import { PathContextIcon } from "../PathContextBadge";
+import { detectPathContext } from "../../lib/pathContext";
 import { GRID_TEMPLATE, type DateColumn } from "./columns";
 
 interface FileRowProps {
@@ -24,6 +26,7 @@ function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle
   const { t } = useTranslation();
   const meta = CATEGORY_META[file.category];
   const date = dateColumn === "lastUsed" ? lastUsed(file) : file.modified;
+  const context = detectPathContext(file.path, file.online);
 
   return (
     <div
@@ -46,9 +49,12 @@ function FileRowComponent({ file, index, selected, focused, dateColumn, onToggle
       <div className="flex min-w-0 items-center gap-3 pr-4">
         <CategoryIcon category={file.category} size={34} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium" title={file.name}>
-            {file.name}
-          </p>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <p className="truncate text-sm font-medium" title={file.name}>
+              {file.name}
+            </p>
+            {context && <PathContextIcon context={context} />}
+          </div>
           <p className="truncate text-[11px] text-subtle" title={file.path}>
             {parentPath(file.path)}
           </p>

@@ -7,6 +7,8 @@ import { Button, Skeleton, springSoft, toast } from "@/design-system";
 import { api, errorMessage } from "../api/commands";
 import type { PreviewInfo } from "../api/types";
 import { CategoryIcon } from "../components/CategoryIcon";
+import { PathContextNotice } from "../components/PathContextBadge";
+import { detectPathContext } from "../lib/pathContext";
 import { CATEGORY_META } from "../lib/categories";
 import { formatBytes, formatDate, parentPath } from "../lib/format";
 import { fileActions, useFileActions, type FileTarget } from "./fileActionsStore";
@@ -47,6 +49,10 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
   const { t } = useTranslation();
   const [info, setInfo] = useState<PreviewInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Lo que vive en el celular o la nube se descarga al leerlo: solo se carga si el usuario lo pide
+  const [loadOnline, setLoadOnline] = useState(false);
+  const deferMedia = Boolean(target.online) && !loadOnline;
+  const context = detectPathContext(target.path, target.online);
 
   useEffect(() => {
     api
@@ -78,9 +84,21 @@ function PreviewContent({ target, onClose }: { target: FileTarget; onClose: () =
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        {context && (
+          <div className="mb-4">
+            <PathContextNotice context={context} />
+          </div>
+        )}
         <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl border border-line bg-bg/60">
           {error ? (
             <p className="p-6 text-center text-sm text-danger">{error}</p>
+          ) : deferMedia ? (
+            <div className="flex flex-col items-center gap-3 p-6 text-center">
+              <p className="text-sm text-muted">{t("preview.onlineDeferred")}</p>
+              <Button size="sm" variant="secondary" onClick={() => setLoadOnline(true)}>
+                {t("preview.loadOnline")}
+              </Button>
+            </div>
           ) : info ? (
             <PreviewMedia path={target.path} info={info} />
           ) : (
