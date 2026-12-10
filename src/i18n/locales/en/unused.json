@@ -1,0 +1,14 @@
+{
+  "periods": {
+    "sixMonths": "6 months",
+    "oneYear": "1 year",
+    "twoYears": "2 years",
+    "threeYears": "3 years"
+  },
+  "eyebrow": "Unused",
+  "title": "Forgotten files",
+  "description": "Files you haven't opened or changed in a while, largest first.",
+  "note": "Last used is the most recent of the last modification and the last access. Windows sometimes doesn't record access, so both are combined.",
+  "emptyTitle": "Everything was used recently",
+  "emptyDescription": "No unused files in that period."
+}

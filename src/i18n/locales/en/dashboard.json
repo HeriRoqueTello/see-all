@@ -1,0 +1,71 @@
+{
+  "header": {
+    "eyebrow": "Overview",
+    "scanned": "Scanned {{when}} in {{duration}} · {{dirs}} folders",
+    "noAccess_one": "{{formatted}} not accessible",
+    "noAccess_other": "{{formatted}} not accessible"
+  },
+  "files_one": "{{formatted}} file",
+  "files_other": "{{formatted}} files",
+  "largestDirs": "Largest folders",
+  "byType": {
+    "title": "Space by type",
+    "hint": "Click a type to see its files"
+  },
+  "largestFiles": {
+    "title": "Largest files",
+    "seeAll": "See all"
+  },
+  "growth": {
+    "title": "Space over time",
+    "saved_one": "{{count}} saved scan of this folder",
+    "saved_other": "{{count}} saved scans of this folder",
+    "empty": "Scan this folder again another day and you'll see here how it changes and what grew.",
+    "chartLabel": "Space used",
+    "filesSince_one": "{{formatted}} file since {{date}}",
+    "filesSince_other": "{{formatted}} files since {{date}}",
+    "noChanges": "No folder changed in size."
+  },
+  "bento": {
+    "total": {
+      "label": "Space used",
+      "title": "Everything scanned",
+      "description": "{{dirs}} folders in {{root}}"
+    },
+    "files": {
+      "label": "Files",
+      "title": "Files",
+      "description_one": "{{formatted}} empty",
+      "description_other": "{{formatted}} empty"
+    },
+    "unused": {
+      "label": "Unused",
+      "title": "Unused for over a year"
+    },
+    "installers": {
+      "label": "Installers",
+      "title": "Installers",
+      "description": "{{formatted}} .exe, .msi… files"
+    },
+    "heaviest": {
+      "label": "The largest",
+      "none": "No files",
+      "description": "See the largest files"
+    },
+    "duplicates": {
+      "label": "Duplicates",
+      "title": "Repeated copies",
+      "description": "Compares the real content of your files"
+    },
+    "cleanup": {
+      "label": "Cleanup",
+      "title": "Free up space",
+      "description": "Temp files, caches, old dependencies and more"
+    },
+    "map": {
+      "label": "Map",
+      "title": "Disk map",
+      "description": "See where your space goes, in blocks"
+    }
+  }
+}

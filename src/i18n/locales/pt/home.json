@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "title": "Veja tudo.",
+    "organize": "Organize",
+    "rotating": [
+      "tudo.",
+      "suas fotos.",
+      "seus Downloads.",
+      "seu disco."
+    ],
+    "description": "Escolha um disco ou uma pasta. Mostro o que ocupa espaço, o que você não usa há tempo e ajudo a deixar tudo em ordem."
+  },
+  "scanning": {
+    "title": "Lendo seus arquivos",
+    "files": "Arquivos",
+    "bytes": "Tamanho lido",
+    "dirs": "Pastas",
+    "perSecond": "{{rate}} arquivos por segundo",
+    "preparing": "Preparando…"
+  },
+  "targets": {
+    "chooseTitle": "Escolha a pasta que você quer varrer",
+    "drives": "Discos",
+    "folders": "Pastas",
+    "chooseOther": "Escolher outra pasta"
+  },
+  "drive": {
+    "local": "Disco local",
+    "used": "usados",
+    "freeOf": "livres de"
+  }
+}

@@ -59,7 +59,7 @@ impl Index {
             let rest: Vec<TreeNode> = nodes.split_off(limit);
             nodes.push(TreeNode {
                 path: format!("{path}::rest"),
-                name: format!("{} elementos más", rest.len()),
+                name: crate::i18n::more_items(rest.len()),
                 size: rest.iter().map(|node| node.size).sum(),
                 files: rest.iter().map(|node| node.files).sum(),
                 is_dir: false,

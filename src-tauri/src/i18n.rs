@@ -194,6 +194,15 @@ pub fn auto_organized(name: &str, destination: &str) -> (String, String) {
     }
 }
 
+/// Bloque que agrupa lo que no entra en el mapa del disco.
+pub fn more_items(count: usize) -> String {
+    match current() {
+        Lang::Es => format!("{count} elementos más"),
+        Lang::En => format!("{count} more items"),
+        Lang::Pt => format!("mais {count} itens"),
+    }
+}
+
 /// Nombre de la carpeta "Carpetas" (donde van las subcarpetas al ordenar).
 pub fn folders_group(lang: Lang) -> &'static str {
     match lang {

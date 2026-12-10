@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Square } from "lucide-react";
-import { Button, Card, DecryptedText, Orb, ShinyText } from "@/design-system";
-import { resolveCssColor } from "@/shared/lib/categories";
+import { useTranslation } from "react-i18next";
+import { Button, Card, DecryptedText, Orb, ShinyText, useThemeMode } from "@/design-system";
 import { formatBytes, formatDuration, formatNumber } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
 
@@ -9,6 +9,8 @@ const ORB_COLORS = ["#8b5cf6", "#22d3ee", "#db2777"];
 
 /** Pantalla que se ve mientras el escaneo está en curso. */
 export function ScanProgressView() {
+  const { t } = useTranslation("home");
+  const theme = useThemeMode();
   const progress = useScanStore((state) => state.progress);
   const target = useScanStore((state) => state.target);
   const cancelScan = useScanStore((state) => state.cancelScan);
@@ -24,7 +26,7 @@ export function ScanProgressView() {
 
       <div className="text-center">
         <h1 className="text-display">
-          <ShinyText text="Leyendo tus archivos" color={resolveCssColor("var(--color-fg)")} shineColor="#ffffff" speed={2.4} />
+          <ShinyText text={t("scanning.title")} color={theme === "light" ? "#14141c" : "#f4f4f7"} shineColor={theme === "light" ? "#8b5cf6" : "#ffffff"} speed={2.4} />
         </h1>
         {target && (
           <p className="mt-3 font-mono text-sm text-muted">
@@ -34,23 +36,23 @@ export function ScanProgressView() {
       </div>
 
       <div className="grid w-full max-w-3xl grid-cols-3 gap-4">
-        <LiveStat label="Archivos" value={formatNumber(progress?.files ?? 0)} />
-        <LiveStat label="Tamaño leído" value={formatBytes(progress?.bytes ?? 0)} />
-        <LiveStat label="Carpetas" value={formatNumber(progress?.dirs ?? 0)} />
+        <LiveStat label={t("scanning.files")} value={formatNumber(progress?.files ?? 0)} />
+        <LiveStat label={t("scanning.bytes")} value={formatBytes(progress?.bytes ?? 0)} />
+        <LiveStat label={t("scanning.dirs")} value={formatNumber(progress?.dirs ?? 0)} />
       </div>
 
       <div className="w-full max-w-3xl">
         <div className="flex justify-between text-xs text-subtle">
-          <span>{formatNumber(filesPerSecond)} archivos por segundo</span>
+          <span>{t("scanning.perSecond", { rate: formatNumber(filesPerSecond) })}</span>
           <span>{formatDuration(progress?.elapsedMs ?? 0)}</span>
         </div>
         <p className="mt-2 truncate rounded-md border border-line bg-surface px-3 py-2 font-mono text-[11px] text-muted">
-          {progress?.current || "Preparando…"}
+          {progress?.current || t("scanning.preparing")}
         </p>
       </div>
 
       <Button variant="secondary" icon={Square} onClick={() => void cancelScan()}>
-        Cancelar
+        {t("common:common.cancel")}
       </Button>
     </div>
   );

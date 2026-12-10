@@ -1,0 +1,11 @@
+{
+  "eyebrow": "Largest",
+  "title": "What takes up the most space",
+  "description": "Files and folders sorted by size. Start here if you need to free up space fast.",
+  "views": {
+    "files": "Files",
+    "dirs": "Folders"
+  },
+  "emptyTitle": "No files that large",
+  "emptyDescription": "Try a lower threshold."
+}

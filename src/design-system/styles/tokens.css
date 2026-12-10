@@ -12,17 +12,17 @@
   --text-display--font-weight: 650;
 
   /* Superficies, de más oscura a más clara */
-  --color-bg: #07070b;
-  --color-surface: #0e0e15;
-  --color-surface-2: #15151e;
-  --color-surface-3: #1c1c27;
-  --color-line: #23232e;
-  --color-line-strong: #32323f;
+  --color-bg: #11111c;
+  --color-surface: #1a1a29;
+  --color-surface-2: #22223a;
+  --color-surface-3: #2b2b46;
+  --color-line: #2f2f48;
+  --color-line-strong: #40405e;
 
   /* Texto */
   --color-fg: #f4f4f7;
-  --color-muted: #9a9aab;
-  --color-subtle: #6b6b7b;
+  --color-muted: #a8a8c0;
+  --color-subtle: #7a7a96;
 
   /* Marca */
   --color-accent: #8b5cf6;
@@ -87,6 +87,14 @@
   }
 }
 
+/* Fondo base debajo de la Aurora. En oscuro agrega brillos para que no quede negro plano. */
+:root {
+  --backdrop-base:
+    radial-gradient(1200px 700px at 15% 0%, rgb(139 92 246 / 0.22), transparent 60%),
+    radial-gradient(1000px 800px at 100% 100%, rgb(34 211 238 / 0.14), transparent 60%),
+    radial-gradient(900px 600px at 70% 45%, rgb(219 39 119 / 0.08), transparent 65%);
+}
+
 /* Tema claro: mismos nombres de tokens con otros valores. Las categorías usan
    tonos más oscuros para que se lean sobre fondo blanco. */
 :root[data-theme="light"] {
@@ -121,4 +129,5 @@
   --color-cat-folder: #64748b;
 
   --shadow-card: 0 1px 2px 0 rgb(20 20 40 / 0.05), 0 8px 24px -16px rgb(20 20 40 / 0.18);
+  --backdrop-base: none;
 }

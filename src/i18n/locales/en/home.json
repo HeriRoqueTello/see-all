@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "title": "See everything.",
+    "organize": "Organize",
+    "rotating": [
+      "everything.",
+      "your photos.",
+      "your Downloads.",
+      "your drive."
+    ],
+    "description": "Pick a drive or a folder. I'll show you what takes up space, what you haven't used in a while, and help you put it in order."
+  },
+  "scanning": {
+    "title": "Reading your files",
+    "files": "Files",
+    "bytes": "Size read",
+    "dirs": "Folders",
+    "perSecond": "{{rate}} files per second",
+    "preparing": "Getting ready…"
+  },
+  "targets": {
+    "chooseTitle": "Choose the folder you want to scan",
+    "drives": "Drives",
+    "folders": "Folders",
+    "chooseOther": "Choose another folder"
+  },
+  "drive": {
+    "local": "Local disk",
+    "used": "used",
+    "freeOf": "free of"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "header": {
+    "eyebrow": "Resumo",
+    "scanned": "Varrido {{when}} em {{duration}} · {{dirs}} pastas",
+    "noAccess_one": "{{formatted}} sem acesso",
+    "noAccess_other": "{{formatted}} sem acesso"
+  },
+  "files_one": "{{formatted}} arquivo",
+  "files_other": "{{formatted}} arquivos",
+  "largestDirs": "Pastas maiores",
+  "byType": {
+    "title": "Espaço por tipo",
+    "hint": "Clique em um tipo para ver os arquivos"
+  },
+  "largestFiles": {
+    "title": "Arquivos maiores",
+    "seeAll": "Ver todos"
+  },
+  "growth": {
+    "title": "Evolução do espaço",
+    "saved_one": "{{count}} varredura salva desta pasta",
+    "saved_other": "{{count}} varreduras salvas desta pasta",
+    "empty": "Varra esta pasta de novo outro dia e aqui você verá como ela muda e o que cresceu.",
+    "chartLabel": "Espaço ocupado",
+    "filesSince_one": "{{formatted}} arquivo desde {{date}}",
+    "filesSince_other": "{{formatted}} arquivos desde {{date}}",
+    "noChanges": "Nenhuma pasta mudou de tamanho."
+  },
+  "bento": {
+    "total": {
+      "label": "Espaço ocupado",
+      "title": "Tudo o que foi varrido",
+      "description": "{{dirs}} pastas em {{root}}"
+    },
+    "files": {
+      "label": "Arquivos",
+      "title": "Arquivos",
+      "description_one": "{{formatted}} vazio",
+      "description_other": "{{formatted}} vazios"
+    },
+    "unused": {
+      "label": "Sem uso",
+      "title": "Mais de 1 ano sem uso"
+    },
+    "installers": {
+      "label": "Instaladores",
+      "title": "Instaladores",
+      "description": "{{formatted}} arquivos .exe, .msi…"
+    },
+    "heaviest": {
+      "label": "O maior",
+      "none": "Sem arquivos",
+      "description": "Ver os arquivos maiores"
+    },
+    "duplicates": {
+      "label": "Duplicados",
+      "title": "Cópias repetidas",
+      "description": "Compara o conteúdo real dos seus arquivos"
+    },
+    "cleanup": {
+      "label": "Limpeza",
+      "title": "Liberar espaço",
+      "description": "Temporários, caches, dependências antigas e mais"
+    },
+    "map": {
+      "label": "Mapa",
+      "title": "Mapa do disco",
+      "description": "Veja onde está seu espaço, em blocos"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, cn } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { DirChange, HistoryPoint, ScanComparison } from "@/shared/api/types";
@@ -11,6 +12,7 @@ const CHANGES_SHOWN = 5;
 
 /** Evolución del espacio entre escaneos y qué carpetas crecieron o bajaron desde el anterior. */
 export function GrowthCard({ root }: { root: string }) {
+  const { t } = useTranslation("dashboard");
   const revision = useScanStore((state) => state.revision);
   const [history, setHistory] = useState<HistoryPoint[]>([]);
   const [comparison, setComparison] = useState<ScanComparison | null>(null);
@@ -25,10 +27,10 @@ export function GrowthCard({ root }: { root: string }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="flex items-center gap-2 font-semibold">
-            <TrendingUp size={16} className="text-accent-soft" /> Evolución del espacio
+            <TrendingUp size={16} className="text-accent-soft" /> {t("growth.title")}
           </h2>
           <p className="mt-0.5 text-xs text-subtle">
-            {history.length} escaneos guardados de esta carpeta
+            {t("growth.saved", { count: history.length })}
           </p>
         </div>
         {comparison && <DeltaBadge bytes={comparison.deltaBytes} files={comparison.deltaFiles} since={comparison.previousAt} />}
@@ -36,12 +38,12 @@ export function GrowthCard({ root }: { root: string }) {
 
       {history.length < 2 ? (
         <p className="mt-6 mb-2 text-sm text-muted">
-          Vuelve a escanear esta carpeta otro día y aquí vas a ver cómo cambia y qué creció.
+          {t("growth.empty")}
         </p>
       ) : (
         <div className="mt-4 grid grid-cols-[1.3fr_1fr] gap-6">
           <AreaChart
-            label="Espacio ocupado"
+            label={t("growth.chartLabel")}
             points={history.map((point) => ({ x: point.scannedAt, y: point.totalBytes }))}
             formatX={formatDate}
             formatY={formatBytes}
@@ -54,6 +56,7 @@ export function GrowthCard({ root }: { root: string }) {
 }
 
 function DeltaBadge({ bytes, files, since }: { bytes: number; files: number; since: number }) {
+  const { t } = useTranslation("dashboard");
   const grew = bytes >= 0;
   const Arrow = grew ? ArrowUpRight : ArrowDownRight;
   return (
@@ -65,15 +68,16 @@ function DeltaBadge({ bytes, files, since }: { bytes: number; files: number; sin
       </p>
       <p className="text-[11px] text-subtle">
         {files >= 0 ? "+" : "−"}
-        {formatNumber(Math.abs(files))} archivos desde el {formatDate(since)}
+        {t("growth.filesSince", { count: Math.abs(files), formatted: formatNumber(Math.abs(files)), date: formatDate(since) })}
       </p>
     </div>
   );
 }
 
 function ChangesList({ grown, shrunk }: { grown: DirChange[]; shrunk: DirChange[] }) {
+  const { t } = useTranslation("dashboard");
   const rows = [...grown.slice(0, CHANGES_SHOWN), ...shrunk.slice(0, 2)];
-  if (rows.length === 0) return <p className="text-sm text-muted">Ninguna carpeta cambió de tamaño.</p>;
+  if (rows.length === 0) return <p className="text-sm text-muted">{t("growth.noChanges")}</p>;
 
   return (
     <ul className="flex flex-col gap-1">

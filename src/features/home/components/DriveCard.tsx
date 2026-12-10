@@ -1,4 +1,5 @@
 import { HardDrive, Usb } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Card, Magnet, ProgressBar } from "@/design-system";
 import type { Drive } from "@/shared/api/types";
 import { formatBytes } from "@/shared/lib/format";
@@ -14,7 +15,8 @@ export function DriveCard({ drive, onScan }: DriveCardProps) {
   const used = drive.totalBytes - drive.freeBytes;
   const usage = drive.totalBytes > 0 ? used / drive.totalBytes : 0;
   const Icon = drive.removable ? Usb : HardDrive;
-  const label = drive.name || "Disco local";
+  const { t } = useTranslation("home");
+  const label = drive.name || t("drive.local");
 
   return (
     <Magnet padding={50} magnetStrength={5} tilt={6} wrapperClassName="w-full" innerClassName="w-full">
@@ -38,10 +40,10 @@ export function DriveCard({ drive, onScan }: DriveCardProps) {
         />
         <div className="mt-2.5 flex justify-between text-xs">
           <span className="text-muted">
-            <span className="font-mono font-medium text-fg tabular">{formatBytes(used)}</span> usados
+            <span className="font-mono font-medium text-fg tabular">{formatBytes(used)}</span> {t("drive.used")}
           </span>
           <span className="text-subtle">
-            <span className="font-mono tabular">{formatBytes(drive.freeBytes)}</span> libres de{" "}
+            <span className="font-mono tabular">{formatBytes(drive.freeBytes)}</span> {t("drive.freeOf")}{" "}
             <span className="font-mono tabular">{formatBytes(drive.totalBytes)}</span>
           </span>
         </div>

@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Input, PageHeader, Toggle } from "@/design-system";
 import { CategoryChips } from "@/shared/components/CategoryChips";
 import { FileTable, type FileFilters } from "@/shared/components/file-table";
@@ -9,12 +10,13 @@ import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { useExplorerFilters } from "./explorerStore";
 
 export function ExplorerPage() {
+  const { t } = useTranslation("explorer");
   return (
     <Page scroll={false}>
       <PageHeader
-        eyebrow="Explorar"
-        title="Todos tus archivos"
-        description="Busca, filtra y ordena. Espacio para vista previa, doble clic o Enter para abrir. Escribe .pdf para buscar por extensión."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
       />
       <RequireScan>
         <ExplorerContent />
@@ -24,6 +26,7 @@ export function ExplorerPage() {
 }
 
 function ExplorerContent() {
+  const { t } = useTranslation("explorer");
   const { search, categories, includeHidden, setSearch, toggleCategory, setCategories, setIncludeHidden } =
     useExplorerFilters();
   const debouncedSearch = useDebouncedValue(search);
@@ -39,13 +42,13 @@ function ExplorerContent() {
         <div className="flex items-center gap-4">
           <Input
             icon={Search}
-            placeholder="Buscar por nombre…"
+            placeholder={t("searchPlaceholder")}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className="flex-1"
             autoFocus
           />
-          <Toggle checked={includeHidden} onChange={setIncludeHidden} label="Mostrar ocultos" />
+          <Toggle checked={includeHidden} onChange={setIncludeHidden} label={t("showHidden")} />
         </div>
         <CategoryChips selected={categories} onToggle={toggleCategory} onClear={() => setCategories([])} />
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, PageHeader, SegmentedControl, type SegmentOption } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { DirStat } from "@/shared/api/types";
@@ -21,25 +22,25 @@ const THRESHOLDS: SegmentOption<number>[] = [
   { value: 5 * GB, label: "+5 GB" },
 ];
 
-const VIEWS: SegmentOption<View>[] = [
-  { value: "files", label: "Archivos" },
-  { value: "dirs", label: "Carpetas" },
-];
-
 export function HeavyFilesPage() {
+  const { t } = useTranslation("heavy");
+  const views: SegmentOption<View>[] = [
+    { value: "files", label: t("views.files") },
+    { value: "dirs", label: t("views.dirs") },
+  ];
   const [view, setView] = useState<View>("files");
   const [minSize, setMinSize] = useState(100 * MB);
 
   return (
     <Page scroll={false}>
       <PageHeader
-        eyebrow="Pesados"
-        title="Lo que más espacio ocupa"
-        description="Archivos y carpetas ordenados por tamaño. Empieza por aquí si necesitas liberar espacio rápido."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         actions={
           <>
             {view === "files" && <SegmentedControl options={THRESHOLDS} value={minSize} onChange={setMinSize} />}
-            <SegmentedControl options={VIEWS} value={view} onChange={setView} />
+            <SegmentedControl options={views} value={view} onChange={setView} />
           </>
         }
       />
@@ -49,14 +50,15 @@ export function HeavyFilesPage() {
 }
 
 function HeavyFiles({ minSize }: { minSize: number }) {
+  const { t } = useTranslation("heavy");
   const filters = useMemo<FileFilters>(() => ({ minSize }), [minSize]);
   return (
     <FileTable
       filters={filters}
       defaultSort="size"
       exportName="see-all-pesados"
-      emptyTitle="No hay archivos tan grandes"
-      emptyDescription="Prueba con un umbral más bajo."
+      emptyTitle={t("emptyTitle")}
+      emptyDescription={t("emptyDescription")}
     />
   );
 }

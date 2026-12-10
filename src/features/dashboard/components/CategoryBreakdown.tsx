@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 import { Card, fadeUpItem, springSoft, staggerContainer } from "@/design-system";
 import type { CategoryStat } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
@@ -13,14 +14,15 @@ interface CategoryBreakdownProps {
 
 /** Barra apilada con el peso de cada categoría y su leyenda. */
 export function CategoryBreakdown({ categories, totalBytes }: CategoryBreakdownProps) {
+  const { t } = useTranslation("dashboard");
   const visible = categories.filter((stat) => stat.count > 0);
   const share = (bytes: number) => (totalBytes > 0 ? bytes / totalBytes : 0);
 
   return (
     <Card>
       <div className="flex items-baseline justify-between">
-        <h2 className="font-semibold">Espacio por tipo</h2>
-        <span className="text-xs text-subtle">Haz clic en un tipo para ver sus archivos</span>
+        <h2 className="font-semibold">{t("byType.title")}</h2>
+        <span className="text-xs text-subtle">{t("byType.hint")}</span>
       </div>
 
       <div className="mt-5 flex h-3 w-full gap-[3px] overflow-hidden rounded-full">
@@ -53,7 +55,7 @@ export function CategoryBreakdown({ categories, totalBytes }: CategoryBreakdownP
             <CategoryIcon category={stat.category} size={30} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-medium">{CATEGORY_META[stat.category].label}</p>
-              <p className="text-[11px] text-subtle tabular">{formatNumber(stat.count)} archivos</p>
+              <p className="text-[11px] text-subtle tabular">{t("files", { count: stat.count, formatted: formatNumber(stat.count) })}</p>
             </div>
             <div className="text-right">
               <p className="font-mono text-[13px] font-medium tabular">{formatBytes(stat.bytes)}</p>

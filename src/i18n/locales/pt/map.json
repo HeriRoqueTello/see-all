@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Mapa do disco",
+  "title": "Onde está seu espaço",
+  "description": "Cada bloco é tão grande quanto o que pesa. Clique em uma pasta para entrar, ou em um arquivo para pré-visualizar.",
+  "readError": "Não foi possível ler a pasta",
+  "refreshed": "Pasta atualizada",
+  "refreshError": "Não foi possível atualizar",
+  "refresh": "Atualizar esta pasta",
+  "openFolder": "Abrir pasta",
+  "up": "Subir",
+  "totalHere": "Total nesta pasta",
+  "files_one": "{{formatted}} arquivo",
+  "files_other": "{{formatted}} arquivos"
+}

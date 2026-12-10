@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "title": "Ve todo.",
+    "organize": "Ordena",
+    "rotating": [
+      "todo.",
+      "tus fotos.",
+      "tus Descargas.",
+      "tu disco."
+    ],
+    "description": "Elige un disco o una carpeta. Te muestro qué ocupa espacio, qué no usas hace tiempo y te ayudo a dejarlo en orden."
+  },
+  "scanning": {
+    "title": "Leyendo tus archivos",
+    "files": "Archivos",
+    "bytes": "Tamaño leído",
+    "dirs": "Carpetas",
+    "perSecond": "{{rate}} archivos por segundo",
+    "preparing": "Preparando…"
+  },
+  "targets": {
+    "chooseTitle": "Elige la carpeta que quieres escanear",
+    "drives": "Discos",
+    "folders": "Carpetas",
+    "chooseOther": "Elegir otra carpeta"
+  },
+  "drive": {
+    "local": "Disco local",
+    "used": "usados",
+    "freeOf": "libres de"
+  }
+}

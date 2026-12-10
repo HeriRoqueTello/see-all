@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "@/app/navigation";
 import { Card, PageHeader } from "@/design-system";
 import { DirectoryList } from "@/shared/components/DirectoryList";
@@ -21,16 +22,17 @@ export function DashboardPage() {
 }
 
 function DashboardContent() {
+  const { t } = useTranslation("dashboard");
   const summary = useScanStore((state) => state.summary)!;
   const navigate = useNavigation((state) => state.navigate);
-  const access = summary.errors > 0 ? ` · ${formatNumber(summary.errors)} sin acceso` : "";
+  const access = summary.errors > 0 ? ` · ${t("header.noAccess", { count: summary.errors, formatted: formatNumber(summary.errors) })}` : "";
 
   return (
     <>
       <PageHeader
-        eyebrow="Resumen"
+        eyebrow={t("header.eyebrow")}
         title={summary.root}
-        description={`Escaneado ${formatRelative(summary.scannedAt)} en ${formatDuration(summary.durationMs)} · ${formatNumber(summary.dirCount)} carpetas${access}`}
+        description={`${t("header.scanned", { when: formatRelative(summary.scannedAt), duration: formatDuration(summary.durationMs), dirs: formatNumber(summary.dirCount) })}${access}`}
       />
 
       <OverviewBento summary={summary} />
@@ -40,7 +42,7 @@ function DashboardContent() {
       <div className="grid grid-cols-2 gap-4">
         <LargestFilesCard files={summary.largestFiles} onSeeAll={() => navigate("heavy")} />
         <Card className="h-full">
-          <h2 className="mb-3 font-semibold">Carpetas más pesadas</h2>
+          <h2 className="mb-3 font-semibold">{t("largestDirs")}</h2>
           <DirectoryList dirs={summary.largestDirs} />
         </Card>
       </div>

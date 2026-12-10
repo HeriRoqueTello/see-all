@@ -1,5 +1,6 @@
 import { AppWindow, Clock4, Copy, Files, HardDrive, Map, Sparkles, Weight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "@/app/navigation";
 import { AnimatedBytes, AnimatedNumber, MagicBento, useThemeMode, type MagicBentoItem } from "@/design-system";
 import { openExplorerWithCategory } from "@/features/explorer/explorerStore";
@@ -8,6 +9,7 @@ import { formatNumber } from "@/shared/lib/format";
 
 /** Grilla principal del Dashboard con el MagicBento de React Bits. Cada tarjeta lleva a su sección. */
 export function OverviewBento({ summary }: { summary: Summary }) {
+  const { t } = useTranslation("dashboard");
   const navigate = useNavigation((state) => state.navigate);
   const theme = useThemeMode();
   const largest = summary.largestFiles[0];
@@ -15,72 +17,72 @@ export function OverviewBento({ summary }: { summary: Summary }) {
   const items: MagicBentoItem[] = [
     {
       id: "total",
-      label: "Espacio ocupado",
+      label: t("bento.total.label"),
       icon: <Icon icon={HardDrive} />,
       visual: <BigValue color="var(--color-accent-soft)"><AnimatedBytes bytes={summary.totalBytes} /></BigValue>,
-      title: "Todo lo escaneado",
-      description: `${formatNumber(summary.dirCount)} carpetas en ${summary.root}`,
+      title: t("bento.total.title"),
+      description: t("bento.total.description", { dirs: formatNumber(summary.dirCount), root: summary.root }),
       colSpan: 2,
       onClick: () => navigate("map"),
     },
     {
       id: "files",
-      label: "Archivos",
+      label: t("bento.files.label"),
       icon: <Icon icon={Files} />,
       visual: <BigValue color="var(--color-accent-2)"><AnimatedNumber value={summary.totalFiles} /></BigValue>,
-      title: "Archivos",
-      description: `${formatNumber(summary.emptyFiles)} vacíos`,
+      title: t("bento.files.title"),
+      description: t("bento.files.description", { count: summary.emptyFiles, formatted: formatNumber(summary.emptyFiles) }),
       onClick: () => navigate("explorer"),
     },
     {
       id: "unused",
-      label: "Sin usar",
+      label: t("bento.unused.label"),
       icon: <Icon icon={Clock4} />,
       visual: <BigValue color="var(--color-warning)"><AnimatedBytes bytes={summary.unusedOverYear.bytes} /></BigValue>,
-      title: "Más de 1 año sin usar",
-      description: `${formatNumber(summary.unusedOverYear.count)} archivos`,
+      title: t("bento.unused.title"),
+      description: t("files", { count: summary.unusedOverYear.count, formatted: formatNumber(summary.unusedOverYear.count) }),
       onClick: () => navigate("unused"),
     },
     {
       id: "installers",
-      label: "Instaladores",
+      label: t("bento.installers.label"),
       icon: <Icon icon={AppWindow} />,
       visual: <BigValue color="var(--color-cat-installer)"><AnimatedBytes bytes={summary.installers.bytes} /></BigValue>,
-      title: "Instaladores",
-      description: `${formatNumber(summary.installers.count)} archivos .exe, .msi…`,
+      title: t("bento.installers.title"),
+      description: t("bento.installers.description", { formatted: formatNumber(summary.installers.count) }),
       onClick: () => openExplorerWithCategory("installer"),
     },
     {
       id: "heaviest",
-      label: "El más pesado",
+      label: t("bento.heaviest.label"),
       icon: <Icon icon={Weight} />,
       visual: <BigValue color="var(--color-cat-video)"><AnimatedBytes bytes={largest?.size ?? 0} /></BigValue>,
-      title: largest?.name ?? "Sin archivos",
-      description: "Ver los archivos más pesados",
+      title: largest?.name ?? t("bento.heaviest.none"),
+      description: t("bento.heaviest.description"),
       onClick: () => navigate("heavy"),
     },
     {
       id: "duplicates",
-      label: "Duplicados",
+      label: t("bento.duplicates.label"),
       icon: <Icon icon={Copy} />,
-      title: "Copias repetidas",
-      description: "Compara el contenido real de tus archivos",
+      title: t("bento.duplicates.title"),
+      description: t("bento.duplicates.description"),
       onClick: () => navigate("duplicates"),
     },
     {
       id: "cleanup",
-      label: "Limpieza",
+      label: t("bento.cleanup.label"),
       icon: <Icon icon={Sparkles} />,
-      title: "Liberar espacio",
-      description: "Temporales, cachés, dependencias viejas y más",
+      title: t("bento.cleanup.title"),
+      description: t("bento.cleanup.description"),
       onClick: () => navigate("cleanup"),
     },
     {
       id: "map",
-      label: "Mapa",
+      label: t("bento.map.label"),
       icon: <Icon icon={Map} />,
-      title: "Mapa del disco",
-      description: "Mira dónde está tu espacio en bloques",
+      title: t("bento.map.title"),
+      description: t("bento.map.description"),
       onClick: () => navigate("map"),
     },
   ];

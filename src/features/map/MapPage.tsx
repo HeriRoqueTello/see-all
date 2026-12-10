@@ -1,5 +1,6 @@
 import { ArrowUp, FolderOpen, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, Card, PageHeader, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import { fileActions } from "@/shared/file-actions";
@@ -15,12 +16,13 @@ import { Treemap } from "./components/Treemap";
 const SIDE_LIST_LIMIT = 14;
 
 export function MapPage() {
+  const { t } = useTranslation("map");
   return (
     <Page scroll={false}>
       <PageHeader
-        eyebrow="Mapa del disco"
-        title="Dónde está tu espacio"
-        description="Cada bloque es tan grande como lo que pesa. Haz clic en una carpeta para entrar, o en un archivo para ver su vista previa."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
       />
       <RequireScan>
         <MapContent />
@@ -30,6 +32,7 @@ export function MapPage() {
 }
 
 function MapContent() {
+  const { t } = useTranslation("map");
   const root = useScanStore((state) => state.summary!.root);
   const revision = useScanStore((state) => state.revision);
   const [trail, setTrail] = useState<string[]>([root]);
@@ -43,7 +46,7 @@ function MapContent() {
     api
       .dirChildren(current)
       .then(setLevel)
-      .catch((error) => toast.error("No se pudo leer la carpeta", errorMessage(error)));
+      .catch((error) => toast.error(t("readError"), errorMessage(error)));
   }, [current, revision]);
 
   const open = useCallback((node: TreeNode) => {
@@ -57,9 +60,9 @@ function MapContent() {
     setRefreshing(true);
     try {
       await useScanStore.getState().rescanFolder(current);
-      toast.success("Carpeta actualizada", current);
+      toast.success(t("refreshed"), current);
     } catch (error) {
-      toast.error("No se pudo actualizar", errorMessage(error));
+      toast.error(t("refreshError"), errorMessage(error));
     } finally {
       setRefreshing(false);
     }
@@ -73,13 +76,13 @@ function MapContent() {
         <Breadcrumb trail={trail} onSelect={(index) => setTrail((previous) => previous.slice(0, index + 1))} />
         <div className="flex shrink-0 gap-2">
           <Button size="sm" variant="ghost" icon={RefreshCw} loading={refreshing} onClick={() => void rescanCurrent()}>
-            Actualizar esta carpeta
+            {t("refresh")}
           </Button>
           <Button size="sm" variant="ghost" icon={FolderOpen} onClick={() => void api.revealPath(current)}>
-            Abrir carpeta
+            {t("openFolder")}
           </Button>
           <Button size="sm" icon={ArrowUp} disabled={trail.length === 1} onClick={goUp}>
-            Subir
+            {t("up")}
           </Button>
         </div>
       </div>
@@ -89,7 +92,7 @@ function MapContent() {
           <Treemap nodes={level?.nodes ?? []} onOpen={open} />
         </Card>
         <Card className="w-[300px] shrink-0 overflow-y-auto">
-          <p className="text-xs text-muted">Total en esta carpeta</p>
+          <p className="text-xs text-muted">{t("totalHere")}</p>
           <p className="mt-1 font-mono text-2xl font-semibold tabular">{formatBytes(level?.size ?? 0)}</p>
           <ul className="mt-4 flex flex-col gap-0.5">
             {level?.nodes.slice(0, SIDE_LIST_LIMIT).map((node) => (
@@ -103,7 +106,7 @@ function MapContent() {
                   <CategoryIcon category={node.category} size={24} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[13px]">{node.name}</p>
-                    {node.isDir && <p className="text-[11px] text-subtle">{formatNumber(node.files)} archivos</p>}
+                    {node.isDir && <p className="text-[11px] text-subtle">{t("files", { count: node.files, formatted: formatNumber(node.files) })}</p>}
                   </div>
                   <span className="font-mono text-xs text-muted tabular">{formatBytes(node.size)}</span>
                 </button>

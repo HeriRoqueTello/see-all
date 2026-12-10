@@ -1,5 +1,6 @@
 import { ChevronRight, FolderPlus } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button, GlareHover, Stagger, StaggerItem } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { Drive } from "@/shared/api/types";
@@ -14,6 +15,7 @@ interface ScanTargetsProps {
 
 /** Discos y carpetas que el usuario puede elegir para escanear. */
 export function ScanTargets({ onScan }: ScanTargetsProps) {
+  const { t } = useTranslation("home");
   const [drives, setDrives] = useState<Drive[]>([]);
   const folders = useKnownFolders();
 
@@ -22,14 +24,14 @@ export function ScanTargets({ onScan }: ScanTargetsProps) {
   }, []);
 
   const chooseFolder = async () => {
-    const path = await pickFolder("Elige la carpeta que quieres escanear");
+    const path = await pickFolder(t("targets.chooseTitle"));
     if (path) onScan(path);
   };
 
   return (
     <div className="flex flex-col gap-8">
       <section>
-        <SectionTitle>Discos</SectionTitle>
+        <SectionTitle>{t("targets.drives")}</SectionTitle>
         <Stagger className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
           {drives.map((drive) => (
             <StaggerItem key={drive.mountPoint}>
@@ -41,9 +43,9 @@ export function ScanTargets({ onScan }: ScanTargetsProps) {
 
       <section>
         <div className="flex items-center justify-between">
-          <SectionTitle>Carpetas</SectionTitle>
+          <SectionTitle>{t("targets.folders")}</SectionTitle>
           <Button size="sm" variant="ghost" icon={FolderPlus} onClick={chooseFolder}>
-            Elegir otra carpeta
+            {t("targets.chooseOther")}
           </Button>
         </div>
         <Stagger className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3">

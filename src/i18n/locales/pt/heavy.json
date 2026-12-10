@@ -1,0 +1,11 @@
+{
+  "eyebrow": "Maiores",
+  "title": "O que mais ocupa espaço",
+  "description": "Arquivos e pastas ordenados por tamanho. Comece por aqui se precisar liberar espaço rápido.",
+  "views": {
+    "files": "Arquivos",
+    "dirs": "Pastas"
+  },
+  "emptyTitle": "Não há arquivos tão grandes",
+  "emptyDescription": "Tente um limite menor."
+}

@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { AnimatedList, Button, Card, useThemeMode } from "@/design-system";
 import type { FileEntry } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
@@ -12,6 +13,7 @@ interface LargestFilesCardProps {
 
 /** Los archivos más pesados en un AnimatedList de React Bits. Clic o Enter abre la vista previa. */
 export function LargestFilesCard({ files, onSeeAll }: LargestFilesCardProps) {
+  const { t } = useTranslation("dashboard");
   const theme = useThemeMode();
   const items = files.map((file) => ({
     id: file.path,
@@ -24,9 +26,9 @@ export function LargestFilesCard({ files, onSeeAll }: LargestFilesCardProps) {
   return (
     <Card className="h-full">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">Archivos más pesados</h2>
+        <h2 className="font-semibold">{t("largestFiles.title")}</h2>
         <Button size="sm" variant="ghost" onClick={onSeeAll}>
-          Ver todos <ArrowRight size={14} />
+          {t("largestFiles.seeAll")} <ArrowRight size={14} />
         </Button>
       </div>
       <AnimatedList

@@ -1,0 +1,14 @@
+{
+  "periods": {
+    "sixMonths": "6 meses",
+    "oneYear": "1 año",
+    "twoYears": "2 años",
+    "threeYears": "3 años"
+  },
+  "eyebrow": "Sin usar",
+  "title": "Archivos olvidados",
+  "description": "Archivos que no abres ni modificas hace tiempo, de más pesado a más liviano.",
+  "note": "El último uso es la fecha más reciente entre la última modificación y el último acceso. Windows a veces no registra los accesos, por eso se combinan las dos.",
+  "emptyTitle": "Todo se usó hace poco",
+  "emptyDescription": "No hay archivos sin usar en ese periodo."
+}

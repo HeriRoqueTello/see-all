@@ -1,0 +1,71 @@
+{
+  "header": {
+    "eyebrow": "Resumen",
+    "scanned": "Escaneado {{when}} en {{duration}} · {{dirs}} carpetas",
+    "noAccess_one": "{{formatted}} sin acceso",
+    "noAccess_other": "{{formatted}} sin acceso"
+  },
+  "files_one": "{{formatted}} archivo",
+  "files_other": "{{formatted}} archivos",
+  "largestDirs": "Carpetas más pesadas",
+  "byType": {
+    "title": "Espacio por tipo",
+    "hint": "Haz clic en un tipo para ver sus archivos"
+  },
+  "largestFiles": {
+    "title": "Archivos más pesados",
+    "seeAll": "Ver todos"
+  },
+  "growth": {
+    "title": "Evolución del espacio",
+    "saved_one": "{{count}} escaneo guardado de esta carpeta",
+    "saved_other": "{{count}} escaneos guardados de esta carpeta",
+    "empty": "Vuelve a escanear esta carpeta otro día y aquí vas a ver cómo cambia y qué creció.",
+    "chartLabel": "Espacio ocupado",
+    "filesSince_one": "{{formatted}} archivo desde el {{date}}",
+    "filesSince_other": "{{formatted}} archivos desde el {{date}}",
+    "noChanges": "Ninguna carpeta cambió de tamaño."
+  },
+  "bento": {
+    "total": {
+      "label": "Espacio ocupado",
+      "title": "Todo lo escaneado",
+      "description": "{{dirs}} carpetas en {{root}}"
+    },
+    "files": {
+      "label": "Archivos",
+      "title": "Archivos",
+      "description_one": "{{formatted}} vacío",
+      "description_other": "{{formatted}} vacíos"
+    },
+    "unused": {
+      "label": "Sin usar",
+      "title": "Más de 1 año sin usar"
+    },
+    "installers": {
+      "label": "Instaladores",
+      "title": "Instaladores",
+      "description": "{{formatted}} archivos .exe, .msi…"
+    },
+    "heaviest": {
+      "label": "El más pesado",
+      "none": "Sin archivos",
+      "description": "Ver los archivos más pesados"
+    },
+    "duplicates": {
+      "label": "Duplicados",
+      "title": "Copias repetidas",
+      "description": "Compara el contenido real de tus archivos"
+    },
+    "cleanup": {
+      "label": "Limpieza",
+      "title": "Liberar espacio",
+      "description": "Temporales, cachés, dependencias viejas y más"
+    },
+    "map": {
+      "label": "Mapa",
+      "title": "Mapa del disco",
+      "description": "Mira dónde está tu espacio en bloques"
+    }
+  }
+}

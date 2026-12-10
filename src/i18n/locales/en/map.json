@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Disk map",
+  "title": "Where your space goes",
+  "description": "Each block is as big as what it weighs. Click a folder to go inside, or a file to preview it.",
+  "readError": "Couldn't read the folder",
+  "refreshed": "Folder updated",
+  "refreshError": "Couldn't update",
+  "refresh": "Update this folder",
+  "openFolder": "Open folder",
+  "up": "Up",
+  "totalHere": "Total in this folder",
+  "files_one": "{{formatted}} file",
+  "files_other": "{{formatted}} files"
+}

@@ -1,15 +1,17 @@
+import { useTranslation } from "react-i18next";
 import { BlurText, Orb, RotatingText } from "@/design-system";
 import { Page } from "@/shared/components/Page";
 import { useScanStore } from "@/shared/store/scanStore";
 import { ScanProgressView } from "./components/ScanProgressView";
 import { ScanTargets } from "./components/ScanTargets";
 
-/** Lo que se va alternando en el título de la portada. */
-const ROTATING_WORDS = ["todo.", "tus fotos.", "tus Descargas.", "tu disco."];
 const ORB_COLORS = ["#8b5cf6", "#22d3ee", "#db2777"];
 
 export function HomePage() {
+  const { t } = useTranslation("home");
   const status = useScanStore((state) => state.status);
+  // Lo que se va alternando en el título de la portada
+  const rotatingWords = t("hero.rotating", { returnObjects: true }) as string[];
   const startScan = useScanStore((state) => state.startScan);
 
   return (
@@ -24,11 +26,11 @@ export function HomePage() {
                 See All
               </p>
               <h1 className="text-display max-w-3xl">
-                <BlurText text="Ve todo." animateBy="letters" direction="top" delay={40} className="inline-flex" />
+                <BlurText text={t("hero.title")} animateBy="letters" direction="top" delay={40} className="inline-flex" />
                 <span className="mt-1 flex items-baseline gap-3">
-                  Ordena
+                  {t("hero.organize")}
                   <RotatingText
-                    texts={ROTATING_WORDS}
+                    texts={rotatingWords}
                     rotationInterval={2600}
                     staggerDuration={0.02}
                     mainClassName="text-gradient overflow-hidden"
@@ -36,8 +38,7 @@ export function HomePage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl text-[15px] text-muted">
-                Elige un disco o una carpeta. Te muestro qué ocupa espacio, qué no usas hace tiempo y te ayudo a
-                dejarlo en orden.
+                {t("hero.description")}
               </p>
             </div>
             <div className="hidden size-[260px] shrink-0 xl:block">

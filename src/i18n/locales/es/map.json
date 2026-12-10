@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Mapa del disco",
+  "title": "Dónde está tu espacio",
+  "description": "Cada bloque es tan grande como lo que pesa. Haz clic en una carpeta para entrar, o en un archivo para ver su vista previa.",
+  "readError": "No se pudo leer la carpeta",
+  "refreshed": "Carpeta actualizada",
+  "refreshError": "No se pudo actualizar",
+  "refresh": "Actualizar esta carpeta",
+  "openFolder": "Abrir carpeta",
+  "up": "Subir",
+  "totalHere": "Total en esta carpeta",
+  "files_one": "{{formatted}} archivo",
+  "files_other": "{{formatted}} archivos"
+}
