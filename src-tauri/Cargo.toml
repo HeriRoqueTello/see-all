@@ -23,17 +23,17 @@ tauri-plugin-process = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rayon = "1"
-parking_lot = "0.12"
+parking_lot = "0.13"
 trash = "5"
 chrono = "0.4"
-sysinfo = "0.33"
+sysinfo = "0.40"
 rmp-serde = "1"
 blake3 = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif"] }
 kamadak-exif = "0.6"
 notify = "9"
 winreg = "0.56"
-windows-sys = { version = "0.59", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl", "Win32_Security"] }
+windows-sys = { version = "0.101", features = ["Win32_UI_Shell", "Win32_Foundation", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl", "Win32_Security"] }
 mimalloc = "0.1.52"
 tracing = "0.1.44"
 tracing-appender = "0.2.5"
