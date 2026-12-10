@@ -2,11 +2,13 @@ mod executor;
 mod journal;
 mod paths;
 mod planner;
+mod rules;
 
 pub use executor::{execute, ExecutionResult};
 pub use journal::{HistoryItem, Journal, UndoResult};
-pub use paths::unique_destination;
+pub use paths::{remove_empty_dirs, unique_destination};
 pub use planner::{plan, OrganizeRequest, Selection};
+pub use rules::OrganizeRule;
 
 use crate::model::Category;
 use serde::{Deserialize, Serialize};
@@ -21,6 +23,8 @@ pub struct OrganizeOptions {
     pub by_date: bool,
     /// Mueve también las subcarpetas existentes a "Carpetas"
     pub include_folders: bool,
+    /// Ordena también los archivos que están dentro de subcarpetas
+    pub recursive: bool,
 }
 
 /// Un movimiento planificado de un archivo o carpeta.
@@ -37,6 +41,8 @@ pub struct PlannedMove {
     pub modified: i64,
     pub is_dir: bool,
     pub renamed: bool,
+    /// Subcarpeta de origen relativa a la carpeta ordenada ("" si estaba suelto)
+    pub source_folder: String,
 }
 
 /// Algo que no se va a mover y por qué.
@@ -89,7 +95,7 @@ mod tests {
     fn request(folder: &Path, include_folders: bool) -> OrganizeRequest {
         OrganizeRequest {
             folder: folder.to_string_lossy().into_owned(),
-            options: OrganizeOptions { by_date: false, include_folders },
+            options: OrganizeOptions { by_date: false, include_folders, recursive: false },
             selection: None,
         }
     }
@@ -97,7 +103,7 @@ mod tests {
     #[test]
     fn plans_moves_and_skips_partial_downloads() {
         let dir = sample_folder("plan");
-        let plan = plan(&request(&dir, false)).unwrap();
+        let plan = plan(&request(&dir, false), &[]).unwrap();
 
         let groups: Vec<&str> = plan.moves.iter().map(|m| m.group.as_str()).collect();
         assert_eq!(plan.moves.len(), 3);
@@ -116,7 +122,7 @@ mod tests {
     fn applies_and_undoes_everything() {
         let dir = sample_folder("apply");
         let journal_file = dir.join("journal.json");
-        let plan = plan(&request(&dir, true)).unwrap();
+        let plan = plan(&request(&dir, true), &[]).unwrap();
         let (result, entry) = execute(&plan);
 
         assert_eq!(result.moved, 4);
@@ -140,6 +146,30 @@ mod tests {
         // El historial sobrevive al recargarlo desde disco
         let reloaded = Journal::load(journal_file);
         assert!(reloaded.history()[0].undone);
+
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn applies_rules_and_includes_subfolders() {
+        let dir = sample_folder("rules");
+        fs::write(dir.join("proyecto").join("factura-marzo.pdf"), b"x").unwrap();
+        let invoices = OrganizeRule {
+            id: "1".into(),
+            enabled: true,
+            folder: "Facturas".into(),
+            contains: "factura".into(),
+            extensions: vec!["pdf".into()],
+        };
+        let mut request = request(&dir, false);
+        request.options.recursive = true;
+
+        let plan = plan(&request, &[invoices]).unwrap();
+        let invoice = plan.moves.iter().find(|m| m.name == "factura-marzo.pdf").unwrap();
+        assert_eq!(invoice.group, "Facturas");
+        assert_eq!(invoice.source_folder, "proyecto");
+        // Lo que ya estaba en una carpeta de tipo no se vuelve a mover
+        assert!(!plan.moves.iter().any(|m| m.from.contains("Imágenes")));
 
         fs::remove_dir_all(dir).unwrap();
     }

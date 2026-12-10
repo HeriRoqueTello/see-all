@@ -131,7 +131,7 @@ fn organize_file(app: &AppHandle, folder: &Path, path: &Path) {
     let by_date = app.state::<AppState>().settings.read().organize_by_date;
     let request = OrganizeRequest {
         folder: folder.to_string_lossy().into_owned(),
-        options: OrganizeOptions { by_date, include_folders: false },
+        options: OrganizeOptions { by_date, include_folders: false, recursive: false },
         selection: Some(vec![Selection { from: path.to_string_lossy().into_owned(), category: None }]),
     };
 

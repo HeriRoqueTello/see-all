@@ -1,4 +1,5 @@
-import { FolderOpen, FolderPlus } from "lucide-react";
+import { FolderOpen, FolderPlus, ListChecks } from "lucide-react";
+import { useNavigation } from "@/app/navigation";
 import { Button, Card, cn, Toggle } from "@/design-system";
 import type { KnownFolder, OrganizeOptions } from "@/shared/api/types";
 import { KNOWN_FOLDER_META } from "@/shared/lib/knownFolders";
@@ -16,6 +17,8 @@ interface FolderBarProps {
 
 /** Carpeta elegida, accesos rápidos y opciones de cómo ordenar. */
 export function FolderBar({ folder, knownFolders, onFolderChange, options, onOptionsChange }: FolderBarProps) {
+  const navigate = useNavigation((state) => state.navigate);
+
   const chooseFolder = async () => {
     const path = await pickFolder("Elige la carpeta que quieres ordenar");
     if (path) onFolderChange(path);
@@ -60,7 +63,7 @@ export function FolderBar({ folder, knownFolders, onFolderChange, options, onOpt
         </div>
       </div>
 
-      <div className="flex gap-8 border-t border-line pt-4">
+      <div className="flex flex-wrap items-start gap-x-8 gap-y-4 border-t border-line pt-4">
         <Toggle
           checked={options.byDate}
           onChange={(byDate) => onOptionsChange({ ...options, byDate })}
@@ -68,11 +71,21 @@ export function FolderBar({ folder, knownFolders, onFolderChange, options, onOpt
           description="Por ejemplo Imágenes/2026/12"
         />
         <Toggle
-          checked={options.includeFolders}
+          checked={options.recursive}
+          onChange={(recursive) => onOptionsChange({ ...options, recursive })}
+          label="Incluir subcarpetas"
+          description="Ordena también los archivos de adentro; las carpetas vacías se borran"
+        />
+        <Toggle
+          checked={options.includeFolders && !options.recursive}
+          disabled={options.recursive}
           onChange={(includeFolders) => onOptionsChange({ ...options, includeFolders })}
           label="Mover también las carpetas"
           description='Las subcarpetas existentes van a "Carpetas"'
         />
+        <Button size="sm" variant="ghost" icon={ListChecks} className="ml-auto" onClick={() => navigate("settings")}>
+          Reglas propias
+        </Button>
       </div>
     </Card>
   );

@@ -5,15 +5,19 @@ use crate::error::AppResult;
 use crate::organizer::{self, ExecutionResult, OrganizeRequest, UndoResult};
 use crate::state::{save_index_in_background, AppState};
 use crate::system::{self as fs_ops, move_to_trash, MoveResult, TrashResult};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::collections::HashSet;
 use tauri::{AppHandle, Manager};
 
 /// Ordena según el pedido, guarda el historial y actualiza el índice.
 pub fn organize(app: &AppHandle, request: &OrganizeRequest) -> AppResult<ExecutionResult> {
     let state = app.state::<AppState>();
-    let plan = organizer::plan(request)?;
+    let rules = state.settings.read().organize_rules.clone();
+    let plan = organizer::plan(request, &rules)?;
     let (result, entry) = organizer::execute(&plan);
+    if request.options.recursive {
+        remove_emptied_folders(Path::new(&request.folder), &result.moves);
+    }
 
     state.journal.lock().record(entry)?;
     update_index_after_moves(app, &result.moves);
@@ -56,6 +60,19 @@ pub fn rename(app: &AppHandle, path: &str, new_name: &str) -> AppResult<String> 
     let target = fs_ops::rename_path(Path::new(path), new_name)?.to_string_lossy().into_owned();
     update_index_after_moves(app, &[(path.to_owned(), target.clone())]);
     Ok(target)
+}
+
+/// Borra las subcarpetas que quedaron vacías al sacarles los archivos. Deshacer las vuelve a crear.
+fn remove_emptied_folders(root: &Path, moves: &[(String, String)]) {
+    let mut folders: Vec<PathBuf> = moves
+        .iter()
+        .filter_map(|(from, _)| Path::new(from).parent().map(Path::to_path_buf))
+        .flat_map(|parent| parent.ancestors().map(Path::to_path_buf).collect::<Vec<_>>())
+        .filter(|folder| folder.starts_with(root) && folder != root)
+        .collect();
+    folders.sort();
+    folders.dedup();
+    organizer::remove_empty_dirs(&folders);
 }
 
 fn update_index_after_moves(app: &AppHandle, moves: &[(String, String)]) {

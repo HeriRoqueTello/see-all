@@ -14,7 +14,11 @@ export function useOrganizer() {
   const knownFolders = useKnownFolders();
   const byDateDefault = useSettingsStore((state) => state.settings.organizeByDate);
   const [folder, setFolder] = useState<string | null>(null);
-  const [options, setOptions] = useState<OrganizeOptions>({ byDate: byDateDefault, includeFolders: false });
+  const [options, setOptions] = useState<OrganizeOptions>({
+    byDate: byDateDefault,
+    includeFolders: false,
+    recursive: false,
+  });
   const [plan, setPlan] = useState<OrganizePlan | null>(null);
   const [loading, setLoading] = useState(false);
   const [applying, setApplying] = useState(false);
@@ -112,7 +116,7 @@ export function useOrganizer() {
     if (!folder || includedCount === 0) return;
     setApplying(true);
     try {
-      const result = await api.organizeApply({ folder, options, selection: toSelection(moves) });
+      const result = await api.organizeApply({ folder, options, selection: toSelection(moves, overrides) });
       toast.success(`${formatNumber(result.moved)} archivos ordenados`, "Puedes deshacerlo cuando quieras.", {
         label: "Deshacer",
         onClick: () => void undo(result.journalId),

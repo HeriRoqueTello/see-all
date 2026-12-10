@@ -38,8 +38,8 @@ Al principio los efectos se escribieron a mano imitando React Bits. El usuario p
 ## 2026-12-09 · `motion` se mantiene en la versión 15
 El instalador de React Bits bajó `motion` a la 12 porque los componentes declaran esa versión. Se volvió a la 15: la API de `motion/react` que usan es la misma y el chequeo de tipos pasa.
 
-## 2026-12-09 · Ordenar solo mira el primer nivel
-Ordenar mueve los archivos sueltos de la carpeta, no entra en subcarpetas. Así nunca desarma carpetas que el usuario ya organizó (por ejemplo un proyecto descomprimido).
+## 2026-12-09 · Ordenar mira el primer nivel salvo que se pida lo contrario
+Por defecto Ordenar mueve solo los archivos sueltos, para no desarmar carpetas que el usuario ya organizó (por ejemplo un proyecto descomprimido). "Incluir subcarpetas" es opcional y nunca entra en las carpetas de tipo ni en las de reglas.
 
 ## 2026-12-09 · Solo treemap en el mapa del disco
 El treemap aprovecha todo el espacio y deja leer nombres y tamaños; el sunburst muestra lo mismo con menos área útil y textos difíciles de leer. Se implementó solo el treemap, con navegación por niveles. El layout lo calcula `d3-hierarchy` y los bloques se animan con `motion`.

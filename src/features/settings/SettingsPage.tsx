@@ -1,9 +1,10 @@
-import { FolderInput, Monitor, Palette, ScanSearch } from "lucide-react";
+import { FolderInput, ListChecks, Monitor, Palette, ScanSearch } from "lucide-react";
 import { PageHeader, SegmentedControl, Toggle, type SegmentOption } from "@/design-system";
 import type { Theme } from "@/shared/api/types";
 import { Page } from "@/shared/components/Page";
 import { useSettingsStore } from "@/shared/store/settingsStore";
 import { ExcludedPaths } from "./components/ExcludedPaths";
+import { OrganizeRulesEditor } from "./components/OrganizeRulesEditor";
 import { SettingsSection } from "./components/SettingsSection";
 
 const DISK_LIMITS: SegmentOption<number>[] = [
@@ -53,6 +54,14 @@ export function SettingsPage() {
           label="Subcarpetas por fecha por defecto"
           description="Por ejemplo Imágenes/2026/12. Se usa en el orden automático y como opción inicial al ordenar."
         />
+      </SettingsSection>
+
+      <SettingsSection
+        icon={ListChecks}
+        title="Reglas para ordenar"
+        description="Tienen prioridad sobre la carpeta por tipo y se revisan en orden. Se usan en Ordenar carpeta y en el orden automático."
+      >
+        <OrganizeRulesEditor rules={settings.organizeRules} onChange={(organizeRules) => void update({ organizeRules })} />
       </SettingsSection>
 
       <SettingsSection

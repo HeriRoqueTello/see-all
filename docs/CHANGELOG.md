@@ -15,6 +15,7 @@
 - Pantalla Programas con desinstalación.
 - Menú lateral agrupado en secciones.
 - React Bits instalado: Aurora, Orb, BlurText, RotatingText, ShinyText, DecryptedText, CountUp, GradientText, SpotlightCard, MagicBento, Magnet, GlareHover, StarBorder, Folder, AnimatedList, ElectricBorder y ClickSpark. Se quitaron los efectos hechos a mano.
+- Ordenar carpeta: reglas propias y opción de incluir subcarpetas.
 - Pantalla Fotos parecidas (dHash) y datos EXIF en la vista previa; Ordenar usa la fecha de toma de las fotos.
 - Historial de escaneos con gráfica de evolución y carpetas que más cambiaron.
 - Dashboard rediseñado con MagicBento y tarjeta de evolución del espacio.

@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS: Settings = {
   excludedPaths: [],
   autoOrganizeDownloads: false,
   organizeByDate: false,
+  organizeRules: [],
   closeToTray: true,
   startWithWindows: false,
   explorerContextMenu: false,

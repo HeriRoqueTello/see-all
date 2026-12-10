@@ -118,11 +118,13 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 ## Ordenar carpeta
 
 - Carpeta por defecto: Descargas. Accesos rápidos a Descargas, Escritorio y Documentos, o cualquier otra.
-- Solo mira el primer nivel de la carpeta (los archivos sueltos).
+- Por defecto solo mira el primer nivel de la carpeta (los archivos sueltos).
 - Carpetas destino: Imágenes, Videos, Audio, Documentos, Hojas y presentaciones, Comprimidos, Instaladores, Código, Fuentes, Otros.
 - Opciones:
   - **Subcarpetas por fecha**: usa la fecha de modificación, por ejemplo `Imágenes/2026/12`. Las fotos usan la fecha en que se tomaron (EXIF) si la tienen.
   - **Mover también las carpetas**: las subcarpetas existentes van a `Carpetas`. Las carpetas destino creadas por la app nunca se mueven.
+  - **Incluir subcarpetas**: ordena también los archivos que están dentro de subcarpetas (sin entrar en las carpetas de tipo ni en las de reglas). Las subcarpetas que quedan vacías se borran; Deshacer las vuelve a crear. Cada archivo muestra de qué subcarpeta viene.
+- **Reglas propias** (Ajustes > Reglas para ordenar): "si el nombre contiene X y la extensión es Y, va a la carpeta Z". Tienen prioridad sobre la carpeta por tipo, se revisan en orden y se pueden activar o desactivar. También las usa el orden automático de Descargas. Si en la vista previa cambias la categoría de un archivo a mano, eso gana sobre la regla.
 - Vista previa: tarjetas por destino con cantidad y tamaño, y lista por grupo donde se puede desmarcar un archivo o un grupo entero y cambiar la categoría de cada archivo.
 - Si el nombre ya existe en el destino se marca "Se renombrará" y queda como `nombre (1).ext`.
 - Se dejan como están: descargas incompletas (`.crdownload`, `.part`, `.partial`, `.download`, `.tmp`, `.opdownload`, `.!ut`), archivos ocultos o del sistema y `desktop.ini`/`thumbs.db`.

@@ -1,4 +1,5 @@
 use super::paths::unique_destination;
+use super::rules::{first_match, OrganizeRule};
 use super::{GroupStat, OrganizeOptions, OrganizePlan, PlannedMove, SkippedItem, FOLDERS_GROUP};
 use crate::error::{AppError, AppResult};
 use crate::media::photo_info::taken_at;
@@ -17,7 +18,7 @@ const PARTIAL_EXTENSIONS: [&str; 7] =
 /// Archivos de sistema que Windows crea en las carpetas.
 const SYSTEM_FILES: [&str; 2] = ["desktop.ini", "thumbs.db"];
 
-/// Un elemento elegido en la vista previa, con su categoría si el usuario la cambió.
+/// Un elemento elegido en la vista previa. `category` solo viene si el usuario la cambió a mano.
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Selection {
@@ -44,7 +45,8 @@ enum Classification {
 }
 
 /// Calcula a dónde iría cada archivo de la carpeta, sin mover nada.
-pub fn plan(request: &OrganizeRequest) -> AppResult<OrganizePlan> {
+/// Las reglas del usuario tienen prioridad sobre la carpeta por tipo.
+pub fn plan(request: &OrganizeRequest, rules: &[OrganizeRule]) -> AppResult<OrganizePlan> {
     let folder = Path::new(&request.folder);
     if !folder.is_dir() {
         return Err(AppError::new(format!("No existe la carpeta {}", folder.display())));
@@ -57,20 +59,15 @@ pub fn plan(request: &OrganizeRequest) -> AppResult<OrganizePlan> {
             .collect::<HashMap<_, _>>()
     });
 
-    let mut entries: Vec<DirEntry> = fs::read_dir(folder)?.flatten().collect();
-    entries.sort_by_key(|entry| entry.file_name().to_ascii_lowercase());
-
-    let mut builder = PlanBuilder::new(folder, &request.options);
-    for entry in entries {
+    let mut builder = PlanBuilder::new(folder, &request.options, rules);
+    for entry in builder.collect_entries()? {
         let path = entry.path().to_string_lossy().into_owned();
-
-        if let Some(overrides) = &overrides {
-            match overrides.get(path.as_str()) {
+        match &overrides {
+            Some(overrides) => match overrides.get(path.as_str()) {
                 Some(chosen) => builder.add(&entry, *chosen),
                 None => continue,
-            }
-        } else {
-            builder.add(&entry, None);
+            },
+            None => builder.add(&entry, None),
         }
     }
 
@@ -80,6 +77,8 @@ pub fn plan(request: &OrganizeRequest) -> AppResult<OrganizePlan> {
 struct PlanBuilder<'a> {
     folder: &'a Path,
     options: &'a OrganizeOptions,
+    rules: &'a [OrganizeRule],
+    /// Carpetas que crea la app (tipos, "Carpetas" y destinos de reglas): nunca se tocan
     reserved_names: HashSet<String>,
     claimed: HashSet<PathBuf>,
     moves: Vec<PlannedMove>,
@@ -87,21 +86,44 @@ struct PlanBuilder<'a> {
 }
 
 impl<'a> PlanBuilder<'a> {
-    fn new(folder: &'a Path, options: &'a OrganizeOptions) -> Self {
+    fn new(folder: &'a Path, options: &'a OrganizeOptions, rules: &'a [OrganizeRule]) -> Self {
         let reserved_names = Category::ALL
             .iter()
             .map(|category| category.folder_name().to_lowercase())
             .chain(std::iter::once(FOLDERS_GROUP.to_lowercase()))
+            .chain(rules.iter().filter(|rule| rule.is_usable()).map(|rule| rule.folder.trim().to_lowercase()))
             .collect();
 
         Self {
             folder,
             options,
+            rules,
             reserved_names,
             claimed: HashSet::new(),
             moves: Vec::new(),
             skipped: Vec::new(),
         }
+    }
+
+    /// Elementos a considerar: el primer nivel y, con `recursive`, los archivos de las subcarpetas.
+    fn collect_entries(&self) -> AppResult<Vec<DirEntry>> {
+        let mut entries = sorted_entries(self.folder)?;
+        if self.options.recursive {
+            let subfolders: Vec<PathBuf> = entries
+                .iter()
+                .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_dir()))
+                .filter(|entry| !self.is_reserved(&entry.file_name().to_string_lossy()))
+                .map(DirEntry::path)
+                .collect();
+            for subfolder in subfolders {
+                collect_files_recursive(&subfolder, &mut entries);
+            }
+        }
+        Ok(entries)
+    }
+
+    fn is_reserved(&self, name: &str) -> bool {
+        self.reserved_names.contains(&name.to_lowercase())
     }
 
     fn add(&mut self, entry: &DirEntry, category_override: Option<Category>) {
@@ -113,27 +135,34 @@ impl<'a> PlanBuilder<'a> {
 
         match self.classify(&name, &metadata) {
             Classification::File(category) => {
+                let group = self.destination_group(&name, category, category_override);
                 let category = category_override.unwrap_or(category);
-                self.push_move(entry, name, Some(category), &metadata);
+                self.push_move(entry, name, group, Some(category), &metadata);
             }
-            Classification::Folder => self.push_move(entry, name, None, &metadata),
+            Classification::Folder => self.push_move(entry, name, FOLDERS_GROUP.to_owned(), None, &metadata),
             Classification::Skip(reason) => self.skip(name, reason),
             Classification::Ignore => {}
         }
+    }
+
+    /// Carpeta destino: la categoría elegida a mano, si no la primera regla que coincide, si no la del tipo.
+    fn destination_group(&self, name: &str, detected: Category, category_override: Option<Category>) -> String {
+        if let Some(chosen) = category_override {
+            return chosen.folder_name().to_owned();
+        }
+        let extension = extension_of(name);
+        first_match(self.rules, &name.to_lowercase(), &extension)
+            .map(|rule| rule.folder.trim().to_owned())
+            .unwrap_or_else(|| detected.folder_name().to_owned())
     }
 
     fn classify(&self, name: &str, metadata: &fs::Metadata) -> Classification {
         let lower = name.to_lowercase();
 
         if metadata.is_dir() {
-            if self.reserved_names.contains(&lower) {
-                return Classification::Ignore;
-            }
-            return if self.options.include_folders {
-                Classification::Folder
-            } else {
-                Classification::Ignore
-            };
+            // Con "incluir subcarpetas" se mueve el contenido, no las carpetas
+            let movable = self.options.include_folders && !self.options.recursive && !self.is_reserved(name);
+            return if movable { Classification::Folder } else { Classification::Ignore };
         }
 
         if SYSTEM_FILES.contains(&lower.as_str()) || is_hidden(metadata) {
@@ -152,10 +181,10 @@ impl<'a> PlanBuilder<'a> {
         &mut self,
         entry: &DirEntry,
         name: String,
+        group: String,
         category: Option<Category>,
         metadata: &fs::Metadata,
     ) {
-        let group = category.map_or(FOLDERS_GROUP, Category::folder_name).to_owned();
         let modified = to_unix_seconds(metadata.modified());
 
         let mut relative = PathBuf::from(&group);
@@ -170,15 +199,23 @@ impl<'a> PlanBuilder<'a> {
 
         let destination_dir = self.folder.join(&relative);
         let destination = unique_destination(&destination_dir, &name, &self.claimed);
-        let renamed = destination.file_name().map_or(false, |n| n.to_string_lossy() != name);
+        let renamed = destination.file_name().is_some_and(|n| n.to_string_lossy() != name);
         self.claimed.insert(destination.clone());
 
+        let source = entry.path();
+        let source_folder = source
+            .parent()
+            .and_then(|parent| parent.strip_prefix(self.folder).ok())
+            .map(|relative| relative.to_string_lossy().replace('\\', "/"))
+            .unwrap_or_default();
+
         self.moves.push(PlannedMove {
-            from: entry.path().to_string_lossy().into_owned(),
+            from: source.to_string_lossy().into_owned(),
             to: destination.to_string_lossy().into_owned(),
             relative_destination: relative.to_string_lossy().replace('\\', "/"),
             size: if metadata.is_dir() { 0 } else { metadata.len() },
             is_dir: metadata.is_dir(),
+            source_folder,
             name,
             group,
             category,
@@ -197,6 +234,31 @@ impl<'a> PlanBuilder<'a> {
             groups: group_stats(&self.moves),
             moves: self.moves,
             skipped: self.skipped,
+        }
+    }
+}
+
+fn sorted_entries(dir: &Path) -> AppResult<Vec<DirEntry>> {
+    let mut entries: Vec<DirEntry> = fs::read_dir(dir)?.flatten().collect();
+    entries.sort_by_key(|entry| entry.file_name().to_ascii_lowercase());
+    Ok(entries)
+}
+
+/// Agrega los archivos de `dir` y sus subcarpetas. Salta enlaces y carpetas ocultas.
+fn collect_files_recursive(dir: &Path, out: &mut Vec<DirEntry>) {
+    let Ok(entries) = sorted_entries(dir) else { return };
+    for entry in entries {
+        let Ok(kind) = entry.file_type() else { continue };
+        if kind.is_symlink() {
+            continue;
+        }
+        if kind.is_dir() {
+            let hidden = entry.metadata().is_ok_and(|metadata| is_hidden(&metadata));
+            if !hidden {
+                collect_files_recursive(&entry.path(), out);
+            }
+        } else if kind.is_file() {
+            out.push(entry);
         }
     }
 }

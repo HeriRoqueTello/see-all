@@ -90,9 +90,12 @@ const MoveRow = memo(function MoveRow({ move, onToggle, onChangeCategory }: Move
       )}
     >
       <Checkbox checked={move.included} onChange={() => onToggle(move.from)} ariaLabel={`Mover ${move.name}`} />
-      <span className="min-w-0 flex-1 truncate text-[13px]" title={move.name}>
-        {move.name}
-      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[13px]" title={move.name}>
+          {move.name}
+        </p>
+        {move.sourceFolder && <p className="truncate text-[11px] text-subtle">en {move.sourceFolder}</p>}
+      </div>
       {move.renamed && <Badge tone="warning">Se renombrará</Badge>}
       <span className="w-20 text-right font-mono text-xs text-muted tabular">
         {move.isDir ? "Carpeta" : formatBytes(move.size)}

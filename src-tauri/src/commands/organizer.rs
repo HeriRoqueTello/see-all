@@ -4,10 +4,11 @@ use crate::state::AppState;
 use crate::workflows;
 use tauri::{AppHandle, State};
 
-/// Calcula la vista previa sin mover nada.
+/// Calcula la vista previa sin mover nada, aplicando las reglas del usuario.
 #[tauri::command]
-pub fn organize_preview(request: OrganizeRequest) -> AppResult<OrganizePlan> {
-    organizer::plan(&request)
+pub fn organize_preview(state: State<'_, AppState>, request: OrganizeRequest) -> AppResult<OrganizePlan> {
+    let rules = state.settings.read().organize_rules.clone();
+    organizer::plan(&request, &rules)
 }
 
 /// Recalcula el plan con lo que eligió el usuario, lo ejecuta y lo guarda en el historial.

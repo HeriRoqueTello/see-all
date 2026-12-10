@@ -111,6 +111,16 @@ export interface KnownFolder {
 export interface OrganizeOptions {
   byDate: boolean;
   includeFolders: boolean;
+  recursive: boolean;
+}
+
+/** Regla propia: los archivos que cumplen van a `folder` en vez de a la carpeta de su tipo. */
+export interface OrganizeRule {
+  id: string;
+  enabled: boolean;
+  folder: string;
+  contains: string;
+  extensions: string[];
 }
 
 export interface OrganizeSelection {
@@ -135,6 +145,7 @@ export interface PlannedMove {
   modified: number;
   isDir: boolean;
   renamed: boolean;
+  sourceFolder: string;
 }
 
 export interface SkippedItem {
@@ -187,6 +198,7 @@ export interface Settings {
   excludedPaths: string[];
   autoOrganizeDownloads: boolean;
   organizeByDate: boolean;
+  organizeRules: OrganizeRule[];
   closeToTray: boolean;
   startWithWindows: boolean;
   explorerContextMenu: boolean;

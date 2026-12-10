@@ -1,4 +1,5 @@
 use crate::error::AppResult;
+use crate::organizer::OrganizeRule;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
@@ -22,6 +23,8 @@ pub struct Settings {
     pub auto_organize_downloads: bool,
     /// Usar subcarpetas por fecha al ordenar automáticamente
     pub organize_by_date: bool,
+    /// Reglas propias para Ordenar, en orden de prioridad
+    pub organize_rules: Vec<OrganizeRule>,
     /// Al cerrar la ventana la app sigue en la bandeja del sistema
     pub close_to_tray: bool,
     /// Abrir la app (oculta en la bandeja) al iniciar Windows
@@ -40,6 +43,7 @@ impl Default for Settings {
             excluded_paths: Vec::new(),
             auto_organize_downloads: false,
             organize_by_date: false,
+            organize_rules: Vec::new(),
             close_to_tray: true,
             start_with_windows: false,
             explorer_context_menu: false,
