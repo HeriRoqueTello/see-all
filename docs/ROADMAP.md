@@ -66,4 +66,4 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [x] Instalador propio animado con carrusel de funcionalidades
 - [x] Idiomas: español, inglés y portugués (interfaz, motor e instalador)
 - [x] README en inglés y portugués y archivos de comunidad de GitHub
-- [ ] Elegir licencia del proyecto (pendiente de decisión del usuario)
+- [x] Licencia MIT (React Bits con su propia licencia)

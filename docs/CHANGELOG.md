@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-09)
+
+Primera versión publicada con actualizaciones automáticas. Incluye todo lo de las secciones de abajo: idiomas, modo oscuro renovado, instalador animado con ilustraciones y archivos de comunidad. Licencia MIT.
+
 ## 2026-12-09 (cuarta parte)
 
 ### Agregado

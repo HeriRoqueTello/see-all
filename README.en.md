@@ -10,6 +10,8 @@
 <a href="https://github.com/HeriRoqueTello/see-all/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/HeriRoqueTello/see-all/release.yml?style=for-the-badge&label=build" alt="Build status" /></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows 10 and 11" />
 
+<img src="https://img.shields.io/badge/license-MIT-22d3ee?style=for-the-badge" alt="MIT" />
+
 <br />
 
 <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -148,6 +150,10 @@ More detail in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DESIGN_
 - Found a bug or have an idea? Open an [issue](https://github.com/HeriRoqueTello/see-all/issues/new/choose).
 - To contribute code, read [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - To report a vulnerability, read [`SECURITY.md`](SECURITY.md). Don't post it in an issue.
+
+## 📄 License
+
+[MIT](LICENSE). The React Bits components in `src/design-system/react-bits` have their own license (MIT + Commons Clause).
 
 ## 💜 Credits
 
