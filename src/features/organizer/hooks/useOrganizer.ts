@@ -7,6 +7,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
 import { useSettingsStore } from "@/shared/store/settingsStore";
 import { buildPreviewMoves, groupMoves, toSelection } from "../lib/preview";
+import { useOrganizerRequest } from "../organizerStore";
 
 /** Estado y acciones de la pantalla Ordenar carpeta. */
 export function useOrganizer() {
@@ -20,6 +21,14 @@ export function useOrganizer() {
   const [overrides, setOverrides] = useState<Map<string, Category>>(() => new Map());
   const [excluded, setExcluded] = useState<Set<string>>(() => new Set());
   const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  // Una carpeta pedida desde otra parte (clic derecho, arrastrar) tiene prioridad
+  const requestedFolder = useOrganizerRequest((state) => state.requestedFolder);
+  useEffect(() => {
+    if (!requestedFolder) return;
+    setFolder(requestedFolder);
+    useOrganizerRequest.getState().clear();
+  }, [requestedFolder]);
 
   // Descargas es la carpeta sugerida por defecto
   useEffect(() => {

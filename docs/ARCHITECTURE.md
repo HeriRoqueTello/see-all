@@ -30,6 +30,11 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | | `state.rs` | `AppState`: índice, ajustes, historial, vigilante y banderas. Rutas de archivos de datos y guardado del índice en segundo plano |
 | | `settings.rs` | `Settings` guardados en `settings.json` |
 | | `workflows.rs` | Operaciones que combinan módulos: ordenar, deshacer y Papelera actualizando y guardando el índice |
+| `desktop` | `mod.rs` | Mostrar la ventana, notificaciones y `apply_system_settings` (inicio con Windows, clic derecho, vigilante) |
+| | `tray.rs` | Ícono y menú de la bandeja |
+| | `launch.rs` | Argumentos `--scan`, `--organize` y `--minimized` |
+| | `context_menu.rs` | Entradas del clic derecho en el registro (HKCU) |
+| | `disk_monitor.rs` | Revisa los discos cada 30 minutos y avisa si se llenan |
 | | `watcher.rs` | Vigila Descargas con `notify` y ordena cada archivo nuevo cuando deja de cambiar |
 | `scanner` | `mod.rs` | `scan()`: coordina el recorrido, el hilo de progreso y arma el `Index` |
 | | `walker.rs` | Recorrido paralelo con `rayon::scope`, una tarea por carpeta |
@@ -88,6 +93,7 @@ Regla de dependencias de la interfaz: `features` puede usar `shared` y `design-s
 | `duplicates://done` | `DuplicateReport` | Al terminar |
 | `duplicates://error` | `string` | Si falla o se cancela |
 | `organizer://auto` | `AutoOrganized` | Cada archivo que el orden automático mueve |
+| `app://launch-request` | `LaunchRequest` | Pedido de escanear u ordenar cuando la app ya estaba abierta |
 
 ### Archivos de datos
 

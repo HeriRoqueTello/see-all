@@ -12,6 +12,7 @@ import type {
   FileQuery,
   HistoryItem,
   KnownFolder,
+  LaunchRequest,
   MoveResult,
   OrganizePlan,
   OrganizeRequest,
@@ -57,6 +58,7 @@ export const api = {
 
   listDrives: () => invoke<Drive[]>("list_drives"),
   knownFolders: () => invoke<KnownFolder[]>("known_folders"),
+  takeLaunchRequest: () => invoke<LaunchRequest | null>("take_launch_request"),
 };
 
 // Eventos que emite el escaneo en segundo plano.
@@ -84,6 +86,10 @@ export const duplicateEvents = {
 /** Aviso cuando el orden automático movió un archivo de Descargas. */
 export const onAutoOrganized = (handler: (moved: AutoOrganized) => void): Promise<UnlistenFn> =>
   listen<AutoOrganized>("organizer://auto", (event) => handler(event.payload));
+
+/** Pedido de abrir algo cuando la app ya estaba abierta (clic derecho en el Explorador). */
+export const onLaunchRequest = (handler: (request: LaunchRequest) => void): Promise<UnlistenFn> =>
+  listen<LaunchRequest>("app://launch-request", (event) => handler(event.payload));
 
 /** Convierte cualquier error de invoke en un texto legible. */
 export function errorMessage(error: unknown): string {

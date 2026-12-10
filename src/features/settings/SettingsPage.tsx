@@ -1,10 +1,16 @@
-import { FolderInput, Palette, ScanSearch } from "lucide-react";
+import { FolderInput, Monitor, Palette, ScanSearch } from "lucide-react";
 import { PageHeader, SegmentedControl, Toggle, type SegmentOption } from "@/design-system";
 import type { Theme } from "@/shared/api/types";
 import { Page } from "@/shared/components/Page";
 import { useSettingsStore } from "@/shared/store/settingsStore";
 import { ExcludedPaths } from "./components/ExcludedPaths";
 import { SettingsSection } from "./components/SettingsSection";
+
+const DISK_LIMITS: SegmentOption<number>[] = [
+  { value: 80, label: "80%" },
+  { value: 90, label: "90%" },
+  { value: 95, label: "95%" },
+];
 
 const THEMES: SegmentOption<Theme>[] = [
   { value: "dark", label: "Oscuro" },
@@ -47,6 +53,48 @@ export function SettingsPage() {
           label="Subcarpetas por fecha por defecto"
           description="Por ejemplo Imágenes/2026/12. Se usa en el orden automático y como opción inicial al ordenar."
         />
+      </SettingsSection>
+
+      <SettingsSection
+        icon={Monitor}
+        title="Sistema"
+        description="Cómo se integra See All con Windows."
+      >
+        <Toggle
+          checked={settings.closeToTray}
+          onChange={(closeToTray) => void update({ closeToTray })}
+          label="Seguir en la bandeja al cerrar"
+          description="La ventana se oculta y el orden automático sigue funcionando. Para salir del todo usa el ícono de la bandeja."
+        />
+        <Toggle
+          checked={settings.startWithWindows}
+          onChange={(startWithWindows) => void update({ startWithWindows })}
+          label="Iniciar con Windows"
+          description="Arranca oculto en la bandeja al encender el equipo."
+        />
+        <Toggle
+          checked={settings.explorerContextMenu}
+          onChange={(explorerContextMenu) => void update({ explorerContextMenu })}
+          label="Opciones en el clic derecho del Explorador"
+          description='Agrega "Analizar con See All" y "Ordenar con See All" a las carpetas. En Windows 11 aparecen en "Mostrar más opciones".'
+        />
+        <Toggle
+          checked={settings.diskAlerts}
+          onChange={(diskAlerts) => void update({ diskAlerts })}
+          label="Avisar cuando un disco se llene"
+          description="Notificación de Windows cuando un disco pasa el límite elegido."
+        />
+        {settings.diskAlerts && (
+          <div className="flex items-center gap-3 pl-[50px] text-sm text-muted">
+            Avisar al pasar
+            <SegmentedControl
+              size="sm"
+              options={DISK_LIMITS}
+              value={settings.diskAlertPercent}
+              onChange={(diskAlertPercent) => void update({ diskAlertPercent })}
+            />
+          </div>
+        )}
       </SettingsSection>
     </Page>
   );

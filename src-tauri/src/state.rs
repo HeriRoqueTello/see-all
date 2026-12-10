@@ -1,3 +1,4 @@
+use crate::desktop::launch::LaunchRequest;
 use crate::index::{snapshot, Index};
 use crate::organizer::Journal;
 use crate::settings::Settings;
@@ -40,6 +41,8 @@ pub struct AppState {
     pub finding_duplicates: Arc<AtomicBool>,
     pub cancel_duplicates: Arc<AtomicBool>,
     pub downloads_watcher: Mutex<Option<DownloadsWatcher>>,
+    /// Pedido recibido por argumentos antes de que la interfaz estuviera lista
+    pub pending_launch: Mutex<Option<LaunchRequest>>,
 }
 
 impl AppState {
@@ -54,6 +57,7 @@ impl AppState {
             finding_duplicates: Arc::new(AtomicBool::new(false)),
             cancel_duplicates: Arc::new(AtomicBool::new(false)),
             downloads_watcher: Mutex::new(None),
+            pending_launch: Mutex::new(None),
             paths,
         }
     }

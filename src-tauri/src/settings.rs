@@ -12,7 +12,7 @@ pub enum Theme {
 }
 
 /// Preferencias del usuario, guardadas en settings.json.
-#[derive(Clone, Default, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
     pub theme: Theme,
@@ -22,6 +22,31 @@ pub struct Settings {
     pub auto_organize_downloads: bool,
     /// Usar subcarpetas por fecha al ordenar automáticamente
     pub organize_by_date: bool,
+    /// Al cerrar la ventana la app sigue en la bandeja del sistema
+    pub close_to_tray: bool,
+    /// Abrir la app (oculta en la bandeja) al iniciar Windows
+    pub start_with_windows: bool,
+    /// Opciones "Analizar" y "Ordenar" en el clic derecho de carpetas
+    pub explorer_context_menu: bool,
+    /// Avisar cuando un disco pasa `disk_alert_percent`
+    pub disk_alerts: bool,
+    pub disk_alert_percent: u8,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            theme: Theme::Dark,
+            excluded_paths: Vec::new(),
+            auto_organize_downloads: false,
+            organize_by_date: false,
+            close_to_tray: true,
+            start_with_windows: false,
+            explorer_context_menu: false,
+            disk_alerts: true,
+            disk_alert_percent: 90,
+        }
+    }
 }
 
 impl Settings {

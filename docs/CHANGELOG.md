@@ -8,6 +8,9 @@
 - Mover a… (también entre discos) y Renombrar desde las tablas.
 - Exportar a CSV desde Explorar, Pesados y Sin usar.
 - Atajos de teclado en las tablas.
+- Bandeja del sistema, inicio con Windows, clic derecho del Explorador, instancia única y notificaciones de disco lleno.
+- Arrastrar y soltar carpetas o archivos sobre la ventana.
+- Aviso cuando el escaneo guardado tiene más de 3 días.
 
 ## 2026-12-09 (segunda parte)
 

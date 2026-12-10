@@ -19,6 +19,7 @@
         "minWidth": 1080,
         "minHeight": 700,
         "center": true,
+        "visible": false,
         "decorations": false,
         "shadow": true,
         "backgroundColor": "#07070B"

@@ -17,9 +17,11 @@ import { FileActionsLayer } from "@/shared/file-actions";
 import { bindScanEvents, useScanStore } from "@/shared/store/scanStore";
 import { useSettingsStore } from "@/shared/store/settingsStore";
 import { Backdrop } from "./layout/Backdrop";
+import { DropZone } from "./layout/DropZone";
 import { Sidebar } from "./layout/Sidebar";
 import { TitleBar } from "./layout/TitleBar";
 import { useNavigation, type RouteId } from "./navigation";
+import { useLaunchRequests } from "./useLaunchRequests";
 
 const PAGES: Record<RouteId, ComponentType> = {
   home: HomePage,
@@ -46,6 +48,7 @@ export function App() {
   useAutoOrganizeFeedback();
   useScanFeedback();
   usePaletteShortcut();
+  useLaunchRequests();
 
   return (
     <div className="relative flex h-full">
@@ -71,6 +74,7 @@ export function App() {
         </main>
       </div>
       <FileActionsLayer />
+      <DropZone />
       <CommandPalette />
       <Toaster />
     </div>

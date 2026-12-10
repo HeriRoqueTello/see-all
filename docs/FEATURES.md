@@ -105,6 +105,16 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - Al aplicar aparece un aviso con botón **Deshacer**. El historial (últimas 50 operaciones) se guarda en `%APPDATA%\com.seeall.app\organize-journal.json` y permite deshacer incluso después de cerrar la app.
 - Errores comunes traducidos: archivo abierto en otro programa, acceso denegado.
 
+## Integración con Windows
+
+- **Bandeja del sistema**: ícono con menú "Abrir See All" y "Salir". Con "Seguir en la bandeja al cerrar" (activo por defecto) la X oculta la ventana y la app sigue funcionando; para salir del todo se usa el menú de la bandeja.
+- **Iniciar con Windows**: arranca oculto en la bandeja (argumento `--minimized`).
+- **Clic derecho del Explorador**: "Analizar con See All" y "Ordenar con See All" en carpetas, y "Analizar esta carpeta con See All" en el fondo de una carpeta abierta. Se guarda en `HKCU\Software\Classes`, sin permisos de administrador. En Windows 11 aparece en "Mostrar más opciones".
+- **Instancia única**: si la app ya está abierta, un nuevo pedido (por ejemplo desde el clic derecho) va a la ventana existente.
+- **Notificaciones**: aviso cuando un disco pasa el límite (80, 90 o 95%, revisado al iniciar y cada 30 minutos, una vez por disco), y cada archivo que el orden automático mueve mientras la app está en la bandeja.
+- **Arrastrar y soltar**: una carpeta sobre la ventana ofrece Escanear u Ordenar; un archivo abre la vista previa.
+- **Aviso de escaneo viejo**: si el escaneo guardado tiene más de 3 días aparece un aviso con "Volver a escanear".
+
 ## Ajustes
 
 - **Apariencia**: tema oscuro o claro. Se aplica al instante y se guarda.
@@ -112,6 +122,7 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - **Ordenar**:
   - **Ordenar Descargas automáticamente**: vigila Descargas; cuando aparece un archivo nuevo espera a que deje de cambiar de tamaño por 3 segundos y lo mueve a su carpeta. Ignora descargas incompletas y ocultos. Cada movimiento queda en el historial para deshacer y aparece un aviso.
   - **Subcarpetas por fecha por defecto**: se usa en el orden automático y como opción inicial en Ordenar carpeta.
+- **Sistema**: bandeja al cerrar, iniciar con Windows, clic derecho del Explorador y avisos de disco lleno.
 - Se guarda en `%APPDATA%\com.seeall.app\settings.json`.
 
 ## Limitaciones conocidas

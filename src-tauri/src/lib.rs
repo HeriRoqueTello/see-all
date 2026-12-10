@@ -1,5 +1,6 @@
 mod cleanup;
 mod commands;
+mod desktop;
 mod duplicates;
 mod error;
 mod index;
@@ -12,19 +13,42 @@ mod system;
 mod watcher;
 mod workflows;
 
+use desktop::launch::{self, LaunchRequest, EVENT_LAUNCH_REQUEST, MINIMIZED_FLAG};
+use desktop::{show_main_window, MAIN_WINDOW};
 use state::AppState;
-use tauri::Manager;
+use tauri::{AppHandle, Emitter, Manager, WindowEvent};
 
 pub fn run() {
     tauri::Builder::default()
+        // Debe ir primero: si la app ya está abierta, le pasa los argumentos y cierra la nueva
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            show_main_window(app);
+            if let Some(request) = launch::parse(&args) {
+                let _ = app.emit(EVENT_LAUNCH_REQUEST, request);
+            }
+        }))
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            Some(vec![MINIMIZED_FLAG]),
+        ))
+        .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let data_dir = app.path().app_data_dir()?;
             app.manage(AppState::new(&data_dir));
-            commands::scan::restore_last_index(app.handle());
-            watcher::sync_downloads_watcher(app.handle());
+            start_desktop_integration(app.handle())?;
             Ok(())
+        })
+        .on_window_event(|window, event| {
+            // Con "cerrar a la bandeja" la ventana se oculta en vez de cerrarse
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                let close_to_tray = window.state::<AppState>().settings.read().close_to_tray;
+                if close_to_tray && window.label() == MAIN_WINDOW {
+                    api.prevent_close();
+                    let _ = window.hide();
+                }
+            }
         })
         .invoke_handler(tauri::generate_handler![
             commands::scan::start_scan,
@@ -51,7 +75,26 @@ pub fn run() {
             commands::settings::update_settings,
             commands::system::list_drives,
             commands::system::known_folders,
+            commands::system::take_launch_request,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar la aplicación");
+}
+
+/// Bandeja, índice guardado, ajustes del sistema, avisos de disco y pedido de apertura inicial.
+fn start_desktop_integration(app: &AppHandle) -> tauri::Result<()> {
+    let args: Vec<String> = std::env::args().collect();
+    let request: Option<LaunchRequest> = launch::parse(&args);
+    *app.state::<AppState>().pending_launch.lock() = request;
+
+    desktop::tray::create(app)?;
+    commands::scan::restore_last_index(app);
+    desktop::apply_system_settings(app);
+    desktop::disk_monitor::start(app);
+
+    // Al iniciar con Windows arranca oculto; en cualquier otro caso se muestra
+    if !launch::started_minimized(&args) {
+        show_main_window(app);
+    }
+    Ok(())
 }

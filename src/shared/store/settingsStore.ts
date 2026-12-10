@@ -8,6 +8,11 @@ const DEFAULT_SETTINGS: Settings = {
   excludedPaths: [],
   autoOrganizeDownloads: false,
   organizeByDate: false,
+  closeToTray: true,
+  startWithWindows: false,
+  explorerContextMenu: false,
+  diskAlerts: true,
+  diskAlertPercent: 90,
 };
 
 interface SettingsState {

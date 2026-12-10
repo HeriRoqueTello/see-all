@@ -187,7 +187,15 @@ export interface Settings {
   excludedPaths: string[];
   autoOrganizeDownloads: boolean;
   organizeByDate: boolean;
+  closeToTray: boolean;
+  startWithWindows: boolean;
+  explorerContextMenu: boolean;
+  diskAlerts: boolean;
+  diskAlertPercent: number;
 }
+
+/** Pedido recibido al abrir la app desde el clic derecho del Explorador. */
+export type LaunchRequest = { action: "scan"; path: string } | { action: "organize"; path: string };
 
 export interface DuplicateProgress {
   stage: "partial" | "full";
