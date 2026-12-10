@@ -10,7 +10,10 @@ import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
 import { formatBytes } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
+import { AppCachesCard } from "./components/AppCachesCard";
 import { CleanupGroupCard } from "./components/CleanupGroupCard";
+import { RecycleBinCard } from "./components/RecycleBinCard";
+import { SystemFilesCard } from "./components/SystemFilesCard";
 
 const getPath = (item: CleanupItem) => item.path;
 
@@ -84,6 +87,11 @@ function CleanupContent() {
           ))}
         </Stagger>
       )}
+
+      <h2 className="mt-2 text-xs font-semibold tracking-[0.14em] text-subtle uppercase">Más allá del escaneo</h2>
+      <AppCachesCard />
+      <RecycleBinCard />
+      <SystemFilesCard />
 
       <div className="sticky bottom-0 h-16">
         <SelectionBar

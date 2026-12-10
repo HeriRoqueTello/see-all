@@ -1,8 +1,11 @@
+pub mod caches;
+pub mod recycle_bin;
 mod rules;
+pub mod system_files;
 
 use crate::index::Index;
 use crate::model::{DirStat, FileEntry};
-use rules::{is_dev_artifact, is_log, is_old_installer, is_temp};
+use rules::{is_dev_artifact, is_log, is_old_installer, is_suspicious, is_temp};
 use serde::Serialize;
 use std::path::Path;
 
@@ -19,6 +22,8 @@ pub enum CleanupKind {
     OldInstallers,
     EmptyFiles,
     EmptyFolders,
+    /// No suma espacio recuperable: es un aviso de seguridad
+    Suspicious,
 }
 
 /// Algo que se puede borrar: un archivo o una carpeta completa.
@@ -62,10 +67,15 @@ pub fn analyze(index: &Index, context: &CleanupContext) -> CleanupReport {
         build_group(CleanupKind::OldInstallers, files_matching(&|file| is_old_installer(file, context))),
         build_group(CleanupKind::EmptyFiles, files_matching(&|file| file.size == 0 && !file.hidden)),
         build_group(CleanupKind::EmptyFolders, index.empty_dirs.iter().map(|dir| folder_item(dir)).collect()),
+        build_group(CleanupKind::Suspicious, files_matching(&|file| is_suspicious(file))),
     ];
 
     let groups: Vec<CleanupGroup> = groups.into_iter().filter(|group| group.count > 0).collect();
-    let total_bytes = groups.iter().map(|group| group.bytes).sum();
+    let total_bytes = groups
+        .iter()
+        .filter(|group| group.kind != CleanupKind::Suspicious)
+        .map(|group| group.bytes)
+        .sum();
     CleanupReport { groups, total_bytes }
 }
 

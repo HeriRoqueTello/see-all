@@ -1,4 +1,13 @@
-import { AppWindow, FileX2, FolderX, Package, ScrollText, ThermometerSnowflake, type LucideIcon } from "lucide-react";
+import {
+  AppWindow,
+  FileX2,
+  FolderX,
+  Package,
+  ScrollText,
+  ShieldAlert,
+  ThermometerSnowflake,
+  type LucideIcon,
+} from "lucide-react";
 import type { CleanupKind } from "@/shared/api/types";
 
 interface CleanupMeta {
@@ -45,5 +54,11 @@ export const CLEANUP_META: Record<CleanupKind, CleanupMeta> = {
     description: "Carpetas sin nada adentro.",
     icon: FolderX,
     color: "var(--color-cat-folder)",
+  },
+  suspicious: {
+    title: "Archivos sospechosos",
+    description: "Ejecutables disfrazados (factura.pdf.exe) o salvapantallas .scr. Revísalos; no suman al espacio recuperable.",
+    icon: ShieldAlert,
+    color: "var(--color-danger)",
   },
 };

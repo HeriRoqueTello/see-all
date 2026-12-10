@@ -55,6 +55,10 @@ pub fn run() {
             commands::scan::cancel_scan,
             commands::scan::get_summary,
             commands::cleanup::analyze_cleanup,
+            commands::cleanup::find_caches,
+            commands::cleanup::recycle_bin_info,
+            commands::cleanup::empty_recycle_bin,
+            commands::cleanup::system_files,
             commands::duplicates::start_duplicates,
             commands::duplicates::cancel_duplicates,
             commands::files::query_files,
@@ -76,6 +80,8 @@ pub fn run() {
             commands::system::list_drives,
             commands::system::known_folders,
             commands::system::take_launch_request,
+            commands::system::list_programs,
+            commands::system::uninstall_program,
         ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar la aplicación");

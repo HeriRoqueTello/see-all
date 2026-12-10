@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  AppCache,
   AutoOrganized,
   CleanupReport,
   DirStat,
@@ -11,15 +12,18 @@ import type {
   FilePage,
   FileQuery,
   HistoryItem,
+  InstalledProgram,
   KnownFolder,
   LaunchRequest,
   MoveResult,
   OrganizePlan,
   OrganizeRequest,
   PreviewInfo,
+  RecycleBinInfo,
   ScanProgress,
   Settings,
   Summary,
+  SystemFile,
   TrashResult,
   TreeLevel,
   UndoResult,
@@ -36,6 +40,12 @@ export const api = {
   cancelDuplicates: () => invoke<void>("cancel_duplicates"),
 
   analyzeCleanup: () => invoke<CleanupReport>("analyze_cleanup"),
+  findCaches: () => invoke<AppCache[]>("find_caches"),
+  recycleBinInfo: () => invoke<RecycleBinInfo>("recycle_bin_info"),
+  emptyRecycleBin: () => invoke<void>("empty_recycle_bin"),
+  systemFiles: () => invoke<SystemFile[]>("system_files"),
+  listPrograms: () => invoke<InstalledProgram[]>("list_programs"),
+  uninstallProgram: (id: string) => invoke<void>("uninstall_program", { id }),
 
   getSettings: () => invoke<Settings>("get_settings"),
   updateSettings: (settings: Settings) => invoke<Settings>("update_settings", { settings }),

@@ -89,7 +89,19 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - **Instaladores viejos**: `.exe`, `.msi`, etc. en Descargas con más de 30 días.
 - **Archivos vacíos** (0 bytes, no ocultos) y **carpetas vacías**.
 - Cada grupo muestra cuánto pesa y se despliega para ver sus elementos (los 100 más pesados). Se puede marcar un grupo entero o "Marcar todo".
+- **Archivos sospechosos**: ejecutables con doble extensión (`factura.pdf.exe`) o salvapantallas `.scr`. Es un aviso de seguridad y no suma al total recuperable.
 - Todo va a la Papelera, carpetas incluidas.
+
+### Más allá del escaneo
+- **Cachés de aplicaciones** (a pedido): Chrome, Edge, Brave, Firefox, Discord, Slack, VS Code, Spotify, npm, Yarn, pip, Cargo y sombreadores de DirectX/NVIDIA, por perfil. Se mandan a la Papelera; conviene cerrar esas apps antes.
+- **Papelera de reciclaje**: tamaño y cantidad, y botón **Vaciar** con confirmación. Es la única acción permanente de la app.
+- **Archivos del sistema**: tamaño de `hiberfil.sys`, `pagefile.sys` y `swapfile.sys` con la explicación de cómo reducirlos (por ejemplo `powercfg /h off`). No se tocan desde la app.
+
+## Programas
+
+- Lista de programas instalados (registro de Windows, máquina y usuario), sin componentes del sistema ni actualizaciones.
+- Orden por tamaño, nombre o fecha de instalación, y buscador por nombre o fabricante.
+- Botones para abrir la carpeta de instalación y **Desinstalar**, que abre el desinstalador oficial del programa tras confirmar. El motor busca el comando en el registro a partir del identificador; la interfaz nunca envía un comando.
 
 ## Ordenar carpeta
 

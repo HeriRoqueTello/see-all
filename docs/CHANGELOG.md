@@ -11,6 +11,9 @@
 - Bandeja del sistema, inicio con Windows, clic derecho del Explorador, instancia única y notificaciones de disco lleno.
 - Arrastrar y soltar carpetas o archivos sobre la ventana.
 - Aviso cuando el escaneo guardado tiene más de 3 días.
+- Limpieza: cachés de aplicaciones, vaciar la Papelera, archivos del sistema y archivos sospechosos.
+- Pantalla Programas con desinstalación.
+- Menú lateral agrupado en secciones.
 
 ## 2026-12-09 (segunda parte)
 

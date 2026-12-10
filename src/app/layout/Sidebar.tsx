@@ -4,8 +4,10 @@ import { cn, springSnappy } from "@/design-system";
 import { usePalette } from "@/features/command-palette/paletteStore";
 import { formatBytes, formatNumber, formatRelative } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
-import { NAV_ITEMS, SETTINGS_ITEM, useNavigation, type NavItem } from "../navigation";
+import { NAV_ITEMS, NAV_SECTION_LABELS, SETTINGS_ITEM, useNavigation, type NavItem, type NavSection } from "../navigation";
 import { Logo } from "./Logo";
+
+const SECTIONS: NavSection[] = ["start", "analyze", "act"];
 
 export function Sidebar() {
   const openPalette = usePalette((state) => state.setOpen);
@@ -32,13 +34,22 @@ export function Sidebar() {
         </button>
       </div>
 
-      <nav className="mt-3 flex flex-col gap-0.5 px-3">
-        {NAV_ITEMS.map((item) => (
-          <NavButton key={item.id} item={item} />
+      <nav className="mt-3 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-3 pb-2">
+        {SECTIONS.map((section) => (
+          <div key={section} className="flex flex-col gap-0.5">
+            {NAV_SECTION_LABELS[section] && (
+              <p className="mt-3 mb-1 px-3.5 text-[10px] font-semibold tracking-[0.14em] text-subtle uppercase">
+                {NAV_SECTION_LABELS[section]}
+              </p>
+            )}
+            {NAV_ITEMS.filter((item) => item.section === section).map((item) => (
+              <NavButton key={item.id} item={item} />
+            ))}
+          </div>
         ))}
       </nav>
 
-      <div className="mt-auto flex flex-col gap-2 p-3">
+      <div className="flex flex-col gap-2 p-3">
         <IndexCard />
         <NavButton item={SETTINGS_ITEM} />
       </div>
@@ -57,7 +68,7 @@ function NavButton({ item }: { item: NavItem }) {
       type="button"
       onClick={() => navigate(item.id)}
       className={cn(
-        "relative flex h-10 w-full cursor-pointer items-center gap-3 rounded-2xl px-3.5 text-[13px] font-medium transition-colors",
+        "relative flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-2xl px-3.5 text-[13px] font-medium transition-colors",
         active ? "text-fg" : "text-muted hover:text-fg",
       )}
     >

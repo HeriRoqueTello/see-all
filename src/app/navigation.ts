@@ -5,6 +5,7 @@ import {
   FolderSearch,
   LayoutDashboard,
   Map,
+  Package,
   Radar,
   Settings,
   Sparkles,
@@ -23,30 +24,48 @@ export type RouteId =
   | "duplicates"
   | "cleanup"
   | "organizer"
+  | "programs"
   | "settings";
+
+export type NavSection = "start" | "analyze" | "act";
 
 export interface NavItem {
   id: RouteId;
   label: string;
   icon: LucideIcon;
+  section: NavSection;
   /** Si necesita un escaneo previo para mostrar datos */
   requiresScan: boolean;
 }
 
+/** Título de cada grupo del menú (el primero no lleva título). */
+export const NAV_SECTION_LABELS: Record<NavSection, string | null> = {
+  start: null,
+  analyze: "Analizar",
+  act: "Ordenar y limpiar",
+};
+
 export const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "Escanear", icon: Radar, requiresScan: false },
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, requiresScan: true },
-  { id: "map", label: "Mapa del disco", icon: Map, requiresScan: true },
-  { id: "explorer", label: "Explorar", icon: FolderSearch, requiresScan: true },
-  { id: "heavy", label: "Pesados", icon: Weight, requiresScan: true },
-  { id: "unused", label: "Sin usar", icon: Clock4, requiresScan: true },
-  { id: "duplicates", label: "Duplicados", icon: Copy, requiresScan: true },
-  { id: "cleanup", label: "Limpieza", icon: Sparkles, requiresScan: true },
-  { id: "organizer", label: "Ordenar carpeta", icon: FolderInput, requiresScan: false },
+  { id: "home", label: "Escanear", icon: Radar, section: "start", requiresScan: false },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, section: "start", requiresScan: true },
+  { id: "map", label: "Mapa del disco", icon: Map, section: "analyze", requiresScan: true },
+  { id: "explorer", label: "Explorar", icon: FolderSearch, section: "analyze", requiresScan: true },
+  { id: "heavy", label: "Pesados", icon: Weight, section: "analyze", requiresScan: true },
+  { id: "unused", label: "Sin usar", icon: Clock4, section: "analyze", requiresScan: true },
+  { id: "duplicates", label: "Duplicados", icon: Copy, section: "analyze", requiresScan: true },
+  { id: "organizer", label: "Ordenar carpeta", icon: FolderInput, section: "act", requiresScan: false },
+  { id: "cleanup", label: "Limpieza", icon: Sparkles, section: "act", requiresScan: true },
+  { id: "programs", label: "Programas", icon: Package, section: "act", requiresScan: false },
 ];
 
 /** Va aparte, al pie del menú. */
-export const SETTINGS_ITEM: NavItem = { id: "settings", label: "Ajustes", icon: Settings, requiresScan: false };
+export const SETTINGS_ITEM: NavItem = {
+  id: "settings",
+  label: "Ajustes",
+  icon: Settings,
+  section: "start",
+  requiresScan: false,
+};
 
 interface NavigationState {
   route: RouteId;

@@ -1,6 +1,7 @@
 use crate::desktop::launch::LaunchRequest;
 use crate::state::AppState;
-use crate::system::{self, Drive, KnownFolder};
+use crate::error::{AppError, AppResult};
+use crate::system::{self, Drive, InstalledProgram, KnownFolder};
 use tauri::{AppHandle, State};
 
 #[tauri::command]
@@ -17,4 +18,20 @@ pub fn known_folders(app: AppHandle) -> Vec<KnownFolder> {
 #[tauri::command]
 pub fn take_launch_request(state: State<'_, AppState>) -> Option<LaunchRequest> {
     state.pending_launch.lock().take()
+}
+
+/// Programas instalados según el registro de Windows.
+#[tauri::command]
+pub async fn list_programs() -> Vec<InstalledProgram> {
+    tauri::async_runtime::spawn_blocking(system::list_programs).await.unwrap_or_default()
+}
+
+/// Abre el desinstalador de un programa. Solo recibe el identificador y busca el comando en el registro.
+#[tauri::command]
+pub fn uninstall_program(id: String) -> AppResult<()> {
+    let program = system::list_programs()
+        .into_iter()
+        .find(|program| program.id == id)
+        .ok_or_else(|| AppError::new("No se encontró el programa"))?;
+    system::uninstall(&program.uninstall_command)
 }

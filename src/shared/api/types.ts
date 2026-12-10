@@ -217,7 +217,14 @@ export interface DuplicateReport {
   durationMs: number;
 }
 
-export type CleanupKind = "temp" | "logs" | "devArtifacts" | "oldInstallers" | "emptyFiles" | "emptyFolders";
+export type CleanupKind =
+  | "temp"
+  | "logs"
+  | "devArtifacts"
+  | "oldInstallers"
+  | "emptyFiles"
+  | "emptyFolders"
+  | "suspicious";
 
 export interface CleanupItem {
   path: string;
@@ -276,4 +283,35 @@ export interface PreviewInfo {
 export interface MoveResult {
   moved: number;
   failed: { path: string; error: string }[];
+}
+
+export interface AppCache {
+  app: string;
+  path: string;
+  size: number;
+  files: number;
+}
+
+export interface RecycleBinInfo {
+  size: number;
+  items: number;
+}
+
+export type SystemFileKind = "hibernation" | "pagefile" | "swapfile";
+
+export interface SystemFile {
+  kind: SystemFileKind;
+  path: string;
+  size: number;
+}
+
+export interface InstalledProgram {
+  id: string;
+  name: string;
+  publisher: string;
+  version: string;
+  installDate: string;
+  size: number;
+  installLocation: string;
+  uninstallCommand: string;
 }

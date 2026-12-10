@@ -7,6 +7,12 @@ const STALE_DAYS: i64 = 30;
 
 const TEMP_EXTENSIONS: [&str; 4] = ["tmp", "temp", "dmp", "chk"];
 
+/// Extensiones que ejecutan código al abrirse.
+const EXECUTABLE_EXTENSIONS: [&str; 11] = ["exe", "scr", "bat", "cmd", "com", "pif", "vbs", "vbe", "js", "jse", "wsf"];
+/// Extensiones que suelen usarse para disfrazar un ejecutable ("factura.pdf.exe").
+const DISGUISE_EXTENSIONS: [&str; 14] =
+    ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "jpg", "jpeg", "png", "gif", "mp4", "mp3", "txt", "zip"];
+
 /// Carpetas que las herramientas de desarrollo regeneran solas.
 const DEV_ARTIFACT_DIRS: [&str; 10] = [
     "node_modules",
@@ -49,6 +55,19 @@ pub fn is_temp(file: &FileEntry, context: &CleanupContext) -> bool {
     file.path.to_lowercase().starts_with(&context.temp_dir)
         || TEMP_EXTENSIONS.contains(&file.extension.as_str())
         || file.name.starts_with("~$")
+}
+
+/// Ejecutables disfrazados con doble extensión, o salvapantallas (.scr), que casi nunca son legítimos.
+pub fn is_suspicious(file: &FileEntry) -> bool {
+    if file.extension == "scr" {
+        return true;
+    }
+    if !EXECUTABLE_EXTENSIONS.contains(&file.extension.as_str()) {
+        return false;
+    }
+    let stem = Path::new(&file.name).file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let inner = Path::new(&stem).extension().map(|e| e.to_string_lossy().into_owned()).unwrap_or_default();
+    DISGUISE_EXTENSIONS.contains(&inner.as_str())
 }
 
 /// Logs que nadie toca hace más de un mes.
@@ -112,6 +131,15 @@ mod tests {
         assert!(is_temp(&file("C:\\temp\\x.dat", "dat", Category::Other, 99), &ctx));
         assert!(is_temp(&file("D:\\a\\~$informe.docx", "docx", Category::Document, 99), &ctx));
         assert!(!is_temp(&file("D:\\a\\informe.docx", "docx", Category::Document, 99), &ctx));
+    }
+
+    #[test]
+    fn detects_disguised_executables() {
+        let suspicious = |name: &str, ext: &str| is_suspicious(&file(&format!("C:\\d\\{name}"), ext, Category::Installer, 1));
+        assert!(suspicious("factura.pdf.exe", "exe"));
+        assert!(suspicious("foto.jpg.scr", "scr"));
+        assert!(!suspicious("setup.exe", "exe"));
+        assert!(!suspicious("app.v2.exe", "exe"));
     }
 
     #[test]

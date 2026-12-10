@@ -47,5 +47,11 @@ La vista previa, Renombrar y la Papelera viven en un store (`useFileActions`) y 
 ## 2026-12-09 · Vista previa con el protocolo asset de Tauri
 Imágenes, videos, audio y PDF se cargan con `convertFileSrc` (protocolo `asset`, habilitado para todo el disco en `tauri.conf.json`). El PDF lo dibuja el visor integrado de WebView2. El texto lo lee el motor (64 KB) para no cargar archivos enormes.
 
+## 2026-12-09 · Vaciar la Papelera es la única acción permanente
+Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espacio, así que se ofrece, pero con un diálogo que dice explícitamente que no se puede deshacer.
+
+## 2026-12-09 · Desinstalar por identificador
+`uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
+
 ## 2026-12-09 · Fuentes Geist
 Geist Variable para la interfaz y Geist Mono para números y rutas, ambas empaquetadas con `@fontsource-variable` para funcionar sin internet.

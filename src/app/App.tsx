@@ -10,6 +10,7 @@ import { HeavyFilesPage } from "@/features/heavy/HeavyFilesPage";
 import { HomePage } from "@/features/home/HomePage";
 import { MapPage } from "@/features/map/MapPage";
 import { OrganizerPage } from "@/features/organizer/OrganizerPage";
+import { ProgramsPage } from "@/features/programs/ProgramsPage";
 import { SettingsPage } from "@/features/settings/SettingsPage";
 import { UnusedFilesPage } from "@/features/unused/UnusedFilesPage";
 import { onAutoOrganized } from "@/shared/api/commands";
@@ -33,6 +34,7 @@ const PAGES: Record<RouteId, ComponentType> = {
   duplicates: DuplicatesPage,
   cleanup: CleanupPage,
   organizer: OrganizerPage,
+  programs: ProgramsPage,
   settings: SettingsPage,
 };
 
