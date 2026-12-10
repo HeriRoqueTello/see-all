@@ -1,9 +1,10 @@
 import { motion } from "motion/react";
 import { Square } from "lucide-react";
-import { Button, Card, ShinyText } from "@/design-system";
+import { Button, Card, DecryptedText, Orb, ShinyText } from "@/design-system";
 import { formatBytes, formatDuration, formatNumber } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
-import { Radar } from "./Radar";
+
+const ORB_COLORS = ["#8b5cf6", "#22d3ee", "#db2777"];
 
 /** Pantalla que se ve mientras el escaneo está en curso. */
 export function ScanProgressView() {
@@ -16,13 +17,19 @@ export function ScanProgressView() {
 
   return (
     <div className="flex flex-col items-center gap-10 pt-6">
-      <Radar />
+      <div className="size-56">
+        <Orb colors={ORB_COLORS} forceHoverState hoverIntensity={0.6} speed={1.6} clickPulse />
+      </div>
 
       <div className="text-center">
         <h1 className="text-display">
-          <ShinyText>Leyendo tus archivos</ShinyText>
+          <ShinyText text="Leyendo tus archivos" color="var(--color-fg)" shineColor="#ffffff" speed={2.4} />
         </h1>
-        <p className="mt-3 text-sm text-muted">{target}</p>
+        {target && (
+          <p className="mt-3 font-mono text-sm text-muted">
+            <DecryptedText text={target} animateOn="view" sequential speed={40} />
+          </p>
+        )}
       </div>
 
       <div className="grid w-full max-w-3xl grid-cols-3 gap-4">

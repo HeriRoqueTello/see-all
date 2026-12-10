@@ -1,10 +1,12 @@
 import { CheckCircle2, CopyCheck, Search, Square } from "lucide-react";
 import { useState } from "react";
 import {
+  AnimatedBytes,
+  AnimatedNumber,
   Button,
   Card,
-  CountUp,
   EmptyState,
+  HeroButton,
   PageHeader,
   ProgressBar,
   SegmentedControl,
@@ -46,14 +48,13 @@ export function DuplicatesPage() {
         actions={
           <>
             <SegmentedControl options={MIN_SIZES} value={minSize} onChange={setMinSize} />
-            <Button
-              variant="primary"
+            <HeroButton
               icon={Search}
               loading={status === "running"}
               onClick={() => void start(minSize)}
             >
               Buscar duplicados
-            </Button>
+            </HeroButton>
           </>
         }
       />
@@ -132,13 +133,13 @@ function DuplicateResults() {
           label="Espacio repetido"
           icon={CopyCheck}
           color="var(--color-warning)"
-          value={<CountUp value={report.totalWasted} format={formatBytes} />}
+          value={<AnimatedBytes bytes={report.totalWasted} />}
           hint="Lo que liberas dejando una sola copia"
         />
         <StatCard
           label="Copias de más"
           icon={CopyCheck}
-          value={<CountUp value={report.duplicateFiles} format={formatNumber} />}
+          value={<AnimatedNumber value={report.duplicateFiles} />}
           hint={`${formatNumber(report.groups.length)} grupos`}
         />
         <Card className="flex flex-col justify-between">

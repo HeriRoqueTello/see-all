@@ -1,5 +1,5 @@
 import { CheckCircle2, Loader2, Wand2 } from "lucide-react";
-import { Button, EmptyState, PageHeader } from "@/design-system";
+import { EmptyState, HeroButton, PageHeader } from "@/design-system";
 import { Page } from "@/shared/components/Page";
 import { formatNumber } from "@/shared/lib/format";
 import { FolderBar } from "./components/FolderBar";
@@ -21,8 +21,7 @@ export function OrganizerPage() {
         title="Pon orden en un clic"
         description="Separo los archivos sueltos en carpetas por tipo: Imágenes, Videos, Documentos, Comprimidos y más. Primero ves la vista previa, nada se mueve hasta que confirmes."
         actions={
-          <Button
-            variant="primary"
+          <HeroButton
             size="lg"
             icon={Wand2}
             loading={applying}
@@ -30,7 +29,7 @@ export function OrganizerPage() {
             onClick={() => void organizer.apply()}
           >
             Ordenar {formatNumber(includedCount)} elementos
-          </Button>
+          </HeroButton>
         }
       />
 

@@ -1,6 +1,6 @@
 import { ChevronRight, FolderPlus } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, Card, Stagger, StaggerItem } from "@/design-system";
+import { Button, GlareHover, Stagger, StaggerItem } from "@/design-system";
 import { api } from "@/shared/api/commands";
 import type { Drive } from "@/shared/api/types";
 import { useKnownFolders } from "@/shared/hooks/useKnownFolders";
@@ -51,15 +51,24 @@ export function ScanTargets({ onScan }: ScanTargetsProps) {
             const { label, icon: Icon } = KNOWN_FOLDER_META[folder.id];
             return (
               <StaggerItem key={folder.id}>
-                <Card spotlight interactive padded={false} onClick={() => onScan(folder.path)}>
-                  <div className="flex items-center gap-3 p-4">
+                <GlareHover
+                  width="100%"
+                  height="auto"
+                  background="color-mix(in srgb, var(--color-surface) 70%, transparent)"
+                  borderColor="var(--color-line)"
+                  borderRadius="20px"
+                  glareColor="#a78bfa"
+                  glareOpacity={0.35}
+                  className="group/card cursor-pointer backdrop-blur-xl"
+                >
+                  <button type="button" onClick={() => onScan(folder.path)} className="flex w-full cursor-pointer items-center gap-3 p-4 text-left">
                     <span className="flex size-9 items-center justify-center rounded-[35%] bg-accent/12 text-accent-soft">
                       <Icon size={17} />
                     </span>
                     <span className="flex-1 text-sm font-medium">{label}</span>
                     <ChevronRight size={16} className="text-subtle transition-transform duration-300 group-hover/card:translate-x-1" />
-                  </div>
-                </Card>
+                  </button>
+                </GlareHover>
               </StaggerItem>
             );
           })}

@@ -1,5 +1,5 @@
 import { HardDrive, Usb } from "lucide-react";
-import { Card, ProgressBar, Tilt } from "@/design-system";
+import { Card, Magnet, ProgressBar } from "@/design-system";
 import type { Drive } from "@/shared/api/types";
 import { formatBytes } from "@/shared/lib/format";
 
@@ -17,7 +17,7 @@ export function DriveCard({ drive, onScan }: DriveCardProps) {
   const label = drive.name || "Disco local";
 
   return (
-    <Tilt>
+    <Magnet padding={50} magnetStrength={5} tilt={6} wrapperClassName="w-full" innerClassName="w-full">
       <Card spotlight interactive onClick={() => onScan(drive.mountPoint)}>
         <div className="flex items-center gap-3">
           <div className="flex size-12 items-center justify-center rounded-[35%] border border-accent/25 bg-[linear-gradient(145deg,rgb(139_92_246/0.3),rgb(34_211_238/0.08))] text-accent-soft shadow-[0_8px_24px_-10px_rgb(139_92_246/0.7)]">
@@ -46,6 +46,6 @@ export function DriveCard({ drive, onScan }: DriveCardProps) {
           </span>
         </div>
       </Card>
-    </Tilt>
+    </Magnet>
   );
 }

@@ -1,6 +1,6 @@
 import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, CountUp, EmptyState, PageHeader, Stagger, StaggerItem, toast } from "@/design-system";
+import { AnimatedBytes, Button, EmptyState, GradientText, PageHeader, Stagger, StaggerItem, toast } from "@/design-system";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { CleanupItem, CleanupReport } from "@/shared/api/types";
 import { SelectionBar } from "@/shared/components/file-table";
@@ -8,7 +8,6 @@ import { fileActions } from "@/shared/file-actions";
 import { Page } from "@/shared/components/Page";
 import { RequireScan } from "@/shared/components/RequireScan";
 import { useSelection } from "@/shared/hooks/useSelection";
-import { formatBytes } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
 import { AppCachesCard } from "./components/AppCachesCard";
 import { CleanupGroupCard } from "./components/CleanupGroupCard";
@@ -50,9 +49,9 @@ function CleanupContent() {
         title={
           <>
             Puedes liberar{" "}
-            <span className="text-gradient font-mono">
-              <CountUp value={report?.totalBytes ?? 0} format={formatBytes} />
-            </span>
+            <GradientText colors={["#a78bfa", "#22d3ee", "#f472b6", "#a78bfa"]} animationSpeed={6} className="font-mono">
+              <AnimatedBytes bytes={report?.totalBytes ?? 0} />
+            </GradientText>
           </>
         }
         description="Cosas que suelen sobrar: temporales, logs, dependencias de proyectos abandonados, instaladores viejos y elementos vacíos. Todo va a la Papelera."

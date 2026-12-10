@@ -1,11 +1,13 @@
-import { useRef, type HTMLAttributes, type MouseEvent } from "react";
+import type { CSSProperties, HTMLAttributes } from "react";
+import { useThemeMode } from "../hooks/useThemeMode";
+import SpotlightCard from "../react-bits/SpotlightCard";
 import { cn } from "../utils/cn";
 
 type CardVariant = "glass" | "solid";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
-  /** Brillo interior y borde iluminado que siguen al mouse */
+  /** Usa el SpotlightCard de React Bits: luz y borde que siguen al mouse */
   spotlight?: boolean;
   interactive?: boolean;
   padded?: boolean;
@@ -16,70 +18,46 @@ const variantClasses: Record<CardVariant, string> = {
   solid: "border border-line bg-surface shadow-card",
 };
 
+const INTERACTIVE_CLASSES =
+  "cursor-pointer transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgb(139_92_246/0.45)]";
+
+/** Superficie base del design system: vidrio por defecto, opaca con variant="solid". */
 export function Card({
   variant = "glass",
   spotlight = false,
   interactive = false,
   padded = true,
   className,
+  style,
   children,
-  onMouseMove,
   ...props
 }: CardProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const theme = useThemeMode();
+  const classes = cn("relative rounded-lg", padded && "p-5", interactive && INTERACTIVE_CLASSES, className);
 
-  // Guarda la posición del mouse en variables CSS para dibujar el brillo
-  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (spotlight && ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      ref.current.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-      ref.current.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-    }
-    onMouseMove?.(event);
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      className={cn(
-        "group/card relative rounded-lg",
-        variantClasses[variant],
-        padded && "p-5",
-        interactive &&
-          "cursor-pointer transition-[transform,box-shadow,background] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgb(139_92_246/0.45)]",
-        className,
-      )}
-      {...props}
-    >
-      {spotlight && <SpotlightLayers />}
-      <div className="relative">{children}</div>
-    </div>
-  );
-}
-
-/** Capas del efecto spotlight: un resplandor interior y un borde que se ilumina cerca del mouse. */
-function SpotlightLayers() {
-  return (
-    <>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
-        style={{
-          background:
-            "radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(139 92 246 / 0.14), transparent 45%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="gradient-border pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
+  if (spotlight) {
+    // SpotlightCard trae su propio radio y padding; se reemplazan con los del design system
+    return (
+      <SpotlightCard
+        theme={theme}
+        spotlightColor="rgba(139, 92, 246, 0.28)"
+        className={cn(classes, "rounded-lg! border border-line backdrop-blur-xl", padded ? "p-5!" : "p-0!")}
         style={
           {
-            "--border-gradient":
-              "radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(167 139 250 / 0.9), rgb(34 211 238 / 0.35) 40%, transparent 70%)",
-          } as React.CSSProperties
+            "--spotlight-card-surface": "color-mix(in srgb, var(--color-surface) 70%, transparent)",
+            ...style,
+          } as CSSProperties
         }
-      />
-    </>
+        {...props}
+      >
+        {children}
+      </SpotlightCard>
+    );
+  }
+
+  return (
+    <div className={cn(variantClasses[variant], classes)} style={style} {...props}>
+      {children}
+    </div>
   );
 }

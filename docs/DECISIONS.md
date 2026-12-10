@@ -32,8 +32,11 @@ Es una app de escritorio con pocas pantallas y sin URLs. Un store (`useNavigatio
 ## 2026-12-09 · Arquitectura por features
 `src/design-system` (sin dependencias del proyecto) → `src/shared` (api, stores, componentes comunes) → `src/features/<feature>`. Así lo reutilizable queda en un solo lugar y cada pantalla es independiente.
 
-## 2026-12-09 · Efectos propios en vez de copiar React Bits
-Los efectos (CountUp, ShinyText, Aurora, spotlight, cascada) se escribieron con `motion` siguiendo el estilo de React Bits, para que usen los tokens del design system y no agreguen dependencias.
+## 2026-12-09 · React Bits real en vez de efectos propios (reemplaza una decisión anterior)
+Al principio los efectos se escribieron a mano imitando React Bits. El usuario pidió usar los componentes reales y no reconstruir lo que ya existe, así que se instalaron con el CLI de shadcn (`@react-bits/<Nombre>-TS-TW`) y se borraron las versiones propias (Aurora, CountUp, ShinyText, Tilt, Orb, Radar). Regla vigente: antes de escribir un efecto, buscarlo en React Bits u otra librería mantenida.
+
+## 2026-12-09 · `motion` se mantiene en la versión 15
+El instalador de React Bits bajó `motion` a la 12 porque los componentes declaran esa versión. Se volvió a la 15: la API de `motion/react` que usan es la misma y el chequeo de tipos pasa.
 
 ## 2026-12-09 · Ordenar solo mira el primer nivel
 Ordenar mueve los archivos sueltos de la carpeta, no entra en subcarpetas. Así nunca desarma carpetas que el usuario ya organizó (por ejemplo un proyecto descomprimido).

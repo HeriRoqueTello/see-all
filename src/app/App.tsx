@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ComponentType } from "react";
-import { Toaster, toast } from "@/design-system";
+import { ClickSpark, Toaster, toast } from "@/design-system";
 import { CommandPalette, usePaletteShortcut } from "@/features/command-palette/CommandPalette";
 import { CleanupPage } from "@/features/cleanup/CleanupPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
@@ -58,7 +58,12 @@ export function App() {
       <div className="relative z-10 p-3 pr-0">
         <Sidebar />
       </div>
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+      <ClickSpark
+        sparkColor={["#a78bfa", "#22d3ee"]}
+        sparkCount={9}
+        sparkRadius={22}
+        className="relative z-10 flex min-w-0 flex-1 flex-col"
+      >
         <TitleBar />
         <main className="relative min-h-0 flex-1">
           <AnimatePresence mode="wait">
@@ -74,7 +79,7 @@ export function App() {
             </motion.div>
           </AnimatePresence>
         </main>
-      </div>
+      </ClickSpark>
       <FileActionsLayer />
       <DropZone />
       <CommandPalette />

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Button,
   Card,
-  CountUp,
+  AnimatedBytes,
+  AnimatedNumber,
   Dialog,
   Input,
   PageHeader,
@@ -17,7 +18,6 @@ import { api, errorMessage } from "@/shared/api/commands";
 import type { InstalledProgram } from "@/shared/api/types";
 import { Page } from "@/shared/components/Page";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
-import { formatBytes, formatNumber } from "@/shared/lib/format";
 import { ProgramRow } from "./components/ProgramRow";
 
 type SortMode = "size" | "name" | "date";
@@ -86,13 +86,13 @@ export function ProgramsPage() {
         <StatCard
           label="Programas"
           icon={Package}
-          value={<CountUp value={programs?.length ?? 0} format={formatNumber} />}
+          value={<AnimatedNumber value={programs?.length ?? 0} />}
         />
         <StatCard
           label="Espacio informado"
           icon={AppWindow}
           color="var(--color-cat-installer)"
-          value={<CountUp value={totalSize} format={formatBytes} />}
+          value={<AnimatedBytes bytes={totalSize} />}
         />
       </div>
 

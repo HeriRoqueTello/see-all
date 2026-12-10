@@ -27,6 +27,7 @@ Documentos: `docs/REQUIREMENTS.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`, 
 - **Código y nombres de archivos en inglés** (variables, funciones, tipos, carpetas).
 - **Comentarios en español**, solo para explicar qué hace el código. Sin referencias a requerimientos, fases ni notas raras.
 - Textos de la interfaz y documentación en español.
+- **No reconstruir lo que ya existe**: efectos y animaciones con [React Bits](https://reactbits.dev) (`npx shadcn@latest add @react-bits/<Nombre>-TS-TW --yes`, quedan en `src/design-system/react-bits`). Para otras necesidades, preferir una librería mantenida antes que código propio.
 - **Componentes reutilizables**: lo visual base vive en `src/design-system`, lo compartido entre pantallas en `src/shared`. Nunca duplicar la misma UI en dos features.
 - **Arquitectura por dominio**: Rust separado en módulos (`scanner`, `index`, `organizer`, `system`, `commands`); React separado por features (`src/features/<feature>`).
 - **Buenas prácticas y clean code**: funciones y módulos pequeños con una sola responsabilidad, nombres claros, sin código muerto, tipos explícitos en los límites (comandos Rust y API de la interfaz).

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Orb } from "../effects/Orb";
 
 interface PageHeaderProps {
   eyebrow?: string;
@@ -11,7 +10,6 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, description, actions }: PageHeaderProps) {
   return (
     <header className="relative flex items-end justify-between gap-6 pt-2">
-      <Orb className="absolute -top-16 -left-20 size-48 opacity-25" />
       <div className="relative min-w-0">
         {eyebrow && (
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-accent-soft uppercase">

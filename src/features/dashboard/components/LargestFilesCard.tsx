@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
-import { Button, Card, fadeUpItem, staggerContainer } from "@/design-system";
-import { fileActions } from "@/shared/file-actions";
+import { AnimatedList, Button, Card, useThemeMode } from "@/design-system";
 import type { FileEntry } from "@/shared/api/types";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
+import { fileActions } from "@/shared/file-actions";
 import { formatBytes, parentPath } from "@/shared/lib/format";
 
 interface LargestFilesCardProps {
@@ -11,7 +10,17 @@ interface LargestFilesCardProps {
   onSeeAll: () => void;
 }
 
+/** Los archivos más pesados en un AnimatedList de React Bits. Clic o Enter abre la vista previa. */
 export function LargestFilesCard({ files, onSeeAll }: LargestFilesCardProps) {
+  const theme = useThemeMode();
+  const items = files.map((file) => ({
+    id: file.path,
+    icon: <CategoryIcon category={file.category} size={30} />,
+    title: file.name,
+    description: parentPath(file.path),
+    meta: <span className="font-mono text-[13px] font-medium tabular">{formatBytes(file.size)}</span>,
+  }));
+
   return (
     <Card className="h-full">
       <div className="flex items-center justify-between">
@@ -20,24 +29,18 @@ export function LargestFilesCard({ files, onSeeAll }: LargestFilesCardProps) {
           Ver todos <ArrowRight size={14} />
         </Button>
       </div>
-      <motion.ul variants={staggerContainer} initial="hidden" animate="visible" className="mt-3 flex flex-col">
-        {files.map((file) => (
-          <motion.li
-            key={file.path}
-            variants={fadeUpItem}
-            onClick={() => fileActions.preview(file)}
-            title="Vista previa"
-            className="flex cursor-pointer items-center gap-3 rounded-2xl px-2 py-2 transition-colors hover:bg-surface-2/70"
-          >
-            <CategoryIcon category={file.category} size={30} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium">{file.name}</p>
-              <p className="truncate text-[11px] text-subtle">{parentPath(file.path)}</p>
-            </div>
-            <span className="font-mono text-[13px] font-medium tabular">{formatBytes(file.size)}</span>
-          </motion.li>
-        ))}
-      </motion.ul>
+      <AnimatedList
+        items={items}
+        theme={theme}
+        accentColor="#a78bfa"
+        frame={false}
+        showGradients
+        enableArrowNavigation
+        maxHeight={420}
+        width="100%"
+        className="mt-3"
+        onItemSelect={(_, index) => fileActions.preview(files[index])}
+      />
     </Card>
   );
 }

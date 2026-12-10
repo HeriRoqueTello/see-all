@@ -46,3 +46,10 @@ export const ALL_CATEGORIES = Object.keys(CATEGORY_META) as Category[];
 export function categoryMeta(category: Category | null): CategoryMeta {
   return category ? CATEGORY_META[category] : FOLDER_META;
 }
+
+/** Convierte "var(--color-x)" al color real del tema activo, para componentes que dibujan en canvas. */
+export function resolveCssColor(value: string): string {
+  const match = value.match(/^var\((--[^)]+)\)$/);
+  if (!match) return value;
+  return getComputedStyle(document.documentElement).getPropertyValue(match[1]).trim() || value;
+}

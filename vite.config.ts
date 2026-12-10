@@ -17,5 +17,7 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
+    // App de escritorio: el paquete se carga desde el disco, no por red
+    chunkSizeWarningLimit: 1500,
   },
 });

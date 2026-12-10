@@ -14,6 +14,8 @@
 - Limpieza: cachés de aplicaciones, vaciar la Papelera, archivos del sistema y archivos sospechosos.
 - Pantalla Programas con desinstalación.
 - Menú lateral agrupado en secciones.
+- React Bits instalado: Aurora, Orb, BlurText, RotatingText, ShinyText, DecryptedText, CountUp, GradientText, SpotlightCard, MagicBento, Magnet, GlareHover, StarBorder, Folder, AnimatedList, ElectricBorder y ClickSpark. Se quitaron los efectos hechos a mano.
+- Dashboard rediseñado con MagicBento y tarjeta de evolución del espacio.
 
 ## 2026-12-09 (segunda parte)
 

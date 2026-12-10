@@ -92,15 +92,37 @@ El nombre, color e ícono de cada categoría salen de un único lugar: `src/shar
 | `StatCard` | Métrica con ícono de color |
 | `Toaster` / `toast` | Avisos `success`, `error`, `info`, con acción opcional (por ejemplo Deshacer) |
 
-## Efectos (estilo React Bits)
+## React Bits
 
-| Efecto | Descripción |
+Los efectos y animaciones vienen de [React Bits](https://reactbits.dev), en su variante TypeScript + Tailwind, instalados con el CLI de shadcn. Los archivos quedan en `src/design-system/react-bits/` y se exportan desde `src/design-system/index.ts`. No se escriben versiones propias de algo que React Bits ya tiene.
+
+```powershell
+npx shadcn@latest add @react-bits/<Componente>-TS-TW --yes
+```
+
+`components.json` (en la raíz) apunta los alias a `src/design-system/react-bits` y no toca los estilos globales. Licencia: MIT + Commons Clause (uso libre en la app; no se pueden revender los componentes por separado).
+
+| Componente | Dónde se usa |
 |---|---|
-| `CountUp` | Número que sube animado; acepta un `format` (bytes, miles) |
-| `ShinyText` | Reflejo de luz que recorre el texto |
-| `Aurora` | Fondo de luces difusas en movimiento y malla de puntos |
-| `Tilt` | Inclinación 3D siguiendo el mouse (tarjetas de disco y métricas) |
-| `Orb` | Esfera de luz decorativa que flota (encabezados, portada) |
-| `Backdrop` (app) | Fondo global: aurora, halo que sigue al mouse y grano |
-| `Stagger` / `StaggerItem` | Hijos que aparecen en cascada con desenfoque |
-| `springSoft`, `springSnappy`, `fadeUpItem`, `staggerContainer` | Presets de `motion` para usar igual en toda la app |
+| `Aurora` | Fondo de toda la app (`Backdrop`), más intenso durante el escaneo |
+| `Orb` | Portada y pantalla de escaneo |
+| `BlurText` + `RotatingText` | Título de la portada ("Ve todo. Ordena todo / tus fotos / ...") |
+| `ShinyText` | Título "Leyendo tus archivos" |
+| `DecryptedText` | Ruta que se está escaneando |
+| `CountUp` | Números animados, vía `AnimatedNumber` y `AnimatedBytes` (adaptadores que eligen la unidad) |
+| `GradientText` | Total recuperable en Limpieza |
+| `SpotlightCard` | `Card` con `spotlight` |
+| `MagicBento` | Grilla principal del Dashboard |
+| `Magnet` | Tarjetas de disco y `StatCard` |
+| `GlareHover` | Accesos rápidos a carpetas en la portada |
+| `StarBorder` | `HeroButton`, el botón principal de Ordenar y Duplicados |
+| `Folder` | Una carpeta animada por destino en Ordenar carpeta |
+| `AnimatedList` | Archivos más pesados en el Dashboard |
+| `ElectricBorder` | Zona de arrastrar y soltar |
+| `ClickSpark` | Chispas al hacer clic en toda el área principal |
+
+Los componentes que reciben `theme` usan `useThemeMode()`, que lee `data-theme` de `<html>`. Los que dibujan en canvas necesitan colores reales: `resolveCssColor()` convierte `var(--color-x)` al color del tema activo.
+
+### Animaciones propias que quedan
+
+Solo presets de `motion` para el design system (`springSoft`, `springSnappy`, `fadeUpItem`, `staggerContainer`, `Stagger`), que no son componentes de React Bits sino configuración de la librería.
