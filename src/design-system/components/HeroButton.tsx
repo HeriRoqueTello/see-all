@@ -15,7 +15,7 @@ export function HeroButton(props: Omit<ComponentProps<typeof Button>, "variant">
       radius={999}
       thickness={1.5}
       backgroundColor="transparent"
-      className="rounded-full"
+      className="w-fit self-start rounded-full p-1!"
     >
       <Button variant="primary" {...props} />
     </StarBorder>

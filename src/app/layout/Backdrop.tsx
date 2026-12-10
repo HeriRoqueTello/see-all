@@ -17,7 +17,6 @@ export function Backdrop() {
         blend={0.6}
         opacity={theme === "light" ? 0.35 : 0.55}
         lightMode={theme === "light"}
-        className="absolute inset-0"
       />
       <div className="noise absolute inset-0 opacity-[0.045] mix-blend-overlay" />
     </div>

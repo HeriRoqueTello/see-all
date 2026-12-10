@@ -6,6 +6,7 @@ import { Aurora, BlurText, Button, ClickSpark, HeroButton, ProgressBar, ShinyTex
 import Carousel from "@/design-system/react-bits/Carousel";
 import { Logo } from "@/app/layout/Logo";
 import { FEATURES } from "./features";
+import { FeatureVisual } from "./FeatureVisuals";
 import { useInstaller } from "./useInstaller";
 
 const BRAND_STOPS = ["#8b5cf6", "#22d3ee", "#db2777"];
@@ -15,16 +16,27 @@ const appWindow = getCurrentWindow();
 export function InstallerApp() {
   const installer = useInstaller();
 
-  const slides = FEATURES.map(({ icon: Icon, title, description }) => ({
-    id: title,
-    icon: <Icon size={22} />,
-    title,
-    description,
-  }));
+  // Cada tarjeta lleva una ilustración animada arriba y el texto abajo
+  const slides = FEATURES.map(({ visual, title, description }) => (
+    <div
+      key={visual}
+      className="flex h-full flex-col bg-[linear-gradient(160deg,rgb(139_92_246/0.22),rgb(34_211_238/0.06)_55%,rgb(14_14_21/0.9))]"
+    >
+      <div className="min-h-0 flex-1">
+        <FeatureVisual id={visual} />
+      </div>
+      <div className="px-6 pb-6">
+        <p className="text-lg font-semibold text-white">{title}</p>
+        <p className="mt-1 text-sm text-white/65">{description}</p>
+      </div>
+    </div>
+  ));
 
   return (
     <ClickSpark sparkColor={["#a78bfa", "#22d3ee"]} className="relative flex h-full overflow-hidden">
-      <Aurora colorStops={BRAND_STOPS} amplitude={1.1} speed={0.8} opacity={0.6} className="absolute inset-0" />
+      <div className="pointer-events-none absolute inset-0">
+        <Aurora colorStops={BRAND_STOPS} amplitude={1.1} speed={0.8} opacity={0.7} />
+      </div>
       <div className="noise pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
 
       <WindowBar />
@@ -33,7 +45,7 @@ export function InstallerApp() {
         <div>
           <p className="text-xs font-semibold tracking-[0.16em] text-accent-soft uppercase">Lo que vas a poder hacer</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-            <ShinyText text="Tus archivos, en orden." color="var(--color-fg)" shineColor="#ffffff" />
+            <ShinyText text="Tus archivos, en orden." color="#e4e4ea" shineColor="#ffffff" />
           </h2>
         </div>
         <Carousel items={slides} baseWidth={420} effect="tilt" indicator="bars" autoplay autoplayDelay={3200} loop round={false} />

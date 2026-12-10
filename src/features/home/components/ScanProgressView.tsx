@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Square } from "lucide-react";
 import { Button, Card, DecryptedText, Orb, ShinyText } from "@/design-system";
+import { resolveCssColor } from "@/shared/lib/categories";
 import { formatBytes, formatDuration, formatNumber } from "@/shared/lib/format";
 import { useScanStore } from "@/shared/store/scanStore";
 
@@ -23,7 +24,7 @@ export function ScanProgressView() {
 
       <div className="text-center">
         <h1 className="text-display">
-          <ShinyText text="Leyendo tus archivos" color="var(--color-fg)" shineColor="#ffffff" speed={2.4} />
+          <ShinyText text="Leyendo tus archivos" color={resolveCssColor("var(--color-fg)")} shineColor="#ffffff" speed={2.4} />
         </h1>
         {target && (
           <p className="mt-3 font-mono text-sm text-muted">
