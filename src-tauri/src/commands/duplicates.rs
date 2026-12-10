@@ -1,6 +1,6 @@
-use super::files::NO_INDEX;
 use crate::duplicates::find_duplicates;
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::jobs::spawn_job;
 use crate::state::AppState;
 use tauri::{AppHandle, State};
@@ -11,7 +11,7 @@ use tauri::{AppHandle, State};
 pub fn start_duplicates(app: AppHandle, state: State<'_, AppState>, min_size: u64) -> AppResult<()> {
     let candidates: Vec<_> = {
         let guard = state.index.read();
-        let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+        let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
         index
             .files
             .iter()

@@ -13,8 +13,10 @@ pub use rules::OrganizeRule;
 use crate::model::Category;
 use serde::{Deserialize, Serialize};
 
-/// Nombre de la carpeta donde van las subcarpetas existentes.
-pub const FOLDERS_GROUP: &str = "Carpetas";
+/// Nombre de la carpeta donde van las subcarpetas existentes, en el idioma actual.
+pub fn folders_group() -> &'static str {
+    crate::i18n::folders_group(crate::i18n::current())
+}
 
 #[derive(Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]

@@ -146,7 +146,8 @@ fn organize_file(app: &AppHandle, folder: &Path, path: &Path) {
         let name = to.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         // Si la app está en la bandeja el aviso llega como notificación de Windows
         if !is_main_window_visible(app) {
-            notify(app, &format!("Ordené {name}"), &format!("Ahora está en Descargas/{destination}"));
+            let (title, body) = crate::i18n::auto_organized(&name, &destination);
+            notify(app, &title, &body);
         }
         let _ = app.emit(EVENT_AUTO_ORGANIZED, AutoOrganized { name, destination });
     }

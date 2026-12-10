@@ -1,5 +1,5 @@
-use super::files::NO_INDEX;
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::jobs::spawn_job;
 use crate::media::similar::{find_similar_images, SUPPORTED_EXTENSIONS};
 use crate::model::Category;
@@ -17,7 +17,7 @@ const MAX_IMAGES: usize = 60_000;
 pub fn start_similar(app: AppHandle, state: State<'_, AppState>) -> AppResult<()> {
     let candidates: Vec<_> = {
         let guard = state.index.read();
-        let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+        let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
         let mut images: Vec<_> = index
             .files
             .iter()

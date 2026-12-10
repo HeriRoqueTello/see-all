@@ -1,4 +1,5 @@
 use super::notify;
+use crate::i18n;
 use crate::state::AppState;
 use crate::system::list_drives;
 use std::collections::HashSet;
@@ -38,12 +39,8 @@ fn check(app: &AppHandle, alerted: &mut HashSet<String>) {
             continue;
         }
         if alerted.insert(drive.mount_point.clone()) {
-            let body = format!(
-                "Quedan {:.1} GB libres ({:.0}% usado). Abre See All para ver qué puedes liberar.",
-                drive.free_bytes as f64 / GB,
-                used * 100.0
-            );
-            notify(app, &format!("El disco {} se está llenando", drive.mount_point), &body);
+            let (title, body) = i18n::disk_full(&drive.mount_point, drive.free_bytes as f64 / GB, used * 100.0);
+            notify(app, &title, &body);
         }
     }
 }

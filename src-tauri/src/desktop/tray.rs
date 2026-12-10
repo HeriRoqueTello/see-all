@@ -1,4 +1,5 @@
 use super::show_main_window;
+use crate::i18n::{t, Msg};
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::AppHandle;
@@ -6,18 +7,31 @@ use tauri::AppHandle;
 const MENU_SHOW: &str = "show";
 const MENU_QUIT: &str = "quit";
 
-/// Crea el ícono de la bandeja. Clic izquierdo abre la app; el menú permite salir del todo.
-pub fn create(app: &AppHandle) -> tauri::Result<()> {
-    let menu = Menu::with_items(
+const TRAY_ID: &str = "see-all";
+
+/// Menú de la bandeja en el idioma actual.
+fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
+    Menu::with_items(
         app,
         &[
-            &MenuItem::with_id(app, MENU_SHOW, "Abrir See All", true, None::<&str>)?,
+            &MenuItem::with_id(app, MENU_SHOW, t(Msg::TrayOpen), true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
-            &MenuItem::with_id(app, MENU_QUIT, "Salir", true, None::<&str>)?,
+            &MenuItem::with_id(app, MENU_QUIT, t(Msg::TrayQuit), true, None::<&str>)?,
         ],
-    )?;
+    )
+}
 
-    let mut builder = TrayIconBuilder::with_id("see-all")
+/// Vuelve a armar el menú, por ejemplo después de cambiar el idioma.
+pub fn refresh_menu(app: &AppHandle) {
+    if let (Some(tray), Ok(menu)) = (app.tray_by_id(TRAY_ID), build_menu(app)) {
+        let _ = tray.set_menu(Some(menu));
+    }
+}
+
+/// Crea el ícono de la bandeja. Clic izquierdo abre la app; el menú permite salir del todo.
+pub fn create(app: &AppHandle) -> tauri::Result<()> {
+    let menu = build_menu(app)?;
+    let mut builder = TrayIconBuilder::with_id(TRAY_ID)
         .tooltip("See All")
         .menu(&menu)
         .show_menu_on_left_click(false)

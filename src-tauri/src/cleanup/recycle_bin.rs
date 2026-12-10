@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -17,7 +18,7 @@ pub fn query() -> AppResult<RecycleBinInfo> {
     // Ruta nula significa "todos los discos"
     let result = unsafe { SHQueryRecycleBinW(std::ptr::null(), &mut info) };
     if result != 0 {
-        return Err(AppError::new("No se pudo leer la Papelera de reciclaje"));
+        return Err(AppError::new(t(Msg::RecycleBinRead)));
     }
     Ok(RecycleBinInfo { size: info.i64Size.max(0) as u64, items: info.i64NumItems.max(0) as u64 })
 }
@@ -31,7 +32,7 @@ pub fn empty() -> AppResult<()> {
     let result = unsafe { SHEmptyRecycleBinW(std::ptr::null_mut(), std::ptr::null(), flags) };
     // Windows devuelve error si la Papelera ya estaba vacía; no es un problema
     if result != 0 && query().map(|info| info.items > 0).unwrap_or(true) {
-        return Err(AppError::new("No se pudo vaciar la Papelera de reciclaje"));
+        return Err(AppError::new(t(Msg::RecycleBinEmpty)));
     }
     Ok(())
 }

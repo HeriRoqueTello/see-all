@@ -2,6 +2,7 @@ mod aggregate;
 mod walker;
 
 use crate::error::{AppError, AppResult};
+use crate::i18n::{self, Msg};
 use crate::index::Index;
 use crate::model::now_unix_seconds;
 use serde::Serialize;
@@ -33,7 +34,7 @@ pub fn scan(
     on_progress: impl Fn(ScanProgress) + Sync,
 ) -> AppResult<Index> {
     if !root.is_dir() {
-        return Err(AppError::new(format!("La ruta no es una carpeta: {}", root.display())));
+        return Err(AppError::new(i18n::not_a_folder(&root.display().to_string())));
     }
 
     let started = Instant::now();
@@ -53,7 +54,7 @@ pub fn scan(
     });
 
     if cancel.load(Ordering::Relaxed) {
-        return Err(AppError::new("Escaneo cancelado"));
+        return Err(AppError::new(i18n::t(Msg::ScanCancelled)));
     }
 
     on_progress(context.progress(started.elapsed()));

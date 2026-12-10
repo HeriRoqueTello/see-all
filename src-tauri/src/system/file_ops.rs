@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::organizer::unique_destination;
 use serde::Serialize;
 use std::collections::HashSet;
@@ -31,7 +32,7 @@ pub struct MoveResult {
 /// Mueve archivos o carpetas a `destination`. Entre discos distintos copia y luego borra el original.
 pub fn move_paths(paths: &[String], destination: &Path) -> AppResult<MoveResult> {
     if !destination.is_dir() {
-        return Err(AppError::new("La carpeta destino no existe"));
+        return Err(AppError::new(t(Msg::DestinationMissing)));
     }
 
     let mut result = MoveResult { moved: 0, failed: Vec::new(), pairs: Vec::new() };
@@ -39,7 +40,7 @@ pub fn move_paths(paths: &[String], destination: &Path) -> AppResult<MoveResult>
         let source = Path::new(path);
         let outcome = source
             .file_name()
-            .ok_or_else(|| io::Error::other("Ruta inválida"))
+            .ok_or_else(|| io::Error::other(t(Msg::InvalidPath)))
             .and_then(|name| {
                 let target = unique_destination(destination, &name.to_string_lossy(), &HashSet::new());
                 move_one(source, &target).map(|_| target)
@@ -60,14 +61,14 @@ pub fn move_paths(paths: &[String], destination: &Path) -> AppResult<MoveResult>
 pub fn rename_path(path: &Path, new_name: &str) -> AppResult<PathBuf> {
     let new_name = new_name.trim();
     if new_name.is_empty() || new_name.contains(INVALID_NAME_CHARS) {
-        return Err(AppError::new("El nombre no puede estar vacío ni tener < > : \" / \\ | ? *"));
+        return Err(AppError::new(t(Msg::InvalidName)));
     }
-    let parent = path.parent().ok_or_else(|| AppError::new("Ruta inválida"))?;
+    let parent = path.parent().ok_or_else(|| AppError::new(t(Msg::InvalidPath)))?;
     let target = parent.join(new_name);
     // Permite cambiar solo mayúsculas y minúsculas del mismo nombre
     let same_file = target.to_string_lossy().eq_ignore_ascii_case(&path.to_string_lossy());
     if target.exists() && !same_file {
-        return Err(AppError::new("Ya existe algo con ese nombre en la carpeta"));
+        return Err(AppError::new(t(Msg::NameTaken)));
     }
     fs::rename(path, &target)?;
     Ok(target)

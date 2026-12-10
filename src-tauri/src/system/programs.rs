@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n;
 use serde::Serialize;
 use std::collections::HashSet;
 
@@ -85,7 +86,7 @@ pub fn uninstall(command: &str) -> AppResult<()> {
         .raw_arg("/C")
         .raw_arg(command)
         .spawn()
-        .map_err(|error| AppError::new(format!("No se pudo abrir el desinstalador: {error}")))?;
+        .map_err(|error| AppError::new(i18n::uninstaller_failed(&error.to_string())))?;
     Ok(())
 }
 
@@ -96,7 +97,7 @@ pub fn list_programs() -> Vec<InstalledProgram> {
 
 #[cfg(not(windows))]
 pub fn uninstall(_command: &str) -> AppResult<()> {
-    Err(AppError::new("Solo disponible en Windows"))
+    Err(AppError::new(i18n::t(i18n::Msg::WindowsOnly)))
 }
 
 /// "20261209" -> "2026-12-09"

@@ -1,3 +1,4 @@
+use crate::i18n::{self, Lang};
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -61,17 +62,27 @@ impl Category {
 
     /// Nombre de la carpeta destino al ordenar una carpeta.
     pub fn folder_name(self) -> &'static str {
-        match self {
-            Category::Image => "Imágenes",
-            Category::Video => "Videos",
-            Category::Audio => "Audio",
-            Category::Document => "Documentos",
-            Category::Sheet => "Hojas y presentaciones",
-            Category::Archive => "Comprimidos",
-            Category::Installer => "Instaladores",
-            Category::Code => "Código",
-            Category::Font => "Fuentes",
-            Category::Other => "Otros",
+        self.folder_name_in(i18n::current())
+    }
+
+    /// Nombre de la carpeta destino en un idioma concreto.
+    pub fn folder_name_in(self, lang: Lang) -> &'static str {
+        let [es, en, pt] = match self {
+            Category::Image => ["Imágenes", "Images", "Imagens"],
+            Category::Video => ["Videos", "Videos", "Vídeos"],
+            Category::Audio => ["Audio", "Audio", "Áudio"],
+            Category::Document => ["Documentos", "Documents", "Documentos"],
+            Category::Sheet => ["Hojas y presentaciones", "Spreadsheets and slides", "Planilhas e apresentações"],
+            Category::Archive => ["Comprimidos", "Archives", "Compactados"],
+            Category::Installer => ["Instaladores", "Installers", "Instaladores"],
+            Category::Code => ["Código", "Code", "Código"],
+            Category::Font => ["Fuentes", "Fonts", "Fontes"],
+            Category::Other => ["Otros", "Other", "Outros"],
+        };
+        match lang {
+            Lang::Es => es,
+            Lang::En => en,
+            Lang::Pt => pt,
         }
     }
 }

@@ -1,9 +1,9 @@
-use super::files::NO_INDEX;
 use crate::cleanup::caches::{find_app_caches, AppCache};
 use crate::cleanup::recycle_bin::{self, RecycleBinInfo};
 use crate::cleanup::system_files::{find_system_files, SystemFile};
 use crate::cleanup::{analyze, CleanupContext, CleanupReport};
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::model::now_unix_seconds;
 use crate::state::AppState;
 use tauri::{AppHandle, Manager, State};
@@ -15,7 +15,7 @@ pub fn analyze_cleanup(app: AppHandle, state: State<'_, AppState>) -> AppResult<
     let context = CleanupContext::new(now_unix_seconds(), &std::env::temp_dir(), downloads.as_deref());
 
     let guard = state.index.read();
-    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
     Ok(analyze(index, &context))
 }
 

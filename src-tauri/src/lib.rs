@@ -4,6 +4,7 @@ mod desktop;
 mod duplicates;
 mod error;
 mod history;
+mod i18n;
 mod index;
 mod jobs;
 mod media;

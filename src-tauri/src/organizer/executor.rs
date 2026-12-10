@@ -1,6 +1,7 @@
 use super::journal::{JournalEntry, MoveRecord};
 use super::paths::{create_dir_tracked, unique_destination};
 use super::OrganizePlan;
+use crate::i18n::{t, Msg};
 use crate::model::now_unix_seconds;
 use serde::Serialize;
 use std::collections::HashSet;
@@ -64,10 +65,10 @@ pub fn execute(plan: &OrganizePlan) -> (ExecutionResult, JournalEntry) {
 
 /// Mueve un archivo. Si el destino se ocupó desde la vista previa, busca otro nombre libre.
 pub fn move_one(from: &Path, to: &Path, created_dirs: &mut Vec<PathBuf>) -> Result<PathBuf, String> {
-    let parent = to.parent().ok_or("Destino inválido")?;
+    let parent = to.parent().ok_or(t(Msg::InvalidPath))?;
     let name = to
         .file_name()
-        .ok_or("Destino inválido")?
+        .ok_or(t(Msg::InvalidPath))?
         .to_string_lossy()
         .into_owned();
 
@@ -80,9 +81,9 @@ pub fn move_one(from: &Path, to: &Path, created_dirs: &mut Vec<PathBuf>) -> Resu
 
 fn describe_io_error(error: &std::io::Error) -> String {
     match error.raw_os_error() {
-        Some(32) => "El archivo está abierto en otro programa".to_owned(),
-        Some(5) => "Acceso denegado".to_owned(),
-        Some(17) => "No se puede mover entre discos distintos".to_owned(),
+        Some(32) => t(Msg::FileInUse).to_owned(),
+        Some(5) => t(Msg::AccessDenied).to_owned(),
+        Some(17) => t(Msg::DifferentDrive).to_owned(),
         _ => error.to_string(),
     }
 }

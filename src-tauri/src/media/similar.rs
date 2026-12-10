@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::model::FileEntry;
 use image::imageops::FilterType;
 use image::ImageReader;
@@ -90,7 +91,7 @@ pub fn find_similar_images(
     });
 
     if cancel.load(Ordering::Relaxed) {
-        return Err(AppError::new("Búsqueda cancelada"));
+        return Err(AppError::new(t(Msg::SearchCancelled)));
     }
     Ok(build_report(fingerprints, total, started))
 }

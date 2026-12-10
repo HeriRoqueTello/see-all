@@ -1,6 +1,7 @@
 mod hashing;
 
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::model::FileEntry;
 use hashing::{full_hash, partial_hash, PARTIAL_CHUNK};
 use rayon::prelude::*;
@@ -171,7 +172,7 @@ fn build_report(groups: Vec<Vec<FileEntry>>, started: Instant) -> DuplicateRepor
 
 fn check_cancelled(cancel: &AtomicBool) -> AppResult<()> {
     if cancel.load(Ordering::Relaxed) {
-        Err(AppError::new("Búsqueda cancelada"))
+        Err(AppError::new(t(Msg::SearchCancelled)))
     } else {
         Ok(())
     }

@@ -1,6 +1,7 @@
 use super::paths::unique_destination;
 use super::rules::{first_match, OrganizeRule};
-use super::{GroupStat, OrganizeOptions, OrganizePlan, PlannedMove, SkippedItem, FOLDERS_GROUP};
+use super::{folders_group, GroupStat, OrganizeOptions, OrganizePlan, PlannedMove, SkippedItem};
+use crate::i18n::{self, Lang, Msg};
 use crate::error::{AppError, AppResult};
 use crate::media::photo_info::taken_at;
 use crate::model::{extension_of, is_hidden, to_unix_seconds, Category};
@@ -49,7 +50,7 @@ enum Classification {
 pub fn plan(request: &OrganizeRequest, rules: &[OrganizeRule]) -> AppResult<OrganizePlan> {
     let folder = Path::new(&request.folder);
     if !folder.is_dir() {
-        return Err(AppError::new(format!("No existe la carpeta {}", folder.display())));
+        return Err(AppError::new(i18n::folder_missing(&folder.display().to_string())));
     }
 
     let overrides = request.selection.as_ref().map(|selection| {
@@ -87,10 +88,15 @@ struct PlanBuilder<'a> {
 
 impl<'a> PlanBuilder<'a> {
     fn new(folder: &'a Path, options: &'a OrganizeOptions, rules: &'a [OrganizeRule]) -> Self {
-        let reserved_names = Category::ALL
+        // Se reservan los nombres en todos los idiomas para no reordenar carpetas si cambia el idioma
+        let reserved_names = Lang::ALL
             .iter()
-            .map(|category| category.folder_name().to_lowercase())
-            .chain(std::iter::once(FOLDERS_GROUP.to_lowercase()))
+            .flat_map(|&lang| {
+                Category::ALL
+                    .iter()
+                    .map(move |category| category.folder_name_in(lang).to_lowercase())
+                    .chain(std::iter::once(i18n::folders_group(lang).to_lowercase()))
+            })
             .chain(rules.iter().filter(|rule| rule.is_usable()).map(|rule| rule.folder.trim().to_lowercase()))
             .collect();
 
@@ -129,7 +135,7 @@ impl<'a> PlanBuilder<'a> {
     fn add(&mut self, entry: &DirEntry, category_override: Option<Category>) {
         let name = entry.file_name().to_string_lossy().into_owned();
         let Ok(metadata) = entry.metadata() else {
-            self.skip(name, "No se pudo leer");
+            self.skip(name, i18n::t(Msg::SkipUnreadable));
             return;
         };
 
@@ -139,7 +145,7 @@ impl<'a> PlanBuilder<'a> {
                 let category = category_override.unwrap_or(category);
                 self.push_move(entry, name, group, Some(category), &metadata);
             }
-            Classification::Folder => self.push_move(entry, name, FOLDERS_GROUP.to_owned(), None, &metadata),
+            Classification::Folder => self.push_move(entry, name, folders_group().to_owned(), None, &metadata),
             Classification::Skip(reason) => self.skip(name, reason),
             Classification::Ignore => {}
         }
@@ -166,12 +172,12 @@ impl<'a> PlanBuilder<'a> {
         }
 
         if SYSTEM_FILES.contains(&lower.as_str()) || is_hidden(metadata) {
-            return Classification::Skip("Archivo oculto o del sistema");
+            return Classification::Skip(i18n::t(Msg::SkipHidden));
         }
 
         let extension = extension_of(name);
         if PARTIAL_EXTENSIONS.contains(&extension.as_str()) {
-            return Classification::Skip("Descarga incompleta");
+            return Classification::Skip(i18n::t(Msg::SkipPartial));
         }
 
         Classification::File(Category::from_extension(&extension))

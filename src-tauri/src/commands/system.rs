@@ -1,6 +1,7 @@
 use crate::desktop::launch::LaunchRequest;
 use crate::state::AppState;
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::system::{self, Drive, InstalledProgram, KnownFolder};
 use tauri::{AppHandle, State};
 
@@ -32,6 +33,6 @@ pub fn uninstall_program(id: String) -> AppResult<()> {
     let program = system::list_programs()
         .into_iter()
         .find(|program| program.id == id)
-        .ok_or_else(|| AppError::new("No se encontró el programa"))?;
+        .ok_or_else(|| AppError::new(t(Msg::ProgramNotFound)))?;
     system::uninstall(&program.uninstall_command)
 }

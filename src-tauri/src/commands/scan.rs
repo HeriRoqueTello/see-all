@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::index::{snapshot, Summary};
 use crate::model::now_unix_seconds;
 use crate::scanner;
@@ -15,7 +16,7 @@ pub const EVENT_ERROR: &str = "scan://error";
 #[tauri::command]
 pub fn start_scan(app: AppHandle, state: State<'_, AppState>, root: String) -> AppResult<()> {
     if state.scanning.swap(true, Ordering::SeqCst) {
-        return Err(AppError::new("Ya hay un escaneo en curso"));
+        return Err(AppError::new(t(Msg::ScanInProgress)));
     }
     state.cancel_scan.store(false, Ordering::SeqCst);
 
@@ -85,9 +86,9 @@ pub async fn rescan_folder(app: AppHandle, path: String) -> AppResult<Summary> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app.state::<AppState>();
         let root = state.index.read().as_ref().map(|index| index.root.clone());
-        let root = root.ok_or_else(|| AppError::new("Todavía no hay un escaneo"))?;
+        let root = root.ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
         if !PathBuf::from(&path).starts_with(&root) {
-            return Err(AppError::new("La carpeta no está dentro del último escaneo"));
+            return Err(AppError::new(t(Msg::FolderNotInScan)));
         }
 
         let excluded = state.settings.read().excluded_paths.clone();
@@ -95,7 +96,7 @@ pub async fn rescan_folder(app: AppHandle, path: String) -> AppResult<Summary> {
 
         let summary = {
             let mut guard = state.index.write();
-            let index = guard.as_mut().ok_or_else(|| AppError::new("Todavía no hay un escaneo"))?;
+            let index = guard.as_mut().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
             index.replace_folder(&path, fresh);
             index.summary(now_unix_seconds())
         };

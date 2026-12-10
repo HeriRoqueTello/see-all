@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use crate::index::{FilePage, FileQuery, TreeLevel};
 use crate::model::{now_unix_seconds, DirStat};
 use crate::state::AppState;
@@ -8,7 +9,6 @@ use crate::workflows;
 use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
 
-pub const NO_INDEX: &str = "Todavía no hay un escaneo";
 /// Bloques máximos por nivel del mapa del disco.
 const MAP_NODE_LIMIT: usize = 80;
 
@@ -16,14 +16,14 @@ const MAP_NODE_LIMIT: usize = 80;
 #[tauri::command]
 pub fn query_files(state: State<'_, AppState>, query: FileQuery) -> AppResult<FilePage> {
     let guard = state.index.read();
-    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
     Ok(index.query(&query, now_unix_seconds()))
 }
 
 #[tauri::command]
 pub fn top_dirs(state: State<'_, AppState>, limit: usize) -> AppResult<Vec<DirStat>> {
     let guard = state.index.read();
-    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
     Ok(index.top_dirs(limit))
 }
 
@@ -31,7 +31,7 @@ pub fn top_dirs(state: State<'_, AppState>, limit: usize) -> AppResult<Vec<DirSt
 #[tauri::command]
 pub fn dir_children(state: State<'_, AppState>, path: Option<String>) -> AppResult<TreeLevel> {
     let guard = state.index.read();
-    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
     let path = path.unwrap_or_else(|| index.root.clone());
     Ok(index.children(&path, MAP_NODE_LIMIT))
 }
@@ -58,7 +58,7 @@ pub fn rename_path(app: AppHandle, path: String, new_name: String) -> AppResult<
 #[tauri::command]
 pub fn export_csv(state: State<'_, AppState>, query: FileQuery, destination: String) -> AppResult<usize> {
     let guard = state.index.read();
-    let index = guard.as_ref().ok_or_else(|| AppError::new(NO_INDEX))?;
+    let index = guard.as_ref().ok_or_else(|| AppError::new(t(Msg::NoIndex)))?;
     let files = index.matching(&query, now_unix_seconds());
     write_csv(&files, Path::new(&destination))
 }

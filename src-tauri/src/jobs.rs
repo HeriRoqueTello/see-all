@@ -1,4 +1,5 @@
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use serde::Serialize;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -26,7 +27,7 @@ where
     W: FnOnce(&AtomicBool, &(dyn Fn(P) + Sync)) -> AppResult<T> + Send + 'static,
 {
     if flags.running.swap(true, Ordering::SeqCst) {
-        return Err(AppError::new("Ya hay una búsqueda de este tipo en curso"));
+        return Err(AppError::new(t(Msg::JobInProgress)));
     }
     flags.cancel.store(false, Ordering::SeqCst);
 

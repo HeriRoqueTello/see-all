@@ -1,6 +1,7 @@
 use super::executor::{move_one, FailedMove};
 use super::paths::remove_empty_dirs;
 use crate::error::{AppError, AppResult};
+use crate::i18n::{t, Msg};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -102,10 +103,10 @@ impl Journal {
             .entries
             .iter_mut()
             .find(|entry| entry.id == id)
-            .ok_or_else(|| AppError::new("No se encontró la operación"))?;
+            .ok_or_else(|| AppError::new(t(Msg::OperationNotFound)))?;
 
         if entry.undone {
-            return Err(AppError::new("Esta operación ya se deshizo"));
+            return Err(AppError::new(t(Msg::AlreadyUndone)));
         }
 
         let mut moves = Vec::new();
@@ -117,7 +118,7 @@ impl Journal {
             if !current.exists() {
                 failed.push(FailedMove {
                     path: record.to.clone(),
-                    error: "El archivo ya no está en la carpeta destino".to_owned(),
+                    error: t(Msg::FileNotInDestination).to_owned(),
                 });
                 continue;
             }

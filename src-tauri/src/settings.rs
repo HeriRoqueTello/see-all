@@ -17,6 +17,8 @@ pub enum Theme {
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
     pub theme: Theme,
+    /// "es", "en" o "pt". Vacío hasta que la interfaz detecta el idioma del sistema
+    pub language: String,
     /// Carpetas que el escaneo no recorre
     pub excluded_paths: Vec<String>,
     /// Ordena cada archivo nuevo de Descargas apenas termina de bajarse
@@ -40,6 +42,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: Theme::Dark,
+            language: String::new(),
             excluded_paths: Vec::new(),
             auto_organize_downloads: false,
             organize_by_date: false,

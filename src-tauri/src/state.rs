@@ -54,9 +54,11 @@ pub struct AppState {
 impl AppState {
     pub fn new(data_dir: &Path) -> Self {
         let paths = AppPaths::new(data_dir);
+        let settings = Settings::load(&paths.settings);
+        crate::i18n::set_language(&settings.language);
         Self {
             index: RwLock::new(None),
-            settings: RwLock::new(Settings::load(&paths.settings)),
+            settings: RwLock::new(settings),
             journal: Mutex::new(Journal::load(paths.journal.clone())),
             scanning: Arc::new(AtomicBool::new(false)),
             cancel_scan: Arc::new(AtomicBool::new(false)),
