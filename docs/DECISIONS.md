@@ -56,6 +56,12 @@ Todo lo demás manda a la Papelera. Vaciarla es lo que realmente libera el espac
 ## 2026-12-09 · Desinstalar por identificador
 `uninstall_program` recibe solo la clave del registro y lee `UninstallString` en el motor. Así la interfaz no puede pedir ejecutar un comando arbitrario.
 
+## 2026-12-09 · Fotos parecidas: se sigue decodificando la foto completa
+Se midieron dos atajos con fotos reales. La miniatura EXIF daba huellas a distancia 7 de la foto completa (el límite para "parecidas" es 6), así que se perderían coincidencias. Decodificar el JPEG a 1/8 con `jpeg-decoder` resultó 3 a 5 veces más lento que la decodificación completa de `image` (zune-jpeg con SIMD). Se mantiene la decodificación completa.
+
+## 2026-12-09 · Hardlinks en Duplicados
+Se identifica el archivo físico solo para los candidatos que pasan el hash parcial (pocos), no durante el escaneo: hacerlo para 4 millones de archivos obligaría a abrir cada uno.
+
 ## 2026-12-09 · Sin `panic = "abort"`
 Abortar ahorra unos KB pero impide atrapar errores inesperados. Se mantiene el desenrollado y se atrapan en las tareas largas, con log.
 

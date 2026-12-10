@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (en preparación)
+
+### Cambiado
+- Cada pantalla se carga recién cuando se abre: la app arranca con menos código.
+- Duplicados ya no muestra hardlinks (el mismo archivo físico enlazado desde varias carpetas, como hace pnpm) como copias.
+
 ## 0.4.0 (2026-12-09)
 
 ### Cambiado

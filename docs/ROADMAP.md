@@ -84,10 +84,11 @@ Estado: `[x]` hecho, `[~]` en progreso, `[ ]` pendiente.
 - [ ] Índice compacto: cada carpeta guardada una sola vez
 - [ ] SQLite para Deshacer a prueba de cortes, historial y miniaturas
 - [ ] Miniaturas en Fotos parecidas, Duplicados, Explorador y vista previa
-- [ ] Hardlinks contados una sola vez
 - [ ] Tamaño real en disco (comprimidos y dispersos)
-- [ ] Fotos parecidas con miniatura EXIF y BK-Tree
-- [ ] Cargar cada pantalla solo cuando se abre
+- [x] Fotos parecidas: miniatura EXIF y decodificación a escala medidas y descartadas (ver DECISIONS)
+- [ ] Fotos parecidas con BK-Tree (solo si hace falta con más de 60.000 fotos)
+- [x] Hardlinks fuera de Duplicados
+- [x] Pantallas cargadas a pedido
 
 ## Fase 11: Escaneo turbo (versión 0.6.0)
 - [ ] Detectar disco mecánico o SSD y ajustar hilos
