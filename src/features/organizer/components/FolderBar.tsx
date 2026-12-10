@@ -1,4 +1,5 @@
 import { FolderOpen, FolderPlus, ListChecks } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigation } from "@/app/navigation";
 import { Button, Card, cn, Toggle } from "@/design-system";
 import type { KnownFolder, OrganizeOptions } from "@/shared/api/types";
@@ -17,10 +18,11 @@ interface FolderBarProps {
 
 /** Carpeta elegida, accesos rápidos y opciones de cómo ordenar. */
 export function FolderBar({ folder, knownFolders, onFolderChange, options, onOptionsChange }: FolderBarProps) {
+  const { t } = useTranslation("organizer");
   const navigate = useNavigation((state) => state.navigate);
 
   const chooseFolder = async () => {
-    const path = await pickFolder("Elige la carpeta que quieres ordenar");
+    const path = await pickFolder(t("folderBar.chooseTitle"));
     if (path) onFolderChange(path);
   };
 
@@ -31,8 +33,8 @@ export function FolderBar({ folder, knownFolders, onFolderChange, options, onOpt
           <FolderOpen size={20} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-subtle">Carpeta a ordenar</p>
-          <p className="truncate font-mono text-sm">{folder ?? "Elige una carpeta"}</p>
+          <p className="text-xs text-subtle">{t("folderBar.label")}</p>
+          <p className="truncate font-mono text-sm">{folder ?? t("folderBar.placeholder")}</p>
         </div>
         <div className="flex gap-1.5">
           {knownFolders
@@ -58,7 +60,7 @@ export function FolderBar({ folder, knownFolders, onFolderChange, options, onOpt
               );
             })}
           <Button size="sm" variant="ghost" icon={FolderPlus} onClick={chooseFolder}>
-            Otra
+            {t("folderBar.other")}
           </Button>
         </div>
       </div>
@@ -67,24 +69,24 @@ export function FolderBar({ folder, knownFolders, onFolderChange, options, onOpt
         <Toggle
           checked={options.byDate}
           onChange={(byDate) => onOptionsChange({ ...options, byDate })}
-          label="Subcarpetas por fecha"
-          description="Por ejemplo Imágenes/2026/12"
+          label={t("options.byDate")}
+          description={t("options.byDateHint")}
         />
         <Toggle
           checked={options.recursive}
           onChange={(recursive) => onOptionsChange({ ...options, recursive })}
-          label="Incluir subcarpetas"
-          description="Ordena también los archivos de adentro; las carpetas vacías se borran"
+          label={t("options.recursive")}
+          description={t("options.recursiveHint")}
         />
         <Toggle
           checked={options.includeFolders && !options.recursive}
           disabled={options.recursive}
           onChange={(includeFolders) => onOptionsChange({ ...options, includeFolders })}
-          label="Mover también las carpetas"
-          description='Las subcarpetas existentes van a "Carpetas"'
+          label={t("options.includeFolders")}
+          description={t("options.includeFoldersHint")}
         />
         <Button size="sm" variant="ghost" icon={ListChecks} className="ml-auto" onClick={() => navigate("settings")}>
-          Reglas propias
+          {t("folderBar.rules")}
         </Button>
       </div>
     </Card>

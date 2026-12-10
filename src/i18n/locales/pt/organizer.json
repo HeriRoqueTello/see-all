@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Organizar pasta",
+  "title": "Organize com um clique",
+  "description": "Separo os arquivos soltos em pastas por tipo: Imagens, Vídeos, Documentos, Compactados e mais. Primeiro você vê a prévia; nada se move até você confirmar.",
+  "apply_one": "Organizar {{formatted}} item",
+  "apply_other": "Organizar {{formatted}} itens",
+  "alreadyTidy": {
+    "title": "Esta pasta já está organizada",
+    "description": "Não há arquivos soltos para mover."
+  },
+  "changeCategory": "Mudar categoria",
+  "folderBar": {
+    "chooseTitle": "Escolha a pasta que você quer organizar",
+    "label": "Pasta a organizar",
+    "placeholder": "Escolha uma pasta",
+    "other": "Outra",
+    "rules": "Regras próprias"
+  },
+  "options": {
+    "byDate": "Subpastas por data",
+    "byDateHint": "Por exemplo Imagens/2026/12",
+    "recursive": "Incluir subpastas",
+    "recursiveHint": "Organiza também os arquivos de dentro; pastas vazias são apagadas",
+    "includeFolders": "Mover também as pastas",
+    "includeFoldersHint": "As subpastas existentes vão para \"Pastas\""
+  },
+  "history": {
+    "title": "Histórico",
+    "entry_one": "{{formatted}} arquivo em <strong>{{folder}}</strong>",
+    "entry_other": "{{formatted}} arquivos em <strong>{{folder}}</strong>",
+    "undone": "Desfeito",
+    "undo": "Desfazer"
+  },
+  "moveList": {
+    "selectGroup": "Marcar tudo {{name}}",
+    "countOf": "{{count}} de {{total}}",
+    "showMore": "Mostrar mais {{count}} de {{total}}",
+    "moveItem": "Mover {{name}}",
+    "inFolder": "em {{folder}}",
+    "willRename": "Será renomeado"
+  },
+  "toasts": {
+    "readError": "Não foi possível ler a pasta",
+    "restored_one": "{{formatted}} arquivo voltou ao lugar",
+    "restored_other": "{{formatted}} arquivos voltaram ao lugar",
+    "restoreFailed_one": "{{count}} não pôde ser devolvido",
+    "restoreFailed_other": "{{count}} não puderam ser devolvidos",
+    "undoError": "Não foi possível desfazer",
+    "organized_one": "{{formatted}} arquivo organizado",
+    "organized_other": "{{formatted}} arquivos organizados",
+    "organizedBody": "Você pode desfazer quando quiser.",
+    "organizeError": "Não foi possível organizar"
+  }
+}

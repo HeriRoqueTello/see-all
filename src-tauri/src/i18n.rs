@@ -64,6 +64,9 @@ pub enum Msg {
     DifferentDrive,
     TrayOpen,
     TrayQuit,
+    ContextScan,
+    ContextOrganize,
+    ContextScanHere,
 }
 
 /// Texto de `msg` en el idioma actual.
@@ -139,6 +142,13 @@ fn texts(msg: Msg) -> [&'static str; 3] {
         ],
         Msg::TrayOpen => ["Abrir See All", "Open See All", "Abrir o See All"],
         Msg::TrayQuit => ["Salir", "Quit", "Sair"],
+        Msg::ContextScan => ["Analizar con See All", "Analyze with See All", "Analisar com o See All"],
+        Msg::ContextOrganize => ["Ordenar con See All", "Organize with See All", "Organizar com o See All"],
+        Msg::ContextScanHere => [
+            "Analizar esta carpeta con See All",
+            "Analyze this folder with See All",
+            "Analisar esta pasta com o See All",
+        ],
     }
 }
 

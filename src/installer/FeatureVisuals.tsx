@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Copy, Download, File, FileText, Film, Folder, Image, Mountain, Search, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 /** Ilustración animada de cada funcionalidad para las tarjetas del carrusel del instalador. */
 export type FeatureVisualId = "scan" | "map" | "organize" | "duplicates" | "similar" | "cleanup" | "auto" | "palette";
@@ -201,6 +202,7 @@ function AutoVisual() {
 
 /** Una paleta de búsqueda escribiendo y mostrando resultados. */
 function PaletteVisual() {
+  const { t } = useTranslation("installer");
   return (
     <div className="w-60 rounded-xl border border-white/15 bg-white/8 p-3 backdrop-blur">
       <div className="flex items-center gap-2 border-b border-white/10 pb-2 text-xs text-white/70">
@@ -210,7 +212,7 @@ function PaletteVisual() {
           animate={{ width: ["0ch", "8ch", "8ch", "0ch"] }}
           transition={{ ...LOOP, duration: 3.5, times: [0, 0.4, 0.85, 1] }}
         >
-          vacaciones
+          {t("visuals.searchExample")}
         </motion.span>
         <span className="ml-auto rounded border border-white/20 px-1 text-[10px]">Ctrl K</span>
       </div>

@@ -1,0 +1,79 @@
+{
+  "carousel": {
+    "eyebrow": "Lo que vas a poder hacer",
+    "title": "Tus archivos, en orden."
+  },
+  "version": "Versión {{version}}",
+  "features": {
+    "scan": {
+      "title": "Escanea todo en segundos",
+      "description": "Lee millones de archivos en paralelo y recuerda el resultado."
+    },
+    "map": {
+      "title": "Mira dónde está tu espacio",
+      "description": "Un mapa en bloques para entrar carpeta por carpeta."
+    },
+    "organize": {
+      "title": "Ordena Descargas en un clic",
+      "description": "Imágenes, videos, documentos... cada cosa en su carpeta, con deshacer."
+    },
+    "duplicates": {
+      "title": "Encuentra duplicados",
+      "description": "Compara el contenido real, no el nombre."
+    },
+    "similar": {
+      "title": "Fotos casi iguales",
+      "description": "Detecta ráfagas y la misma foto en otro tamaño."
+    },
+    "cleanup": {
+      "title": "Libera espacio de verdad",
+      "description": "Cachés, temporales, instaladores viejos y dependencias olvidadas."
+    },
+    "auto": {
+      "title": "Orden automático",
+      "description": "Cada descarga nueva va sola a su lugar."
+    },
+    "palette": {
+      "title": "Todo en un solo lugar",
+      "description": "Vista previa, búsqueda con Ctrl+K y atajos de teclado."
+    }
+  },
+  "welcome": {
+    "chooseFolder": "Elige dónde instalar See All",
+    "installTitle": "Instalar See All",
+    "updateTitle": "Actualizar See All",
+    "installsIn": "Se instala en",
+    "change": "Cambiar",
+    "note": "Se crean accesos directos en el escritorio y en el menú Inicio. No necesita permisos de administrador.",
+    "install": "Instalar",
+    "update": "Actualizar"
+  },
+  "installing": {
+    "title": "Instalando…",
+    "meanwhile": "Mientras tanto, mira lo que trae See All a la izquierda."
+  },
+  "steps": {
+    "preparing": "Preparando archivos",
+    "installing": "Instalando See All",
+    "shortcuts": "Creando accesos directos",
+    "done": "Listo"
+  },
+  "done": {
+    "title": "Listo para usar",
+    "description": "See All quedó instalado. Lo encuentras en el escritorio y en el menú Inicio.",
+    "open": "Abrir See All"
+  },
+  "failed": {
+    "title": "Algo salió mal",
+    "retry": "Intentar de nuevo"
+  },
+  "errors": {
+    "prepare": "No se pudo preparar la instalación.",
+    "start": "No se pudo iniciar la instalación.",
+    "incomplete": "La instalación no terminó bien. Cierra See All si estaba abierto y vuelve a intentarlo.",
+    "notInstalled": "No se encontró See All instalado."
+  },
+  "visuals": {
+    "searchExample": "vacaciones"
+  }
+}

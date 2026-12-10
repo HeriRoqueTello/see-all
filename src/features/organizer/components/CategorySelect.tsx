@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { i18n } from "@/i18n";
 import type { Category } from "@/shared/api/types";
 import { ALL_CATEGORIES, CATEGORY_META } from "@/shared/lib/categories";
 
@@ -25,7 +26,7 @@ export function CategorySelect({ value, onChange }: CategorySelectProps) {
         value={value}
         onChange={(event) => onChange(event.target.value as Category)}
         className="cursor-pointer appearance-none bg-transparent outline-none"
-        aria-label="Cambiar categoría"
+        aria-label={i18n.t("organizer:changeCategory")}
       >
         {ALL_CATEGORIES.map((category) => (
           <option key={category} value={category} className="bg-surface-2 text-fg">

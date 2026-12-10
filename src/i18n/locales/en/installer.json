@@ -1,0 +1,79 @@
+{
+  "carousel": {
+    "eyebrow": "What you'll be able to do",
+    "title": "Your files, in order."
+  },
+  "version": "Version {{version}}",
+  "features": {
+    "scan": {
+      "title": "Scan everything in seconds",
+      "description": "Reads millions of files in parallel and remembers the result."
+    },
+    "map": {
+      "title": "See where your space goes",
+      "description": "A block map to drill down folder by folder."
+    },
+    "organize": {
+      "title": "Organize Downloads in one click",
+      "description": "Images, videos, documents... each in its folder, with undo."
+    },
+    "duplicates": {
+      "title": "Find duplicates",
+      "description": "Compares the real content, not the name."
+    },
+    "similar": {
+      "title": "Nearly identical photos",
+      "description": "Detects bursts and the same photo in another size."
+    },
+    "cleanup": {
+      "title": "Free up real space",
+      "description": "Caches, temp files, old installers and forgotten dependencies."
+    },
+    "auto": {
+      "title": "Automatic organizing",
+      "description": "Every new download goes to its place on its own."
+    },
+    "palette": {
+      "title": "Everything in one place",
+      "description": "Preview, Ctrl+K search and keyboard shortcuts."
+    }
+  },
+  "welcome": {
+    "chooseFolder": "Choose where to install See All",
+    "installTitle": "Install See All",
+    "updateTitle": "Update See All",
+    "installsIn": "Installs in",
+    "change": "Change",
+    "note": "Shortcuts are created on the desktop and in the Start menu. No administrator permission needed.",
+    "install": "Install",
+    "update": "Update"
+  },
+  "installing": {
+    "title": "Installing…",
+    "meanwhile": "Meanwhile, check out what See All brings on the left."
+  },
+  "steps": {
+    "preparing": "Preparing files",
+    "installing": "Installing See All",
+    "shortcuts": "Creating shortcuts",
+    "done": "Done"
+  },
+  "done": {
+    "title": "Ready to use",
+    "description": "See All is installed. You'll find it on the desktop and in the Start menu.",
+    "open": "Open See All"
+  },
+  "failed": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "errors": {
+    "prepare": "Couldn't prepare the installation.",
+    "start": "Couldn't start the installation.",
+    "incomplete": "The installation didn't finish correctly. Close See All if it was open and try again.",
+    "notInstalled": "See All wasn't found installed."
+  },
+  "visuals": {
+    "searchExample": "vacation"
+  }
+}

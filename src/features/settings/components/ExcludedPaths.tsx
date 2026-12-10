@@ -1,5 +1,6 @@
 import { FolderMinus, FolderPlus, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/design-system";
 import { pickFolder } from "@/shared/lib/pickFolder";
 
@@ -10,14 +11,15 @@ interface ExcludedPathsProps {
 
 /** Lista editable de carpetas que el escaneo no recorre. */
 export function ExcludedPaths({ paths, onChange }: ExcludedPathsProps) {
+  const { t } = useTranslation("settings");
   const add = async () => {
-    const path = await pickFolder("Elige una carpeta para no escanearla");
+    const path = await pickFolder(t("excluded.chooseTitle"));
     if (path && !paths.includes(path)) onChange([...paths, path]);
   };
 
   return (
     <div className="flex flex-col gap-2">
-      {paths.length === 0 && <p className="text-sm text-subtle">No hay carpetas excluidas.</p>}
+      {paths.length === 0 && <p className="text-sm text-subtle">{t("excluded.none")}</p>}
       <ul className="flex flex-col gap-1.5">
         <AnimatePresence initial={false}>
           {paths.map((path) => (
@@ -33,7 +35,7 @@ export function ExcludedPaths({ paths, onChange }: ExcludedPathsProps) {
               <span className="flex-1 truncate font-mono text-xs">{path}</span>
               <button
                 type="button"
-                aria-label={`Quitar ${path}`}
+                aria-label={t("excluded.remove", { path })}
                 onClick={() => onChange(paths.filter((item) => item !== path))}
                 className="cursor-pointer rounded-sm p-1 text-subtle hover:bg-surface-3 hover:text-fg"
               >
@@ -44,7 +46,7 @@ export function ExcludedPaths({ paths, onChange }: ExcludedPathsProps) {
         </AnimatePresence>
       </ul>
       <Button size="sm" variant="secondary" icon={FolderPlus} className="self-start" onClick={add}>
-        Agregar carpeta
+        {t("excluded.add")}
       </Button>
     </div>
   );

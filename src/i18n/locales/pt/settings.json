@@ -1,0 +1,61 @@
+{
+  "eyebrow": "Configurações",
+  "title": "Preferências",
+  "description": "As alterações são salvas automaticamente.",
+  "themes": {
+    "dark": "Escuro",
+    "light": "Claro"
+  },
+  "updates": {
+    "title": "Atualizações",
+    "description": "As novas versões são publicadas no GitHub e instaladas por aqui."
+  },
+  "appearance": {
+    "title": "Aparência",
+    "description": "Tema e idioma da interface."
+  },
+  "scan": {
+    "title": "Varredura",
+    "description": "Pastas que não são percorridas. Útil para discos de backup ou pastas enormes que não interessam."
+  },
+  "organize": {
+    "title": "Organizar",
+    "description": "Como as pastas são organizadas, e se Downloads se organiza sozinho.",
+    "auto": "Organizar Downloads automaticamente",
+    "autoHint": "Cada arquivo novo vai para sua pasta assim que termina de baixar. Fica no histórico para desfazer.",
+    "byDate": "Subpastas por data por padrão",
+    "byDateHint": "Por exemplo Imagens/2026/12. Usado na organização automática e como opção inicial ao organizar."
+  },
+  "rules": {
+    "title": "Regras para organizar",
+    "description": "Têm prioridade sobre a pasta por tipo e são verificadas em ordem. Usadas em Organizar pasta e na organização automática."
+  },
+  "system": {
+    "title": "Sistema",
+    "description": "Como o See All se integra ao Windows.",
+    "closeToTray": "Continuar na bandeja ao fechar",
+    "closeToTrayHint": "A janela se oculta e a organização automática continua funcionando. Para sair de vez, use o ícone da bandeja.",
+    "startWithWindows": "Iniciar com o Windows",
+    "startWithWindowsHint": "Inicia oculto na bandeja ao ligar o computador.",
+    "contextMenu": "Opções no clique direito do Explorador",
+    "contextMenuHint": "Adiciona opções para analisar e organizar pastas com o See All. No Windows 11 aparecem em \"Mostrar mais opções\".",
+    "diskAlerts": "Avisar quando um disco encher",
+    "diskAlertsHint": "Notificação do Windows quando um disco passa do limite escolhido.",
+    "alertAt": "Avisar ao passar de"
+  },
+  "excluded": {
+    "chooseTitle": "Escolha uma pasta para não varrer",
+    "none": "Não há pastas excluídas.",
+    "remove": "Remover {{path}}",
+    "add": "Adicionar pasta"
+  },
+  "rulesEditor": {
+    "empty": "Sem regras. Exemplo: os PDFs cujo nome contém \"fatura\" vão para \"Faturas\".",
+    "ifContains": "Se o nome contém",
+    "containsPlaceholder": "fatura",
+    "andIs": "e é",
+    "folderPlaceholder": "Faturas",
+    "delete": "Apagar regra",
+    "add": "Adicionar regra"
+  }
+}

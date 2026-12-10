@@ -27,7 +27,7 @@ fn start_install(app: AppHandle, dir: String) {
 /// Abre la app recién instalada.
 #[tauri::command]
 fn launch_app(dir: String) -> Result<(), String> {
-    let exe = find_main_exe(&PathBuf::from(dir)).ok_or("No se encontró See All instalado")?;
+    let exe = find_main_exe(&PathBuf::from(dir)).ok_or("notInstalled")?;
     std::process::Command::new(exe).spawn().map_err(|error| error.to_string())?;
     Ok(())
 }

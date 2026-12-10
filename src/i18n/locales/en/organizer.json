@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Organize folder",
+  "title": "Tidy up in one click",
+  "description": "I sort loose files into folders by type: Images, Videos, Documents, Archives and more. You see a preview first; nothing moves until you confirm.",
+  "apply_one": "Organize {{formatted}} item",
+  "apply_other": "Organize {{formatted}} items",
+  "alreadyTidy": {
+    "title": "This folder is already tidy",
+    "description": "There are no loose files to move."
+  },
+  "changeCategory": "Change category",
+  "folderBar": {
+    "chooseTitle": "Choose the folder you want to organize",
+    "label": "Folder to organize",
+    "placeholder": "Choose a folder",
+    "other": "Other",
+    "rules": "Custom rules"
+  },
+  "options": {
+    "byDate": "Subfolders by date",
+    "byDateHint": "For example Images/2026/12",
+    "recursive": "Include subfolders",
+    "recursiveHint": "Also sorts the files inside; empty folders are removed",
+    "includeFolders": "Also move folders",
+    "includeFoldersHint": "Existing subfolders go to \"Folders\""
+  },
+  "history": {
+    "title": "History",
+    "entry_one": "{{formatted}} file in <strong>{{folder}}</strong>",
+    "entry_other": "{{formatted}} files in <strong>{{folder}}</strong>",
+    "undone": "Undone",
+    "undo": "Undo"
+  },
+  "moveList": {
+    "selectGroup": "Select all {{name}}",
+    "countOf": "{{count}} of {{total}}",
+    "showMore": "Show {{count}} more of {{total}}",
+    "moveItem": "Move {{name}}",
+    "inFolder": "in {{folder}}",
+    "willRename": "Will be renamed"
+  },
+  "toasts": {
+    "readError": "Couldn't read the folder",
+    "restored_one": "{{formatted}} file went back to its place",
+    "restored_other": "{{formatted}} files went back to their place",
+    "restoreFailed_one": "{{count}} couldn't be restored",
+    "restoreFailed_other": "{{count}} couldn't be restored",
+    "undoError": "Couldn't undo",
+    "organized_one": "{{formatted}} file organized",
+    "organized_other": "{{formatted}} files organized",
+    "organizedBody": "You can undo it whenever you want.",
+    "organizeError": "Couldn't organize"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "eyebrow": "Ajustes",
+  "title": "Preferencias",
+  "description": "Los cambios se guardan solos.",
+  "themes": {
+    "dark": "Oscuro",
+    "light": "Claro"
+  },
+  "updates": {
+    "title": "Actualizaciones",
+    "description": "Las versiones nuevas se publican en GitHub y se instalan desde aquí."
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "description": "Tema e idioma de la interfaz."
+  },
+  "scan": {
+    "title": "Escaneo",
+    "description": "Carpetas que no se recorren. Útil para discos de respaldo o carpetas enormes que no te interesan."
+  },
+  "organize": {
+    "title": "Ordenar",
+    "description": "Cómo se ordenan las carpetas, y si Descargas se ordena sola.",
+    "auto": "Ordenar Descargas automáticamente",
+    "autoHint": "Cada archivo nuevo se mueve a su carpeta apenas termina de bajarse. Queda en el historial para deshacer.",
+    "byDate": "Subcarpetas por fecha por defecto",
+    "byDateHint": "Por ejemplo Imágenes/2026/12. Se usa en el orden automático y como opción inicial al ordenar."
+  },
+  "rules": {
+    "title": "Reglas para ordenar",
+    "description": "Tienen prioridad sobre la carpeta por tipo y se revisan en orden. Se usan en Ordenar carpeta y en el orden automático."
+  },
+  "system": {
+    "title": "Sistema",
+    "description": "Cómo se integra See All con Windows.",
+    "closeToTray": "Seguir en la bandeja al cerrar",
+    "closeToTrayHint": "La ventana se oculta y el orden automático sigue funcionando. Para salir del todo usa el ícono de la bandeja.",
+    "startWithWindows": "Iniciar con Windows",
+    "startWithWindowsHint": "Arranca oculto en la bandeja al encender el equipo.",
+    "contextMenu": "Opciones en el clic derecho del Explorador",
+    "contextMenuHint": "Agrega opciones para analizar y ordenar carpetas con See All. En Windows 11 aparecen en \"Mostrar más opciones\".",
+    "diskAlerts": "Avisar cuando un disco se llene",
+    "diskAlertsHint": "Notificación de Windows cuando un disco pasa el límite elegido.",
+    "alertAt": "Avisar al pasar"
+  },
+  "excluded": {
+    "chooseTitle": "Elige una carpeta para no escanearla",
+    "none": "No hay carpetas excluidas.",
+    "remove": "Quitar {{path}}",
+    "add": "Agregar carpeta"
+  },
+  "rulesEditor": {
+    "empty": "Sin reglas. Ejemplo: los PDF cuyo nombre contenga \"factura\" van a \"Facturas\".",
+    "ifContains": "Si el nombre contiene",
+    "containsPlaceholder": "factura",
+    "andIs": "y es",
+    "folderPlaceholder": "Facturas",
+    "delete": "Borrar regla",
+    "add": "Agregar regla"
+  }
+}

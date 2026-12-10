@@ -42,7 +42,7 @@ export function useInstaller() {
 
   const install = useCallback(() => {
     setError(null);
-    setProgress({ percent: 0, step: "Preparando archivos" });
+    setProgress({ percent: 0, step: "preparing" });
     setPhase("installing");
     void invoke("start_install", { dir });
   }, [dir]);

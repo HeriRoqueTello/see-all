@@ -1,0 +1,61 @@
+{
+  "eyebrow": "Settings",
+  "title": "Preferences",
+  "description": "Changes are saved automatically.",
+  "themes": {
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "New versions are published on GitHub and installed from here."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Interface theme and language."
+  },
+  "scan": {
+    "title": "Scanning",
+    "description": "Folders that are skipped. Useful for backup drives or huge folders you don't care about."
+  },
+  "organize": {
+    "title": "Organize",
+    "description": "How folders are organized, and whether Downloads organizes itself.",
+    "auto": "Organize Downloads automatically",
+    "autoHint": "Each new file moves to its folder as soon as it finishes downloading. It stays in the history so you can undo it.",
+    "byDate": "Subfolders by date by default",
+    "byDateHint": "For example Images/2026/12. Used by automatic organizing and as the initial option when organizing."
+  },
+  "rules": {
+    "title": "Organizing rules",
+    "description": "They take priority over the folder by type and are checked in order. Used by Organize folder and by automatic organizing."
+  },
+  "system": {
+    "title": "System",
+    "description": "How See All integrates with Windows.",
+    "closeToTray": "Keep running in the tray when closed",
+    "closeToTrayHint": "The window hides and automatic organizing keeps working. To quit completely, use the tray icon.",
+    "startWithWindows": "Start with Windows",
+    "startWithWindowsHint": "Starts hidden in the tray when the computer turns on.",
+    "contextMenu": "File Explorer right-click options",
+    "contextMenuHint": "Adds options to analyze and organize folders with See All. On Windows 11 they appear under \"Show more options\".",
+    "diskAlerts": "Warn when a drive fills up",
+    "diskAlertsHint": "Windows notification when a drive goes past the chosen limit.",
+    "alertAt": "Warn at"
+  },
+  "excluded": {
+    "chooseTitle": "Choose a folder to skip when scanning",
+    "none": "No excluded folders.",
+    "remove": "Remove {{path}}",
+    "add": "Add folder"
+  },
+  "rulesEditor": {
+    "empty": "No rules. Example: PDFs whose name contains \"invoice\" go to \"Invoices\".",
+    "ifContains": "If the name contains",
+    "containsPlaceholder": "invoice",
+    "andIs": "and is",
+    "folderPlaceholder": "Invoices",
+    "delete": "Delete rule",
+    "add": "Add rule"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "placeholder": "Search a screen or a file…",
+  "noResults": "No results",
+  "screen": "Screen",
+  "hints": {
+    "move": "↑↓ move",
+    "enter": "Enter go or preview",
+    "ctrlEnter": "Ctrl+Enter open file"
+  }
+}

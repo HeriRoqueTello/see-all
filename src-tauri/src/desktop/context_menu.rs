@@ -1,11 +1,12 @@
+use crate::i18n::{t, Msg};
 use std::io;
 
-/// Entradas del clic derecho: clave, texto visible, argumento y comodín de ruta de Windows.
+/// Entradas del clic derecho: clave, texto visible (en el idioma actual), argumento y comodín de ruta.
 /// `%1` es la carpeta sobre la que se hizo clic; `%V` la carpeta abierta (clic en el fondo).
-const ENTRIES: [(&str, &str, &str, &str); 3] = [
-    (r"Software\Classes\Directory\shell\SeeAll.Scan", "Analizar con See All", "--scan", "%1"),
-    (r"Software\Classes\Directory\shell\SeeAll.Organize", "Ordenar con See All", "--organize", "%1"),
-    (r"Software\Classes\Directory\Background\shell\SeeAll.Scan", "Analizar esta carpeta con See All", "--scan", "%V"),
+const ENTRIES: [(&str, Msg, &str, &str); 3] = [
+    (r"Software\Classes\Directory\shell\SeeAll.Scan", Msg::ContextScan, "--scan", "%1"),
+    (r"Software\Classes\Directory\shell\SeeAll.Organize", Msg::ContextOrganize, "--organize", "%1"),
+    (r"Software\Classes\Directory\Background\shell\SeeAll.Scan", Msg::ContextScanHere, "--scan", "%V"),
 ];
 
 /// Agrega o quita las opciones de See All del clic derecho en carpetas (solo para el usuario actual).
@@ -28,7 +29,7 @@ pub fn set_enabled(enabled: bool) -> io::Result<()> {
     let exe = std::env::current_exe()?.to_string_lossy().into_owned();
     for (key, label, flag, placeholder) in ENTRIES {
         let (entry, _) = user.create_subkey(key)?;
-        entry.set_value("MUIVerb", &label)?;
+        entry.set_value("MUIVerb", &t(label))?;
         entry.set_value("Icon", &exe)?;
         let (command, _) = entry.create_subkey("command")?;
         command.set_value("", &format!("\"{exe}\" {flag} \"{placeholder}\""))?;

@@ -1,4 +1,5 @@
 import { CheckCircle2, Loader2, Wand2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { EmptyState, HeroButton, PageHeader } from "@/design-system";
 import { Page } from "@/shared/components/Page";
 import { formatNumber } from "@/shared/lib/format";
@@ -10,6 +11,7 @@ import { SkippedList } from "./components/SkippedList";
 import { useOrganizer } from "./hooks/useOrganizer";
 
 export function OrganizerPage() {
+  const { t } = useTranslation("organizer");
   const organizer = useOrganizer();
   const { plan, groups, includedCount, loading, applying } = organizer;
   const isEmpty = plan !== null && plan.moves.length === 0;
@@ -17,9 +19,9 @@ export function OrganizerPage() {
   return (
     <Page>
       <PageHeader
-        eyebrow="Ordenar carpeta"
-        title="Pon orden en un clic"
-        description="Separo los archivos sueltos en carpetas por tipo: Imágenes, Videos, Documentos, Comprimidos y más. Primero ves la vista previa, nada se mueve hasta que confirmes."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         actions={
           <HeroButton
             size="lg"
@@ -28,7 +30,7 @@ export function OrganizerPage() {
             disabled={includedCount === 0 || loading}
             onClick={() => void organizer.apply()}
           >
-            Ordenar {formatNumber(includedCount)} elementos
+            {t("apply", { count: includedCount, formatted: formatNumber(includedCount) })}
           </HeroButton>
         }
       />
@@ -50,8 +52,8 @@ export function OrganizerPage() {
       {isEmpty && (
         <EmptyState
           icon={CheckCircle2}
-          title="Esta carpeta ya está en orden"
-          description="No hay archivos sueltos para mover."
+          title={t("alreadyTidy.title")}
+          description={t("alreadyTidy.description")}
         />
       )}
 

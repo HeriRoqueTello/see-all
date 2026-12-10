@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "@/design-system";
+import { i18n } from "@/i18n";
 import { api, errorMessage } from "@/shared/api/commands";
 import type { Category, HistoryItem, OrganizeOptions, OrganizePlan } from "@/shared/api/types";
 import { useKnownFolders } from "@/shared/hooks/useKnownFolders";
@@ -53,7 +54,7 @@ export function useOrganizer() {
       setExcluded(new Set());
     } catch (error) {
       setPlan(null);
-      toast.error("No se pudo leer la carpeta", errorMessage(error));
+      toast.error(i18n.t("organizer:toasts.readError"), errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -98,12 +99,12 @@ export function useOrganizer() {
     async (id: string) => {
       try {
         const result = await api.organizeUndo(id);
-        toast.success(`${formatNumber(result.restored)} archivos volvieron a su lugar`);
+        toast.success(i18n.t("organizer:toasts.restored", { count: result.restored, formatted: formatNumber(result.restored) }));
         if (result.failed.length > 0) {
-          toast.error(`${result.failed.length} no se pudieron devolver`, result.failed[0].error);
+          toast.error(i18n.t("organizer:toasts.restoreFailed", { count: result.failed.length }), result.failed[0].error);
         }
       } catch (error) {
-        toast.error("No se pudo deshacer", errorMessage(error));
+        toast.error(i18n.t("organizer:toasts.undoError"), errorMessage(error));
       }
       useScanStore.getState().markIndexChanged();
       loadHistory();
@@ -117,15 +118,15 @@ export function useOrganizer() {
     setApplying(true);
     try {
       const result = await api.organizeApply({ folder, options, selection: toSelection(moves, overrides) });
-      toast.success(`${formatNumber(result.moved)} archivos ordenados`, "Puedes deshacerlo cuando quieras.", {
-        label: "Deshacer",
+      toast.success(i18n.t("organizer:toasts.organized", { count: result.moved, formatted: formatNumber(result.moved) }), i18n.t("organizer:toasts.organizedBody"), {
+        label: i18n.t("organizer:history.undo"),
         onClick: () => void undo(result.journalId),
       });
       if (result.failed.length > 0) {
-        toast.error(`${result.failed.length} no se pudieron mover`, result.failed[0].error);
+        toast.error(i18n.t("common:operations.moveFailed", { count: result.failed.length }), result.failed[0].error);
       }
     } catch (error) {
-      toast.error("No se pudo ordenar", errorMessage(error));
+      toast.error(i18n.t("organizer:toasts.organizeError"), errorMessage(error));
     } finally {
       setApplying(false);
     }

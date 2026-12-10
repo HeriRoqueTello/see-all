@@ -22,6 +22,7 @@ pub struct InstallerInfo {
 struct InstallProgress {
     /// Entre 0 y 1
     percent: f64,
+    /// Identificador de la etapa; la interfaz lo traduce
     step: &'static str,
 }
 
@@ -37,6 +38,7 @@ pub fn find_main_exe(dir: &Path) -> Option<PathBuf> {
 }
 
 /// Escribe el instalador embebido, lo ejecuta en modo silencioso y emite el avance.
+/// Los errores van como código ("prepare:detalle", "start:detalle", "incomplete") para que la interfaz los traduzca.
 /// NSIS no informa progreso en modo silencioso, así que el porcentaje avanza por etapas y por tiempo.
 pub fn run_install(app: &AppHandle, dir: PathBuf) {
     match install(app, &dir) {
@@ -54,17 +56,17 @@ fn install(app: &AppHandle, dir: &Path) -> Result<(), String> {
         let _ = app.emit("install://progress", InstallProgress { percent, step });
     };
 
-    progress(0.05, "Preparando archivos");
+    progress(0.05, "preparing");
     let setup = std::env::temp_dir().join(format!("see-all-setup-{}.exe", std::process::id()));
-    std::fs::write(&setup, SETUP_BYTES).map_err(|error| format!("No se pudo preparar la instalación: {error}"))?;
+    std::fs::write(&setup, SETUP_BYTES).map_err(|error| format!("prepare:{error}"))?;
 
-    progress(0.15, "Instalando See All");
+    progress(0.15, "installing");
     // NSIS pide /D al final y sin comillas, aunque la ruta tenga espacios
     let mut child = Command::new(&setup)
         .arg("/S")
         .arg(format!("/D={}", dir.display()))
         .spawn()
-        .map_err(|error| format!("No se pudo iniciar la instalación: {error}"))?;
+        .map_err(|error| format!("start:{error}"))?;
 
     let mut percent: f64 = 0.15;
     let status = loop {
@@ -73,17 +75,17 @@ fn install(app: &AppHandle, dir: &Path) -> Result<(), String> {
         }
         // Se acerca al 90% cada vez más lento mientras NSIS trabaja
         percent += (0.9 - percent) * 0.04;
-        progress(percent, "Instalando See All");
+        progress(percent, "installing");
         std::thread::sleep(TICK);
     };
     let _ = std::fs::remove_file(&setup);
 
     if !status.success() || find_main_exe(dir).is_none() {
-        return Err("La instalación no terminó bien. Cierra See All si estaba abierto y vuelve a intentarlo.".into());
+        return Err("incomplete".into());
     }
 
-    progress(0.96, "Creando accesos directos");
+    progress(0.96, "shortcuts");
     std::thread::sleep(Duration::from_millis(400));
-    progress(1.0, "Listo");
+    progress(1.0, "done");
     Ok(())
 }

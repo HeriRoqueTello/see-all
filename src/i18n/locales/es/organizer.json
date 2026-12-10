@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Ordenar carpeta",
+  "title": "Pon orden en un clic",
+  "description": "Separo los archivos sueltos en carpetas por tipo: Imágenes, Videos, Documentos, Comprimidos y más. Primero ves la vista previa, nada se mueve hasta que confirmes.",
+  "apply_one": "Ordenar {{formatted}} elemento",
+  "apply_other": "Ordenar {{formatted}} elementos",
+  "alreadyTidy": {
+    "title": "Esta carpeta ya está en orden",
+    "description": "No hay archivos sueltos para mover."
+  },
+  "changeCategory": "Cambiar categoría",
+  "folderBar": {
+    "chooseTitle": "Elige la carpeta que quieres ordenar",
+    "label": "Carpeta a ordenar",
+    "placeholder": "Elige una carpeta",
+    "other": "Otra",
+    "rules": "Reglas propias"
+  },
+  "options": {
+    "byDate": "Subcarpetas por fecha",
+    "byDateHint": "Por ejemplo Imágenes/2026/12",
+    "recursive": "Incluir subcarpetas",
+    "recursiveHint": "Ordena también los archivos de adentro; las carpetas vacías se borran",
+    "includeFolders": "Mover también las carpetas",
+    "includeFoldersHint": "Las subcarpetas existentes van a \"Carpetas\""
+  },
+  "history": {
+    "title": "Historial",
+    "entry_one": "{{formatted}} archivo en <strong>{{folder}}</strong>",
+    "entry_other": "{{formatted}} archivos en <strong>{{folder}}</strong>",
+    "undone": "Deshecho",
+    "undo": "Deshacer"
+  },
+  "moveList": {
+    "selectGroup": "Marcar todo {{name}}",
+    "countOf": "{{count}} de {{total}}",
+    "showMore": "Mostrar {{count}} más de {{total}}",
+    "moveItem": "Mover {{name}}",
+    "inFolder": "en {{folder}}",
+    "willRename": "Se renombrará"
+  },
+  "toasts": {
+    "readError": "No se pudo leer la carpeta",
+    "restored_one": "{{formatted}} archivo volvió a su lugar",
+    "restored_other": "{{formatted}} archivos volvieron a su lugar",
+    "restoreFailed_one": "{{count}} no se pudo devolver",
+    "restoreFailed_other": "{{count}} no se pudieron devolver",
+    "undoError": "No se pudo deshacer",
+    "organized_one": "{{formatted}} archivo ordenado",
+    "organized_other": "{{formatted}} archivos ordenados",
+    "organizedBody": "Puedes deshacerlo cuando quieras.",
+    "organizeError": "No se pudo ordenar"
+  }
+}

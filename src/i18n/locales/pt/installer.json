@@ -1,0 +1,79 @@
+{
+  "carousel": {
+    "eyebrow": "O que você vai poder fazer",
+    "title": "Seus arquivos, em ordem."
+  },
+  "version": "Versão {{version}}",
+  "features": {
+    "scan": {
+      "title": "Varra tudo em segundos",
+      "description": "Lê milhões de arquivos em paralelo e lembra o resultado."
+    },
+    "map": {
+      "title": "Veja onde está seu espaço",
+      "description": "Um mapa em blocos para entrar pasta por pasta."
+    },
+    "organize": {
+      "title": "Organize Downloads com um clique",
+      "description": "Imagens, vídeos, documentos... cada coisa na sua pasta, com desfazer."
+    },
+    "duplicates": {
+      "title": "Encontre duplicados",
+      "description": "Compara o conteúdo real, não o nome."
+    },
+    "similar": {
+      "title": "Fotos quase iguais",
+      "description": "Detecta sequências e a mesma foto em outro tamanho."
+    },
+    "cleanup": {
+      "title": "Libere espaço de verdade",
+      "description": "Caches, temporários, instaladores antigos e dependências esquecidas."
+    },
+    "auto": {
+      "title": "Organização automática",
+      "description": "Cada download novo vai sozinho para o lugar certo."
+    },
+    "palette": {
+      "title": "Tudo em um só lugar",
+      "description": "Pré-visualização, busca com Ctrl+K e atalhos de teclado."
+    }
+  },
+  "welcome": {
+    "chooseFolder": "Escolha onde instalar o See All",
+    "installTitle": "Instalar o See All",
+    "updateTitle": "Atualizar o See All",
+    "installsIn": "Será instalado em",
+    "change": "Alterar",
+    "note": "Atalhos são criados na área de trabalho e no menu Iniciar. Não precisa de permissão de administrador.",
+    "install": "Instalar",
+    "update": "Atualizar"
+  },
+  "installing": {
+    "title": "Instalando…",
+    "meanwhile": "Enquanto isso, veja o que o See All traz à esquerda."
+  },
+  "steps": {
+    "preparing": "Preparando arquivos",
+    "installing": "Instalando o See All",
+    "shortcuts": "Criando atalhos",
+    "done": "Pronto"
+  },
+  "done": {
+    "title": "Pronto para usar",
+    "description": "O See All foi instalado. Você o encontra na área de trabalho e no menu Iniciar.",
+    "open": "Abrir o See All"
+  },
+  "failed": {
+    "title": "Algo deu errado",
+    "retry": "Tentar de novo"
+  },
+  "errors": {
+    "prepare": "Não foi possível preparar a instalação.",
+    "start": "Não foi possível iniciar a instalação.",
+    "incomplete": "A instalação não terminou bem. Feche o See All se estava aberto e tente de novo.",
+    "notInstalled": "O See All não foi encontrado instalado."
+  },
+  "visuals": {
+    "searchExample": "férias"
+  }
+}

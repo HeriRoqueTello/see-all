@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { CornerDownLeft, Search } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { cn, springSoft } from "@/design-system";
 import { CategoryIcon } from "@/shared/components/CategoryIcon";
 import { formatBytes, parentPath } from "@/shared/lib/format";
@@ -52,6 +53,7 @@ export function CommandPalette() {
 }
 
 function PaletteBody({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation("palette");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const results = usePaletteResults(query);
@@ -93,7 +95,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Busca una pantalla o un archivo…"
+          placeholder={t("placeholder")}
           className="h-full flex-1 bg-transparent text-[15px] outline-none placeholder:text-subtle"
           spellCheck={false}
         />
@@ -101,7 +103,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       </label>
 
       <ul ref={listRef} className="max-h-[52vh] overflow-y-auto p-2">
-        {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-subtle">Sin resultados</li>}
+        {results.length === 0 && <li className="px-3 py-8 text-center text-sm text-subtle">{t("noResults")}</li>}
         {results.map((result, index) => (
           <li key={result.id}>
             <button
@@ -121,15 +123,16 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       </ul>
 
       <div className="flex gap-4 border-t border-line px-5 py-2.5 text-[11px] text-subtle">
-        <span>↑↓ moverse</span>
-        <span>Enter ir o vista previa</span>
-        <span>Ctrl+Enter abrir archivo</span>
+        <span>{t("hints.move")}</span>
+        <span>{t("hints.enter")}</span>
+        <span>{t("hints.ctrlEnter")}</span>
       </div>
     </>
   );
 }
 
 function PageRow({ result }: { result: Extract<PaletteResult, { kind: "page" }> }) {
+  const { t } = useTranslation("palette");
   const Icon = result.icon;
   return (
     <>
@@ -137,7 +140,7 @@ function PageRow({ result }: { result: Extract<PaletteResult, { kind: "page" }> 
         <Icon size={16} />
       </div>
       <span className="flex-1 text-sm font-medium">{result.label}</span>
-      <span className="text-[11px] text-subtle">Pantalla</span>
+      <span className="text-[11px] text-subtle">{t("screen")}</span>
     </>
   );
 }

@@ -1,0 +1,11 @@
+{
+  "installed": "Versão instalada",
+  "check": "Buscar atualizações",
+  "upToDate": "Você tem a versão mais recente.",
+  "checkError": "Não foi possível verificar: {{error}}",
+  "available": "Há uma nova versão: {{version}}",
+  "progressOf": "{{done}} de {{total}}. Ao terminar o app reinicia sozinho.",
+  "progress": "{{done}}. Ao terminar o app reinicia sozinho.",
+  "install": "Baixar e instalar",
+  "installError": "Não foi possível atualizar"
+}

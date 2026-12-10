@@ -1,5 +1,6 @@
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 import { Button, Input, Toggle } from "@/design-system";
 import type { OrganizeRule } from "@/shared/api/types";
 
@@ -18,6 +19,7 @@ const newRule = (): OrganizeRule => ({
 
 /** Lista editable de reglas: "si el nombre contiene X y es .pdf, va a la carpeta Y". */
 export function OrganizeRulesEditor({ rules, onChange }: OrganizeRulesEditorProps) {
+  const { t } = useTranslation("settings");
   const update = (id: string, changes: Partial<OrganizeRule>) =>
     onChange(rules.map((rule) => (rule.id === id ? { ...rule, ...changes } : rule)));
 
@@ -25,7 +27,7 @@ export function OrganizeRulesEditor({ rules, onChange }: OrganizeRulesEditorProp
     <div className="flex flex-col gap-3">
       {rules.length === 0 && (
         <p className="text-sm text-subtle">
-          Sin reglas. Ejemplo: los PDF cuyo nombre contenga "factura" van a "Facturas".
+          {t("rulesEditor.empty")}
         </p>
       )}
       <AnimatePresence initial={false}>
@@ -39,14 +41,14 @@ export function OrganizeRulesEditor({ rules, onChange }: OrganizeRulesEditorProp
             className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface-2/50 p-3"
           >
             <Toggle checked={rule.enabled} onChange={(enabled) => update(rule.id, { enabled })} />
-            <span className="text-xs text-subtle">Si el nombre contiene</span>
+            <span className="text-xs text-subtle">{t("rulesEditor.ifContains")}</span>
             <Input
               value={rule.contains}
-              placeholder="factura"
+              placeholder={t("rulesEditor.containsPlaceholder")}
               onChange={(event) => update(rule.id, { contains: event.target.value })}
               className="h-9 w-36"
             />
-            <span className="text-xs text-subtle">y es</span>
+            <span className="text-xs text-subtle">{t("rulesEditor.andIs")}</span>
             <Input
               defaultValue={rule.extensions.join(", ")}
               placeholder="pdf, docx"
@@ -56,13 +58,13 @@ export function OrganizeRulesEditor({ rules, onChange }: OrganizeRulesEditorProp
             <ArrowRight size={14} className="text-subtle" />
             <Input
               value={rule.folder}
-              placeholder="Facturas"
+              placeholder={t("rulesEditor.folderPlaceholder")}
               onChange={(event) => update(rule.id, { folder: event.target.value })}
               className="h-9 w-36"
             />
             <button
               type="button"
-              aria-label="Borrar regla"
+              aria-label={t("rulesEditor.delete")}
               onClick={() => onChange(rules.filter((item) => item.id !== rule.id))}
               className="ml-auto cursor-pointer rounded-full p-1.5 text-subtle hover:bg-danger/15 hover:text-danger"
             >
@@ -72,7 +74,7 @@ export function OrganizeRulesEditor({ rules, onChange }: OrganizeRulesEditorProp
         ))}
       </AnimatePresence>
       <Button size="sm" variant="secondary" icon={Plus} className="self-start" onClick={() => onChange([...rules, newRule()])}>
-        Agregar regla
+        {t("rulesEditor.add")}
       </Button>
     </div>
   );

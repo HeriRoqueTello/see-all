@@ -2,6 +2,7 @@ import { relaunch } from "@tauri-apps/plugin-process";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { create } from "zustand";
 import { toast } from "@/design-system";
+import { i18n } from "@/i18n";
 import { errorMessage } from "@/shared/api/commands";
 
 type UpdateStatus = "idle" | "checking" | "upToDate" | "available" | "downloading" | "error";
@@ -48,7 +49,7 @@ export const useUpdateStore = create<UpdateState>((set, get) => ({
       await relaunch();
     } catch (error) {
       set({ status: "error", error: errorMessage(error) });
-      toast.error("No se pudo actualizar", errorMessage(error));
+      toast.error(i18n.t("updates:installError"), errorMessage(error));
     }
   },
 }));

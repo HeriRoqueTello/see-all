@@ -1,0 +1,10 @@
+{
+  "placeholder": "Busque uma tela ou um arquivo…",
+  "noResults": "Sem resultados",
+  "screen": "Tela",
+  "hints": {
+    "move": "↑↓ mover",
+    "enter": "Enter ir ou pré-visualizar",
+    "ctrlEnter": "Ctrl+Enter abrir arquivo"
+  }
+}
