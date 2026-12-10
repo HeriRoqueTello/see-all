@@ -142,6 +142,14 @@ Estado de cada funcionalidad y cómo se comporta. Ver `REQUIREMENTS.md` para los
 - **Arrastrar y soltar**: una carpeta sobre la ventana ofrece Escanear u Ordenar; un archivo abre la vista previa.
 - **Aviso de escaneo viejo**: si el escaneo guardado tiene más de 3 días aparece un aviso con "Volver a escanear".
 
+## Instalador animado
+
+- Ventana propia sin bordes, con `Aurora` de fondo y un carrusel (React Bits `Carousel`) que muestra las funcionalidades mientras se instala.
+- Bienvenida: versión, carpeta de instalación (se puede cambiar) y botón **Instalar** (o **Actualizar** si ya está instalada).
+- Instalando: etapa actual, porcentaje grande y barra de progreso.
+- Al terminar: **Abrir See All**. Si falla: el motivo y "Intentar de nuevo".
+- Instala para el usuario actual, sin permisos de administrador, con accesos directos en el escritorio y el menú Inicio.
+
 ## Actualizaciones
 
 - Ajustes > Actualizaciones muestra la versión instalada y el botón **Buscar actualizaciones**.

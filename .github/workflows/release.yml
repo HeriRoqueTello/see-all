@@ -41,7 +41,21 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: See All v__VERSION__
-          releaseBody: Descarga el instalador .exe de abajo. Si ya tienes See All, se actualiza solo desde Ajustes.
+          releaseBody: Descarga See-All-Setup (el instalador animado) de abajo. Si ya tienes See All, se actualiza solo desde Ajustes.
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
+
+      # Instalador animado propio: lleva dentro el instalador NSIS recién compilado
+      - name: Compilar instalador animado
+        working-directory: installer
+        run: ../node_modules/.bin/tauri build --no-bundle
+
+      - name: Subir instalador animado al release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cp installer/src-tauri/target/release/see-all-setup.exe "See-All-Setup-v${VERSION}.exe"
+          gh release upload "v${VERSION}" "See-All-Setup-v${VERSION}.exe" --clobber

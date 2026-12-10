@@ -180,3 +180,12 @@ Escaneo de la carpeta del usuario en el equipo de desarrollo (2026-12-09, build 
 Para repetirlo: `cd src-tauri; cargo test --release --lib -- --ignored --nocapture scan_user_profile`.
 
 Pendiente de optimizar: con millones de archivos cada `FileEntry` guarda ruta, nombre y extensión como `String` separados, así que el índice ocupa bastante memoria. Una mejora posible es guardar la ruta una sola vez y derivar nombre y extensión.
+
+## Instalador animado (`installer/`)
+
+Una segunda app Tauri, chica, que reemplaza la experiencia del instalador clásico:
+
+- **Motor** (`installer/src-tauri`): `build.rs` busca el instalador NSIS ya compilado de la app (`src-tauri/target/release/bundle/nsis/See All_<versión>_x64-setup.exe`) y lo mete dentro del ejecutable con `include_bytes!`. Al instalar lo escribe en la carpeta temporal y lo ejecuta en silencio (`/S /D=<carpeta>`). Así la desinstalación desde Windows, los accesos directos y las actualizaciones siguen funcionando igual que con NSIS.
+- **Progreso**: NSIS no informa avance en modo silencioso, así que el porcentaje avanza por etapas y se acerca al 90% con el tiempo hasta que NSIS termina.
+- **Interfaz** (`installer.html` + `src/installer/`): misma build de Vite que la app (segunda entrada), reutiliza el design system y React Bits: `Aurora` de fondo, `Carousel` con las funcionalidades, `BlurText`, `ShinyText`, `HeroButton` y `ClickSpark`.
+- **Compilar**: primero la app (`pnpm tauri build`), después `cd installer; ../node_modules/.bin/tauri build --no-bundle`. El resultado es un solo `see-all-setup.exe` en `installer/src-tauri/target/release/`.

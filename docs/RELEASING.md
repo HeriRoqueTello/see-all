@@ -21,7 +21,7 @@ git tag v0.3.0
 git push origin main --tags
 ```
 
-4. En la pestaña Actions del repositorio se ve la compilación (unos 10 a 15 minutos). Al terminar aparece el release con el instalador `.exe`, el `.msi` y `latest.json`.
+4. En la pestaña Actions del repositorio se ve la compilación (unos 15 a 20 minutos). Al terminar aparece el release con el instalador animado `See-All-Setup-vX.Y.Z.exe`, los instaladores clásicos `.exe` y `.msi`, y `latest.json`.
 5. Las apps instaladas lo detectan al abrirse (o con "Buscar actualizaciones" en Ajustes), lo descargan, lo instalan y se reinician.
 
 ## Compilar localmente con firma
@@ -33,3 +33,14 @@ pnpm tauri build
 ```
 
 Sin esas variables la compilación local falla al firmar el paquete de actualización.
+
+## Compilar el instalador animado localmente
+
+Después de compilar la app con firma:
+
+```powershell
+cd installer
+..\node_modules\.bin\tauri build --no-bundle
+```
+
+Queda en `installer/src-tauri/target/release/see-all-setup.exe`.

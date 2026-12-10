@@ -6,6 +6,8 @@
 - Actualizaciones desde GitHub Releases: botón en Ajustes, revisión al abrir y reinicio automático.
 - Flujo de GitHub Actions que compila, firma y publica cada versión al subir una etiqueta `vX.Y.Z`.
 - Guía `docs/RELEASING.md`.
+- Instalador animado propio con carrusel de funcionalidades, publicado en cada release.
+- README para la portada del repositorio.
 
 ## 2026-12-09 (tercera parte)
 

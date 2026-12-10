@@ -19,5 +19,12 @@ export default defineConfig({
     target: "es2022",
     // App de escritorio: el paquete se carga desde el disco, no por red
     chunkSizeWarningLimit: 1500,
+    // Dos páginas: la app (index.html) y el instalador animado (installer.html)
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        installer: fileURLToPath(new URL("./installer.html", import.meta.url)),
+      },
+    },
   },
 });
